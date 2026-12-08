@@ -1,0 +1,13 @@
+{
+  "name": "Autarcho",
+  "short_name": "Autarcho",
+  "description": "A decentralised inference network for open GGUF models.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

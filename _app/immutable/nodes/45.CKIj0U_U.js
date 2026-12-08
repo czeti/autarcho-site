@@ -1,0 +1,1 @@
+import"../chunks/DKVnSdR8.js";import"../chunks/2j-B5i3C.js";import{p,a as r}from"../chunks/CbG4zxxS.js";import{i as t}from"../chunks/YWR9YeVV.js";import{C as e,c}from"../chunks/Cwjla9fp.js";function f(a,o){p(o,!1),t(),e(a,{get copy(){return c.de},path:"/de/earn/calculator/",lang:"de"}),r()}export{f as component};

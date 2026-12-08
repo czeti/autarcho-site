@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="Referința API Autarcho: endpoint-uri, câmpuri de cerere și răspuns, streaming, apeluri de unelte, ieșire JSON și parametrii refuzați."/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/ro/docs/api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/docs/api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/docs/api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/docs/api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/docs/api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/docs/api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/docs/api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/docs/api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/docs/api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/docs/api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/docs/api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/docs/api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/docs/api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/docs/api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/docs/api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/docs/api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/docs/api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="ro_RO"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="Referința API | Autarcho"/> <meta property="og:description" content="Referința API Autarcho: endpoint-uri, câmpuri de cerere și răspuns, streaming, apeluri de unelte, ieșire JSON și parametrii refuzați."/> <meta property="og:url" content="https://autarcho.com/ro/docs/api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="Referința API | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="Referința API | Autarcho"/> <meta name="twitter:description" content="Referința API Autarcho: endpoint-uri, câmpuri de cerere și răspuns, streaming, apeluri de unelte, ieșire JSON și parametrii refuzați."/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="Referința API | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Referința API",
+      "description": "Referința API Autarcho: endpoint-uri, câmpuri de cerere și răspuns, streaming, apeluri de unelte, ieșire JSON și parametrii refuzați.",
+      "url": "https://autarcho.com/ro/docs/api/",
+      "inLanguage": "ro",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ro",
+      "url": "https://autarcho.com/ro/docs/api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Care este adresa de bază?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "https://api.autarcho.com/v1. Forma este cea a chat-completions din OpenAI, așa că un client care vorbește deja OpenAI schimbă doar adresa și cheia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce parametri OpenAI funcționează și care sunt refuzați?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Funcționează streamingul, max_tokens, parametrii de eșantionare, penalizările, logit_bias, response_format, tools și tool_choice. Sunt refuzate stop, seed, logprobs și mai mult de un răspuns odată, iar eroarea numește parametrul."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cum activez streamingul?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trimite \"stream\": true. Răspunsul vine ca server-sent events, o linie data: pe fragment, terminându-se cu data: [DONE]."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cum vin înapoi apelurile de unelte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ca tool_calls cu content: null și finish_reason: \"tool_calls\". În streaming, apelul este acumulat și trimis la final, pentru că numele și argumentele nu pot fi separate înainte să existe amândouă."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce înseamnă codurile de eroare?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "400 un parametru nu este acceptat, 401 cheia nu este validă, 402 cheia nu are credit, 404 modelul nu este în catalog, 409 o cerere idempotentă încă rulează, 429 prea multe cereri, 503 modelul există, dar în acea secundă nimeni nu îl servește."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce eșecuri sunt gratuite?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tot ce este refuzat înainte să ruleze un model: un parametru neacceptat, o cheie greșită, un sold gol, un model necunoscut, o limită de frecvență. Aceste răspunsuri nu taxează nimic."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Este sigur să reîncerci?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cu antetul Idempotency-Key, o reîncercare nu poate fi taxată de două ori. O cerere ne-streaming terminată returnează răspunsul salvat; una streaming răspunde 409, pentru că rețeaua nu păstrează răspunsuri gata făcute."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cum aflu cât a costat o cerere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Răspunsul conține usage.cost_micro_usdc, adică prețul înmulțit cu tokenii generați. GET /model/{hash}/price citește prețul fără cheie. Tokenii promptului nu se taxează, așa că numărul lor este un zero de umplutură."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Care sunt limitele de frecvență?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cererile sunt limitate pe adresa clientului. 429 rate_limited înseamnă așteaptă și trimite din nou; nu este o problemă a cererii."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cum funcționează loturile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "POST /v1/batches primește multe cereri de chat, le pune în coadă și returnează un id. Răspunsurile vin ca JSONL la GET /v1/batches/{id}/results. Anularea returnează doar elementele care n-au început niciodată."
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>Referința API | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">Sari la conținut</a> <header class="site-header"><div class="wrap"><a class="brand" href="/ro/" aria-label="Autarcho, pagina principală"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="Principal"><a href="/ro/use/">Folosește rețeaua</a><a href="/ro/models/">Modele</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/ro/docs/" aria-current="page">Documentație</a><a href="/ro/earn/">Rulează un worker</a><a class="nav-hide" href="/ro/workers/">Ghidul workerului</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="Limbă: Română"><span lang="ro" dir="ltr">Română</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/docs/api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/docs/api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/docs/api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/docs/api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/docs/api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/docs/api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/docs/api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/docs/api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/docs/api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/docs/api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/docs/api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/docs/api/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/docs/api/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/docs/api/" hreflang="ro" lang="ro" dir="ltr" aria-current="true">Română</a></li><li><a href="/pt-BR/docs/api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"> <h1>Referința API</h1> <p>API-ul urmează forma chat-completions a OpenAI. Este un subset: orice iese din el este refuzat cu o eroare care numește parametrul, nu acceptat și schimbat fără să ți se spună.</p> <p>Versiunea citibilă de mașină a acestei pagini este <a href="https://api.autarcho.com/openapi.yaml">api.autarcho.com/openapi.yaml</a>, un document OpenAPI 3.1. Nu are nevoie de cheie, așa că un generator de client, un plugin de editor sau un instrument de agent poate fi îndreptat spre el înainte să existe altceva.</p> <h2>Din stack-ul tău</h2> <p>Orice vorbește forma de chat OpenAI se îndreaptă spre acest URL de bază. Două despre care se întreabă des, cu forma care funcționează astăzi:</p> <pre class="code">curl https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer $AUTARCHO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "lfm2.5-350m", "messages": [{"role": "user", "content": "hello"}]}'</pre> <pre class="code">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(client.chat.completions.create(
+    model="lfm2.5-350m",
+    messages=[{"role": "user", "content": "hello"}],
+).choices[0].message.content)</pre> <pre class="code">from litellm import completion
+
+<span class="c"># LiteLLM rutează orice endpoint compatibil OpenAI prin prefixul lui openai/.</span>
+response = completion(
+    model="openai/&lt;model>",
+    api_base="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+    messages=[{"role": "user", "content": "hello"}],
+)
+print(response.choices[0].message.content)</pre> <pre class="code">from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    model="&lt;model>",
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(llm.invoke("hello").content)</pre> <p>Folosește hash-ul când apelul trebuie să însemne același model și luna viitoare. Un alias este o comoditate, iar proprietarul modelului îl poate îndrepta în altă parte; hash-ul este fișierul. Un model care a ieșit din catalogul verificat răspunde <code>404 model_not_found</code>, ceea ce este definitiv, iar un model fără niciun operator online răspunde <code>503</code>, ceea ce merită reîncercat. Prețul pe token generat este <code>GET /model/{hash}/price</code>, așa că urmărirea costurilor îl poate citi în loc să îl fixeze.</p> <h2>Pentru agenți</h2> <p>Există un server MCP pentru clienți de agent: <code>npx autarcho-mcp</code>. Expune <code>list_models</code>, <code>get_price</code>, <code>chat_completion</code> și <code>get_balance</code>, are nevoie doar de <code>AUTARCHO_API_KEY</code> și limitează o completare la 2048 de tokeni generați. Sursă și configurare: <a href="https://www.npmjs.com/package/autarcho-mcp">npmjs.com/package/autarcho-mcp</a>.</p> <h2>Endpoint-uri</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Metodă și cale</th><th scope="col">Ce face</th></tr></thead><tbody><tr><td><code>POST /v1/chat/completions</code></td><td>O completare pentru o conversație.</td></tr><tr><td><code>GET /v1/models</code></td><td>Modelele disponibile pentru cheia ta.</td></tr><tr><td><code>GET /v1/models/{model}</code></td><td>Un model după id sau alias.</td></tr><tr><td><code>GET /model/{hash}/price</code></td><td>Un preț. Adaugă <code>?for_client=true</code> și nu e nevoie de cheie.</td></tr><tr><td><code>POST /v1/batches</code></td><td>O listă de cereri. Vezi <a href="/ro/docs/batches/">Cereri în lot</a>.</td></tr></tbody></table></div> <h2>Autentificare</h2> <p>Trimite <code>Authorization: Bearer ak_&lt;64 hex&gt;</code> la fiecare apel, în afara interogării de preț. Cheile sunt generate de clientul tău, nu emise printr-un formular de înscriere: nu există verificare de e-mail și nici control de identitate. O cheie în acel format care nu are încă credit este <code>402</code>, la fel ca o cheie al cărei sold este consumat. O cheie lipsă, sau o valoare care nu ar putea fi o cheie, este <code>401</code>.</p> <h2>Completări de chat</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Câmp</th><th scope="col">Tip</th><th scope="col">Note</th></tr></thead><tbody><tr><td><code>model</code></td><td>string</td><td>Obligatoriu. Un id de model sau un alias.</td></tr><tr><td><code>messages</code></td><td>array</td><td>Obligatoriu. Rolurile <code>system</code>, <code>user</code> și <code>assistant</code>, cu conținut text.</td></tr><tr><td><code>stream</code></td><td>boolean</td><td>Evenimente server-sent în loc de un singur răspuns. Implicit <code>false</code>.</td></tr><tr><td><code>max_tokens</code></td><td>integer</td><td>Limita de sus pentru tokenii generați.</td></tr><tr><td><code>temperature, top_p, top_k, min_p</code></td><td>number</td><td>Eșantionare. Fiecare este validat și refuzat dacă iese din interval.</td></tr><tr><td><code>presence_penalty, frequency_penalty</code></td><td>number</td><td>Între -2 și 2.</td></tr><tr><td><code>logit_bias</code></td><td>object</td><td>Id de token către o părtinire între -100 și 100. Până la 1024 de intrări.</td></tr><tr><td><code>dry_multiplier, dry_*</code></td><td>number</td><td>Penalizează secvențele repetate, ceea ce rupe buclele pe care o penalizare pe token nu le vede.</td></tr><tr><td><code>response_format</code></td><td>object</td><td><code>text</code>, <code>json_object</code> sau <code>json_schema</code>.</td></tr><tr><td><code>tools, tool_choice</code></td><td>array, value</td><td>Apel de funcții. Vezi mai jos.</td></tr><tr><td><code>max_price_per_token_micro_usdc</code></td><td>integer</td><td>Refuză cererea dacă prețul este peste această valoare, înainte să se taxeze ceva.</td></tr></tbody></table></div> <p>Răspunsul conține textul, motivul pentru care generarea s-a oprit și cât a costat.</p> <pre class="code">{
+  "choices": [
+    {
+      "message": { "role": "assistant", "content": "Hello." },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 6,
+    "cost_micro_usdc": 6
+  }
+}</pre> <p><code>finish_reason</code> este <code>stop</code> când modelul a terminat, <code>length</code> când a atins <code>max_tokens</code> și <code>tool_calls</code> când a cerut o funcție. <code>prompt_tokens</code> este mereu zero, pentru că promptul nu se taxează.</p> <h2>Streaming</h2> <p>Cu <code>stream: true</code> răspunsul este compus din evenimente server-sent, o bucată de text pe eveniment, încheiate cu <code>data: [DONE]</code>.</p> <pre class="code">data: {"choices":[{"delta":{"content":"Hel"}}]}
+
+data: {"choices":[{"delta":{"content":"lo"}}]}
+
+data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]</pre> <p>Primul eveniment poate întârzia la un model care nu este încă încărcat, și de aceea ai nevoie de streaming: vezi progres în loc să aștepți un singur răspuns. Nu pune un timeout de câteva secunde pe primul eveniment.</p> <h2>Apeluri de unelte</h2> <p>Trimite <code>tools</code> în forma OpenAI și modelul poate răspunde cu un apel în loc de text. <code>tool_choice</code> acceptă <code>auto</code>, <code>required</code>, <code>none</code> sau o funcție numită.</p> <pre class="code">{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": { "name": "get_weather", "arguments": "{\"city\":\"Oslo\"}" }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ]
+}</pre> <p>Trimite rezultatul înapoi ca mesaj de utilizator și întreabă din nou. Un apel transmis în streaming sosește complet la sfârșitul streamului, pentru că un nume și argumentele lui nu pot fi separate înainte să existe amândouă.</p> <h2>Ieșire structurată</h2> <p><code>response_format</code> cu <code>json_object</code> întoarce un obiect JSON. Cu <code>json_schema</code>, ieșirea urmează schema ta, iar când schema admite doar un set finit de documente generarea se oprește singură: textul se parsează, iar <code>finish_reason</code> este <code>stop</code>. Un obiect deschis poate crește până la <code>max_tokens</code>, așa că dă-i un buget realist.</p> <h2>Modele care gândesc</h2> <p>Un model care gândește înainte să răspundă întoarce raționamentul în <code>reasoning_content</code>, separat de <code>content</code>. Amândouă fac parte din numărul de tokeni generați.</p> <h2>Parametri refuzați</h2> <p>Aceștia întorc <code>400</code> cu <code>unsupported_parameter</code> în loc să fie ignorați: <code>stop</code>, <code>seed</code>, <code>logprobs</code>, <code>n</code> mai mare decât 1, conținut de imagine sau audio și orice iese din tabelul de mai sus.</p> <h2>Erori</h2> <p>Un corp de eroare conține un <code>code</code>, un mesaj și un indicator <code>retryable</code>, așa că un client poate decide fără să potrivească text.</p> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Status</th><th scope="col">Cod</th><th scope="col">Ce faci</th></tr></thead><tbody><tr><td>400</td><td><code>unsupported_parameter</code></td><td>Schimbă sau elimină parametrul numit în mesaj.</td></tr><tr><td>401</td><td><code>invalid_api_key</code></td><td>Cheia lipsește, este retrasă sau nu are formatul de cheie. Adăugarea de credit la o cheie retrasă nu ajută: folosește înlocuitorul ei.</td></tr><tr><td>402</td><td><code>insufficient_quota</code></td><td>Prețul este peste limita ta, sau cheia nu are încă credit. Nu s-a taxat nimic.</td></tr><tr><td>404</td><td><code>model_not_found</code></td><td>Nu există acel model. <code>GET /v1/models</code> are lista.</td></tr><tr><td>409</td><td><code>idempotency_in_progress</code></td><td>Așteaptă <code>Retry-After</code> și întreabă din nou.</td></tr><tr><td>429</td><td><code>rate_limited</code></td><td>Încetinește, apoi reîncearcă cu backoff.</td></tr><tr><td>503</td><td><code>unavailable</code></td><td>Cererea nu a putut fi servită de data asta. Reîncearcă cu backoff.</td></tr></tbody></table></div> <p><a href="/ro/docs/billing/">Facturarea</a> explică ce eșecuri sunt gratuite și cum repeți o cerere fără să fii taxat de două ori.</p> <h2>Întrebări</h2> <div class="faq"><details><summary>Care este adresa de bază?</summary> <div class="answer"><code>https://api.autarcho.com/v1</code>. Forma este cea a chat-completions din OpenAI, așa că un client care vorbește deja OpenAI schimbă doar adresa și cheia.</div></details><details><summary>Ce parametri OpenAI funcționează și care sunt refuzați?</summary> <div class="answer">Funcționează streamingul, <code>max_tokens</code>, parametrii de eșantionare, penalizările, <code>logit_bias</code>, <code>response_format</code>, <code>tools</code> și <code>tool_choice</code>. Sunt refuzate <code>stop</code>, <code>seed</code>, <code>logprobs</code> și mai mult de un răspuns odată, iar eroarea numește parametrul.</div></details><details><summary>Cum activez streamingul?</summary> <div class="answer">Trimite <code>"stream": true</code>. Răspunsul vine ca server-sent events, o linie <code>data:</code> pe fragment, terminându-se cu <code>data: [DONE]</code>.</div></details><details><summary>Cum vin înapoi apelurile de unelte?</summary> <div class="answer">Ca <code>tool_calls</code> cu <code>content: null</code> și <code>finish_reason: "tool_calls"</code>. În streaming, apelul este acumulat și trimis la final, pentru că numele și argumentele nu pot fi separate înainte să existe amândouă.</div></details><details><summary>Ce înseamnă codurile de eroare?</summary> <div class="answer"><code>400</code> un parametru nu este acceptat, <code>401</code> cheia nu este validă, <code>402</code> cheia nu are credit, <code>404</code> modelul nu este în catalog, <code>409</code> o cerere idempotentă încă rulează, <code>429</code> prea multe cereri, <code>503</code> modelul există, dar în acea secundă nimeni nu îl servește.</div></details><details><summary>Ce eșecuri sunt gratuite?</summary> <div class="answer">Tot ce este refuzat înainte să ruleze un model: un parametru neacceptat, o cheie greșită, un sold gol, un model necunoscut, o limită de frecvență. Aceste răspunsuri nu taxează nimic.</div></details><details><summary>Este sigur să reîncerci?</summary> <div class="answer">Cu antetul <code>Idempotency-Key</code>, o reîncercare nu poate fi taxată de două ori. O cerere ne-streaming terminată returnează răspunsul salvat; una streaming răspunde <code>409</code>, pentru că rețeaua nu păstrează răspunsuri gata făcute.</div></details><details><summary>Cum aflu cât a costat o cerere?</summary> <div class="answer">Răspunsul conține <code>usage.cost_micro_usdc</code>, adică prețul înmulțit cu tokenii generați. <code>GET /model/{hash}/price</code> citește prețul fără cheie. Tokenii promptului nu se taxează, așa că numărul lor este un zero de umplutură.</div></details><details><summary>Care sunt limitele de frecvență?</summary> <div class="answer">Cererile sunt limitate pe adresa clientului. <code>429 rate_limited</code> înseamnă așteaptă și trimite din nou; nu este o problemă a cererii.</div></details><details><summary>Cum funcționează loturile?</summary> <div class="answer"><code>POST /v1/batches</code> primește multe cereri de chat, le pune în coadă și returnează un id. Răspunsurile vin ca JSONL la <code>GET /v1/batches/{id}/results</code>. Anularea returnează doar elementele care n-au început niciodată.</div></details></div></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/ro/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">O rețea de inferență descentralizată pentru modele GGUF deschise.</p></div> <nav class="footer-links" aria-label="Subsol"><a href="/go/chat?src=footer">Chat</a> <a href="/ro/use/">Folosește rețeaua</a> <a href="/ro/use/#openai">API</a> <a href="/ro/models/">Modele</a> <a href="/ro/docs/">Documentație</a> <a href="/ro/earn/">Rulează un worker</a> <a href="/ro/workers/">Ghidul workerului</a> <a href="/ro/eula/">EULA pentru worker</a> <a href="/ro/terms/">Termeni</a> <a href="/ro/privacy/">Confidențialitate</a> <a href="/ro/contact/">Contact</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>Plăți în USDC pe mainnet-ul Solana</span></div> <p class="footer-note">Documentația, ghidul workerului și paginile legale sunt în engleză.</p></div></footer> 
+  </body>
+</html>

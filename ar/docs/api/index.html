@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="مرجع واجهة Autarcho: نقاط النهاية، وحقول الطلب والاستجابة، والبث، واستدعاء الأدوات، وإخراج JSON، والمعاملات المرفوضة."/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/ar/docs/api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/docs/api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/docs/api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/docs/api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/docs/api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/docs/api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/docs/api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/docs/api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/docs/api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/docs/api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/docs/api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/docs/api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/docs/api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/docs/api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/docs/api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/docs/api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/docs/api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="ar_AE"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="مرجع API | Autarcho"/> <meta property="og:description" content="مرجع واجهة Autarcho: نقاط النهاية، وحقول الطلب والاستجابة، والبث، واستدعاء الأدوات، وإخراج JSON، والمعاملات المرفوضة."/> <meta property="og:url" content="https://autarcho.com/ar/docs/api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="مرجع API | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="مرجع API | Autarcho"/> <meta name="twitter:description" content="مرجع واجهة Autarcho: نقاط النهاية، وحقول الطلب والاستجابة، والبث، واستدعاء الأدوات، وإخراج JSON، والمعاملات المرفوضة."/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="مرجع API | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "مرجع API",
+      "description": "مرجع واجهة Autarcho: نقاط النهاية، وحقول الطلب والاستجابة، والبث، واستدعاء الأدوات، وإخراج JSON، والمعاملات المرفوضة.",
+      "url": "https://autarcho.com/ar/docs/api/",
+      "inLanguage": "ar",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ar",
+      "url": "https://autarcho.com/ar/docs/api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما عنوان الأساس؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "https://api.autarcho.com/v1. الشكل هو شكل chat-completions في OpenAI، لذا لا يغيّر عميل يستخدم OpenAI أصلًا سوى العنوان والمفتاح."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "أي معاملات OpenAI تعمل وأيها يُرفض؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يعمل البث وmax_tokens ومعاملات العيّنة والغرامات وlogit_bias وresponse_format وtools وtool_choice. ويُرفض stop وseed وlogprobs وطلب أكثر من جواب واحد، والخطأ يسمّي المعامل."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أُشغّل البث؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "أرسل \"stream\": true. يأتي الجواب كأحداث مرسلة من الخادم، سطر data: لكل جزء، وينتهي بـ data: [DONE]."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف تعود استدعاءات الأدوات؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تعود كـtool_calls مع content: null وfinish_reason: \"tool_calls\". وفي البث يُحتجز الاستدعاء ثم يُرسل في النهاية، لأن الاسم والوسائط لا ينفصلان قبل وجودهما معًا."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ماذا تعني رموز الخطأ؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "400 معامل غير مدعوم، 401 المفتاح غير صالح، 402 لا رصيد للمفتاح، 404 النموذج ليس في الكتالوج، 409 طلب متكرر الأثر ما زال يعمل، 429 طلبات كثيرة جدًا، 503 النموذج موجود لكن لا أحد يخدمه في تلك اللحظة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "أي الإخفاقات مجانية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "كل ما يُرفض قبل أن يعمل النموذج: معامل غير مدعوم، مفتاح خاطئ، رصيد فارغ، نموذج مجهول، حدّ معدّل. هذه الأجوبة لا تحسب شيئًا."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل إعادة المحاولة آمنة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "مع ترويسة Idempotency-Key لا يمكن أن تُحسب إعادة المحاولة مرتين. والطلب غير المتدفق المكتمل يعيد الجواب المحفوظ، أما المتدفق فيجيب 409، لأن الشبكة لا تحتفظ بالأجوبة المكتملة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أعرف تكلفة الطلب؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يحمل الجواب usage.cost_micro_usdc، وهو المبلغ المحتسب لذلك الطلب. ويقرأ GET /model/{hash}/price السعرين بلا مفتاح. رموز الإدخال تُحسب وتُحتسب بسعر الإدخال، أو بربع سعر الإخراج إذا لم يحدد النموذج سعرًا."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما حدود المعدّل؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الطلبات محدودة بحسب عنوان العميل. 429 rate_limited يعني الانتظار ثم الإرسال مرة أخرى، وليس خطأً في الطلب."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف تعمل الدفعات؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "POST /v1/batches يستقبل طلبات محادثة كثيرة ويضعها في قائمة ويعيد معرّفًا. وتأتي الأجوبة بصيغة JSONL من GET /v1/batches/{id}/results. والإلغاء يعيد فقط البنود التي لم تبدأ."
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>مرجع API | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى</a> <header class="site-header"><div class="wrap"><a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ Autarcho"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="التنقل الرئيسي"><a href="/ar/use/">كيفية الاستخدام</a><a href="/ar/models/">النماذج</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/ar/docs/" aria-current="page">الوثائق</a><a href="/ar/earn/">تشغيل وركر</a><a class="nav-hide" href="/ar/workers/">دليل الوركر</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="اللغة: العربية"><span lang="ar" dir="rtl">العربية</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/docs/api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/docs/api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/docs/api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/docs/api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/docs/api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/docs/api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/docs/api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/docs/api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/docs/api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/docs/api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/docs/api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/docs/api/" hreflang="ar" lang="ar" dir="rtl" aria-current="true">العربية</a></li><li><a href="/hu/docs/api/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/docs/api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/docs/api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"><section class="wrap"><div class="docs"><nav class="docs-nav" aria-label="الوثائق"><div class="group"><p>الوثائق</p> <a href="/ar/docs/">نظرة عامة</a><a href="/ar/docs/api/" aria-current="page">مرجع API</a><a href="/ar/docs/billing/">الفوترة</a><a href="/ar/docs/batches/">طلبات الدفعات</a></div> <div class="group"><p>أماكن أخرى</p> <a href="/ar/use/">كم تكلّف</a> <a href="/ar/models/">النماذج</a> <a href="/ar/start/">خطوات الدفع</a></div></nav> <div class="docs-body prose"> <h1>مرجع API</h1> <p>تتبع الواجهة شكل chat-completions في OpenAI. وهي مجموعة فرعية: كل ما يخرج عنها يُرفض بخطأ يسمّي المعامل، بدل أن يُقبل ويُغيّر بلا إخبار.</p> <p>النسخة المقروءة آليًا من هذه الصفحة هي <a href="https://api.autarcho.com/openapi.yaml">api.autarcho.com/openapi.yaml</a>، مستند OpenAPI 3.1. لا يحتاج مفتاحًا، فيمكن توجيه مولّد عملاء أو إضافة محرر أو أداة وكيل إليه قبل وجود أي شيء.</p> <h2>من حزمتك</h2> <p>أي شيء يتحدث شكل محادثة OpenAI يوجَّه إلى عنوان الأساس هذا. وهذان مما يُسأل عنهما، بالشكل الذي يعمل اليوم:</p> <pre class="code">curl https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer $AUTARCHO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "lfm2.5-350m", "messages": [{"role": "user", "content": "hello"}]}'</pre> <pre class="code">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(client.chat.completions.create(
+    model="lfm2.5-350m",
+    messages=[{"role": "user", "content": "hello"}],
+).choices[0].message.content)</pre> <pre class="code">from litellm import completion
+
+<span class="c"># يوجّه LiteLLM أي نقطة نهاية متوافقة مع OpenAI عبر بادئة openai/.</span>
+response = completion(
+    model="openai/&lt;model>",
+    api_base="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+    messages=[{"role": "user", "content": "hello"}],
+)
+print(response.choices[0].message.content)</pre> <pre class="code">from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    model="&lt;model>",
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(llm.invoke("hello").content)</pre> <p>استخدم التجزئة حين يجب أن يعني الاستدعاء النموذج نفسه الشهر القادم. الاسم البديل تسهيل، ويمكن لمالك النموذج توجيهه إلى مكان آخر؛ أما التجزئة فهي الملف. النموذج الذي خرج من الكتالوج المتحقَّق منه يجيب <code>404 model_not_found</code>، وهذا نهائي، بينما النموذج بلا مشغّل متصل يجيب <code>503</code>، ويستحق إعادة المحاولة. وسعر الرمز المولّد هو <code>GET /model/{hash}/price</code>، فتتبع التكلفة يمكنه قراءته بدل تثبيته في الكود.</p> <h2>للأدوات الوكيلة</h2> <p>هناك خادم MCP لعملاء الوكلاء: <code>npx autarcho-mcp</code>. يعرض <code>list_models</code> و<code>get_price</code> و<code>chat_completion</code> و<code>get_balance</code>، ولا يحتاج سوى <code>AUTARCHO_API_KEY</code>، ويحدّ الإكمال الواحد بـ2048 رمزًا مولّدًا. المصدر والإعداد: <a href="https://www.npmjs.com/package/autarcho-mcp">npmjs.com/package/autarcho-mcp</a>.</p> <h2>نقاط النهاية</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">الطريقة والمسار</th><th scope="col">ما تفعله</th></tr></thead><tbody><tr><td><code>POST /v1/chat/completions</code></td><td>إكمال واحد لمحادثة واحدة.</td></tr><tr><td><code>GET /v1/models</code></td><td>النماذج المتاحة لمفتاحك.</td></tr><tr><td><code>GET /v1/models/{model}</code></td><td>نموذج واحد بمعرّفه أو باسمه البديل.</td></tr><tr><td><code>GET /model/{hash}/price</code></td><td>سعر. أضف <code>?for_client=true</code> ولا حاجة إلى مفتاح.</td></tr><tr><td><code>POST /v1/batches</code></td><td>قائمة طلبات. انظر <a href="/ar/docs/batches/">طلبات الدفعات</a>.</td></tr></tbody></table></div> <h2>المصادقة</h2> <p>أرسل <code>Authorization: Bearer ak_&lt;64 hex&gt;</code> في كل استدعاء عدا استعلام السعر. المفاتيح يولّدها عميلك ولا تصدر عبر نموذج تسجيل: لا تحقق بريد ولا فحص هوية. المفتاح بهذا الشكل بلا رصيد هو <code>402</code>، مثل مفتاح نفد رصيده. أما المفتاح الغائب أو القيمة التي لا تصلح مفتاحًا فهي <code>401</code>.</p> <h2>Chat completions</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">الحقل</th><th scope="col">النوع</th><th scope="col">ملاحظة</th></tr></thead><tbody><tr><td><code>model</code></td><td>string</td><td>مطلوب. معرّف نموذج أو اسم بديل.</td></tr><tr><td><code>messages</code></td><td>array</td><td>مطلوب. الأدوار <code>system</code> و<code>user</code> و<code>assistant</code> بمحتوى نصي.</td></tr><tr><td><code>stream</code></td><td>boolean</td><td>أحداث مرسلة من الخادم بدل استجابة واحدة. الافتراضي <code>false</code>.</td></tr><tr><td><code>max_tokens</code></td><td>integer</td><td>الحد الأعلى للرموز المولّدة.</td></tr><tr><td><code>temperature, top_p, top_k, min_p</code></td><td>number</td><td>المعاينة. كل قيمة تُفحص وتُرفض إن خرجت عن المدى.</td></tr><tr><td><code>presence_penalty, frequency_penalty</code></td><td>number</td><td>بين -2 و2.</td></tr><tr><td><code>logit_bias</code></td><td>object</td><td>معرّف الرمز إلى انحياز بين -100 و100. حتى 1024 مدخلًا.</td></tr><tr><td><code>dry_multiplier, dry_*</code></td><td>number</td><td>يعاقب التسلسلات المتكررة، وهذا يقطع الحلقات التي لا تراها عقوبة الرمز.</td></tr><tr><td><code>response_format</code></td><td>object</td><td><code>text</code> أو <code>json_object</code> أو <code>json_schema</code>.</td></tr><tr><td><code>tools, tool_choice</code></td><td>array, value</td><td>استدعاء الدوال. انظر أدناه.</td></tr><tr><td><code>max_price_per_token_micro_usdc</code></td><td>integer</td><td>يرفض الطلب إن كان السعر أعلى، قبل أي احتساب.</td></tr></tbody></table></div> <p>تحمل الاستجابة النص، وسبب توقف التوليد، وتكلفته.</p> <pre class="code">{
+  "choices": [
+    {
+      "message": { "role": "assistant", "content": "Hello." },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 6,
+    "cost_micro_usdc": 6
+  }
+}</pre> <p><code>finish_reason</code> يكون <code>stop</code> عند انتهاء النموذج، و<code>length</code> عند بلوغ <code>max_tokens</code>، و<code>tool_calls</code> عند طلب دالة. و<code>prompt_tokens</code> هو عدد رموز الإدخال المحتسبة للطلب، و<code>prompt_tokens_measured</code> تكون <code>false</code> إذا تعذر احتسابها.</p> <h2>البث</h2> <p>مع <code>stream: true</code> تكون الاستجابة أحداثًا مرسلة من الخادم، قطعة نص لكل حدث، وتنتهي بـ<code>data: [DONE]</code>.</p> <pre class="code">data: {"choices":[{"delta":{"content":"Hel"}}]}
+
+data: {"choices":[{"delta":{"content":"lo"}}]}
+
+data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]</pre> <p>قد يستغرق الحدث الأول وقتًا على نموذج لم يُحمَّل بعد، وهذا سبب البث: ترى تقدمًا بدل انتظار استجابة واحدة. لا تضع مهلة بضع ثوانٍ على الحدث الأول.</p> <h2>استدعاء الأدوات</h2> <p>مرّر <code>tools</code> بشكل OpenAI فيستطيع النموذج الإجابة باستدعاء بدل نص. و<code>tool_choice</code> يقبل <code>auto</code> أو <code>required</code> أو <code>none</code> أو اسم دالة.</p> <pre class="code">{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": { "name": "get_weather", "arguments": "{\"city\":\"Oslo\"}" }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ]
+}</pre> <p>أعِد النتيجة كرسالة مستخدم واسأل مرة أخرى. الاستدعاء المبثوث يصل كاملًا في نهاية البث، لأن الاسم والوسائط لا يمكن فصلهما قبل وجود الاثنين.</p> <h2>الإخراج المهيكل</h2> <p><code>response_format</code> مع <code>json_object</code> يعيد كائن JSON. ومع <code>json_schema</code> يتبع الإخراج مخططك، وحين لا يقبل المخطط إلا مجموعة منتهية من المستندات يتوقف التوليد وحده: النص يُحلَّل و<code>finish_reason</code> هو <code>stop</code>. والكائن المفتوح قد ينمو حتى <code>max_tokens</code>، فأعطه ميزانية واقعية.</p> <h2>نماذج التفكير</h2> <p>النموذج الذي يفكر قبل أن يجيب يعيد التفكير في <code>reasoning_content</code> منفصلًا عن <code>content</code>. وكلاهما داخل عدد الرموز المولّدة.</p> <h2>المعاملات المرفوضة</h2> <p>هذه تعيد <code>400</code> مع <code>unsupported_parameter</code> بدل أن تُتجاهل: <code>stop</code> و<code>seed</code> و<code>logprobs</code> وأكثر من نتيجة واحدة وأكثر من عنصر وسائط في الطلب، وكل ما هو خارج الجدول أعلاه.</p> <h2>الأخطاء</h2> <p>يحمل جسم الخطأ <code>code</code> ورسالة وراية <code>retryable</code>، فيستطيع العميل أن يقرر دون مطابقة النص.</p> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">الحالة</th><th scope="col">الرمز</th><th scope="col">ما يجب فعله</th></tr></thead><tbody><tr><td>400</td><td><code>unsupported_parameter</code></td><td>غيّر أو أزل المعامل المذكور في الرسالة.</td></tr><tr><td>401</td><td><code>invalid_api_key</code></td><td>المفتاح غائب أو مسحوب أو ليس بصيغته. وإضافة رصيد إلى مفتاح مسحوب لا تنفع: استخدم بديله.</td></tr><tr><td>402</td><td><code>insufficient_quota</code></td><td>السعر أعلى من حدك، أو المفتاح بلا رصيد بعد. لم يُحتسب شيء.</td></tr><tr><td>404</td><td><code>model_not_found</code></td><td>لا يوجد هذا النموذج. القائمة في <code>GET /v1/models</code>.</td></tr><tr><td>409</td><td><code>idempotency_in_progress</code></td><td>انتظر <code>Retry-After</code> ثم اسأل مرة أخرى.</td></tr><tr><td>429</td><td><code>rate_limited</code></td><td>أبطئ ثم أعد المحاولة بتراجع تدريجي.</td></tr><tr><td>503</td><td><code>unavailable</code></td><td>تعذّر تقديم الطلب هذه المرة. أعد المحاولة بتراجع تدريجي.</td></tr></tbody></table></div> <p><a href="/ar/docs/billing/">الفوترة</a> تشرح أي الإخفاقات مجاني وكيف تعيد المحاولة دون أن تُحتسب مرتين.</p> <h2>أسئلة</h2> <div class="faq"><details><summary>ما عنوان الأساس؟</summary> <div class="answer"><code>https://api.autarcho.com/v1</code>. الشكل هو شكل chat-completions في OpenAI، لذا لا يغيّر عميل يستخدم OpenAI أصلًا سوى العنوان والمفتاح.</div></details><details><summary>أي معاملات OpenAI تعمل وأيها يُرفض؟</summary> <div class="answer">يعمل البث و<code>max_tokens</code> ومعاملات العيّنة والغرامات و<code>logit_bias</code> و<code>response_format</code> و<code>tools</code> و<code>tool_choice</code>. ويُرفض <code>stop</code> و<code>seed</code> و<code>logprobs</code> وطلب أكثر من جواب واحد، والخطأ يسمّي المعامل.</div></details><details><summary>كيف أُشغّل البث؟</summary> <div class="answer">أرسل <code>"stream": true</code>. يأتي الجواب كأحداث مرسلة من الخادم، سطر <code>data:</code> لكل جزء، وينتهي بـ <code>data: [DONE]</code>.</div></details><details><summary>كيف تعود استدعاءات الأدوات؟</summary> <div class="answer">تعود كـ<code>tool_calls</code> مع <code>content: null</code> و<code>finish_reason: "tool_calls"</code>. وفي البث يُحتجز الاستدعاء ثم يُرسل في النهاية، لأن الاسم والوسائط لا ينفصلان قبل وجودهما معًا.</div></details><details><summary>ماذا تعني رموز الخطأ؟</summary> <div class="answer"><code>400</code> معامل غير مدعوم، <code>401</code> المفتاح غير صالح، <code>402</code> لا رصيد للمفتاح، <code>404</code> النموذج ليس في الكتالوج، <code>409</code> طلب متكرر الأثر ما زال يعمل، <code>429</code> طلبات كثيرة جدًا، <code>503</code> النموذج موجود لكن لا أحد يخدمه في تلك اللحظة.</div></details><details><summary>أي الإخفاقات مجانية؟</summary> <div class="answer">كل ما يُرفض قبل أن يعمل النموذج: معامل غير مدعوم، مفتاح خاطئ، رصيد فارغ، نموذج مجهول، حدّ معدّل. هذه الأجوبة لا تحسب شيئًا.</div></details><details><summary>هل إعادة المحاولة آمنة؟</summary> <div class="answer">مع ترويسة <code>Idempotency-Key</code> لا يمكن أن تُحسب إعادة المحاولة مرتين. والطلب غير المتدفق المكتمل يعيد الجواب المحفوظ، أما المتدفق فيجيب <code>409</code>، لأن الشبكة لا تحتفظ بالأجوبة المكتملة.</div></details><details><summary>كيف أعرف تكلفة الطلب؟</summary> <div class="answer">يحمل الجواب <code>usage.cost_micro_usdc</code>، وهو المبلغ المحتسب لذلك الطلب. ويقرأ <code>GET /model/{hash}/price</code> السعرين بلا مفتاح. رموز الإدخال تُحسب وتُحتسب بسعر الإدخال، أو بربع سعر الإخراج إذا لم يحدد النموذج سعرًا.</div></details><details><summary>ما حدود المعدّل؟</summary> <div class="answer">الطلبات محدودة بحسب عنوان العميل. <code>429 rate_limited</code> يعني الانتظار ثم الإرسال مرة أخرى، وليس خطأً في الطلب.</div></details><details><summary>كيف تعمل الدفعات؟</summary> <div class="answer"><code>POST /v1/batches</code> يستقبل طلبات محادثة كثيرة ويضعها في قائمة ويعيد معرّفًا. وتأتي الأجوبة بصيغة JSONL من <code>GET /v1/batches/{id}/results</code>. والإلغاء يعيد فقط البنود التي لم تبدأ.</div></details></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/ar/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">شبكة استدلال لامركزية لنماذج GGUF المفتوحة.</p></div> <nav class="footer-links" aria-label="التنقل في التذييل"><a href="/go/chat?src=footer">المحادثة</a> <a href="/ar/use/">كيفية الاستخدام</a> <a href="/ar/use/#openai">API</a> <a href="/ar/models/">النماذج</a> <a href="/ar/docs/">الوثائق</a> <a href="/ar/earn/">تشغيل وركر</a> <a href="/ar/workers/">دليل الوركر</a> <a href="/ar/eula/">رخصة الوركر</a> <a href="/ar/terms/">الشروط</a> <a href="/ar/privacy/">الخصوصية</a> <a href="/ar/contact/">اتصل بنا</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>المدفوعات بعملة USDC على شبكة Solana الرئيسية</span></div> <p class="footer-note">الوثائق ودليل الوركر والصفحات القانونية بالإنجليزية.</p></div></footer> 
+  </body>
+</html>

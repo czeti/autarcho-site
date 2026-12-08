@@ -1,0 +1,1 @@
+import{c as n,a as e}from"../chunks/DKVnSdR8.js";import{f as m}from"../chunks/CbG4zxxS.js";import{s as p}from"../chunks/1FPApRyd.js";import{D as i}from"../chunks/Cqo0eeKs.js";function $(r,t){i(r,{lang:"en",children:(a,f)=>{var o=n(),s=m(o);p(s,()=>t.children),e(a,o)},$$slots:{default:!0}})}export{$ as component};

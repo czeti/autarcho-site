@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="Az Autarcho API referenciája: végpontok, kérés- és válaszmezők, streamelés, eszközhívások, JSON-kimenet és az elutasított paraméterek."/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/hu/docs/api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/docs/api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/docs/api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/docs/api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/docs/api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/docs/api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/docs/api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/docs/api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/docs/api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/docs/api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/docs/api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/docs/api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/docs/api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/docs/api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/docs/api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/docs/api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/docs/api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="hu_HU"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="API-referencia | Autarcho"/> <meta property="og:description" content="Az Autarcho API referenciája: végpontok, kérés- és válaszmezők, streamelés, eszközhívások, JSON-kimenet és az elutasított paraméterek."/> <meta property="og:url" content="https://autarcho.com/hu/docs/api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="API-referencia | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="API-referencia | Autarcho"/> <meta name="twitter:description" content="Az Autarcho API referenciája: végpontok, kérés- és válaszmezők, streamelés, eszközhívások, JSON-kimenet és az elutasított paraméterek."/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="API-referencia | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "API-referencia",
+      "description": "Az Autarcho API referenciája: végpontok, kérés- és válaszmezők, streamelés, eszközhívások, JSON-kimenet és az elutasított paraméterek.",
+      "url": "https://autarcho.com/hu/docs/api/",
+      "inLanguage": "hu",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "hu",
+      "url": "https://autarcho.com/hu/docs/api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Mi az alap URL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "https://api.autarcho.com/v1. A forma az OpenAI chat-completions formája, így egy kliens, amely már beszél OpenAI-val, csak a címet és a kulcsot cseréli."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mely OpenAI paraméterek működnek, és melyeket utasítjuk el?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Működik a streamelés, a max_tokens, a mintavételi paraméterek, a büntetések, a logit_bias, a response_format, a tools és a tool_choice. Elutasítjuk a stop, seed, logprobs paramétert és egynél több választ, és a hiba megnevezi a paramétert."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hogyan kapcsolom be a streamelést?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Küldd a \"stream\": true értéket. A válasz server-sent events, darabonként egy data: sor, a végén data: [DONE]."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hogyan jönnek vissza az eszközhívások?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "tool_calls formában, content: null és finish_reason: \"tool_calls\" mellett. Streameléskor a hívás összegyűlik és a végén megy ki, mert a név és az argumentumok nem választhatók szét, amíg mindkettő nincs meg."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mit jelentenek a hibakódok?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "400 nem támogatott paraméter, 401 érvénytelen kulcs, 402 nincs hitel a kulcson, 404 a modell nincs a katalógusban, 409 egy idempotens kérés még fut, 429 túl sok kérés, 503 a modell létezik, de abban a másodpercben senki nem szolgálja ki."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mely hibák ingyenesek?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Minden, ami a modell indulása előtt elutasításra kerül: nem támogatott paraméter, rossz kulcs, üres egyenleg, ismeretlen modell, gyakorisági korlát. Ezek a válaszok nem számolnak fel semmit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Biztonságos újrapróbálni?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Idempotency-Key fejléccel az újrapróbálás nem számolható fel kétszer. A lezárt, nem streamelt kérés a tárolt választ adja vissza; a streamelt 409-et, mert a hálózat nem tart meg kész válaszokat."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Honnan tudom, mennyibe került egy kérés?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A válasz usage.cost_micro_usdc mezője a kérésért felszámított összeg. A GET /model/{hash}/price kulcs nélkül olvassa mindkét árat. A bemeneti tokenek is beszámítanak, a bemeneti áron, vagy a kimeneti ár negyedén, ha a modell nem állít be sajátot."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mik a gyakorisági korlátok?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A kérések ügyfélcímenként korlátozottak. A 429 rate_limited azt jelenti, várj és küldd újra; ez nem a kérés hibája."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hogyan működnek a kötegek?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A POST /v1/batches sok csevegőkérést fogad, sorba állít és egy id-t ad vissza. A válaszok JSONL-ben jönnek a GET /v1/batches/{id}/results címen. A megszakítás csak azokat a tételeket téríti vissza, amelyek soha nem indultak el."
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>API-referencia | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">Ugrás a tartalomra</a> <header class="site-header"><div class="wrap"><a class="brand" href="/hu/" aria-label="Autarcho főoldal"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="Fő navigáció"><a href="/hu/use/">Használat</a><a href="/hu/models/">Modellek</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/hu/docs/" aria-current="page">Dokumentáció</a><a href="/hu/earn/">Worker futtatása</a><a class="nav-hide" href="/hu/workers/">Worker útmutató</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="Nyelv: Magyar"><span lang="hu" dir="ltr">Magyar</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/docs/api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/docs/api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/docs/api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/docs/api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/docs/api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/docs/api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/docs/api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/docs/api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/docs/api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/docs/api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/docs/api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/docs/api/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/docs/api/" hreflang="hu" lang="hu" dir="ltr" aria-current="true">Magyar</a></li><li><a href="/ro/docs/api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/docs/api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"><section class="wrap"><div class="docs"><nav class="docs-nav" aria-label="Dokumentáció"><div class="group"><p>Dokumentáció</p> <a href="/hu/docs/">Áttekintés</a><a href="/hu/docs/api/" aria-current="page">API-referencia</a><a href="/hu/docs/billing/">Számlázás</a><a href="/hu/docs/batches/">Kötegelt kérések</a></div> <div class="group"><p>Máshol</p> <a href="/hu/use/">Mennyibe kerül</a> <a href="/hu/models/">Modellek</a> <a href="/hu/start/">Fizetési útmutató</a></div></nav> <div class="docs-body prose"> <h1>API-referencia</h1> <p>Az API az OpenAI chat-completions formáját követi. Részhalmaz: minden, ami kívül esik rajta, olyan hibával utasíttatik el, amely megnevezi a paramétert, nem pedig csendben elfogadva és megváltoztatva.</p> <p>A lap géppel olvasható változata a <a href="https://api.autarcho.com/openapi.yaml">api.autarcho.com/openapi.yaml</a>, egy OpenAPI 3.1 dokumentum. Nem kell hozzá kulcs, így kliensgenerátor, szerkesztőbővítmény vagy agent-eszköz már azelőtt ráállhat, hogy bármi létezne.</p> <h2>A saját stack-edből</h2> <p>Minden, ami az OpenAI chat formáját beszéli, erre a bázis-URL-re mutat. Kettő, amiről kérdezni szoktak, a ma működő formában:</p> <pre class="code">curl https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer $AUTARCHO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "lfm2.5-350m", "messages": [{"role": "user", "content": "hello"}]}'</pre> <pre class="code">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(client.chat.completions.create(
+    model="lfm2.5-350m",
+    messages=[{"role": "user", "content": "hello"}],
+).choices[0].message.content)</pre> <pre class="code">from litellm import completion
+
+<span class="c"># A LiteLLM minden OpenAI-kompatibilis végpontot az openai/ előtaggal irányít.</span>
+response = completion(
+    model="openai/&lt;model>",
+    api_base="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+    messages=[{"role": "user", "content": "hello"}],
+)
+print(response.choices[0].message.content)</pre> <pre class="code">from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    model="&lt;model>",
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(llm.invoke("hello").content)</pre> <p>Akkor használd a hash-t, ha a hívásnak jövő hónapban is ugyanazt a modellt kell jelentenie. Az alias kényelem, és a modell tulajdonosa máshová irányíthatja; a hash maga a fájl. A verifikált katalógusból kikerült modell <code>404 model_not_found</code>-ot ad, és ez végleges, míg az online üzemeltető nélküli modell <code>503</code>-at ad, amit érdemes újrapróbálni. A generált tokenenkénti ár a <code>GET /model/{hash}/price</code>, így a költségkövetés olvashatja, nem kell beégetni.</p> <h2>Agenteknek</h2> <p>Van MCP-szerver agent-kliensekhez: <code>npx autarcho-mcp</code>. <code>list_models</code>, <code>get_price</code>, <code>chat_completion</code> és <code>get_balance</code> műveletet ad, csak <code>AUTARCHO_API_KEY</code> kell hozzá, és egy completiont 2048 generált tokenre korlátoz. Forrás és konfiguráció: <a href="https://www.npmjs.com/package/autarcho-mcp">npmjs.com/package/autarcho-mcp</a>.</p> <h2>Végpontok</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Metódus és útvonal</th><th scope="col">Mit tesz</th></tr></thead><tbody><tr><td><code>POST /v1/chat/completions</code></td><td>Egy completion egy beszélgetéshez.</td></tr><tr><td><code>GET /v1/models</code></td><td>A kulcsodhoz elérhető modellek.</td></tr><tr><td><code>GET /v1/models/{model}</code></td><td>Egy modell azonosító vagy alias szerint.</td></tr><tr><td><code>GET /model/{hash}/price</code></td><td>Ár. <code>?for_client=true</code> hozzáadásával nem kell kulcs.</td></tr><tr><td><code>POST /v1/batches</code></td><td>Kérések listája. Lásd: <a href="/hu/docs/batches/">kötegelt kérések</a>.</td></tr></tbody></table></div> <h2>Hitelesítés</h2> <p>Minden hívásnál küldd a <code>Authorization: Bearer ak_&lt;64 hex&gt;</code> fejlécet, kivéve az árlekérdezést. A kulcsokat a kliensed állítja elő, nem regisztrációs űrlap adja ki: nincs e-mail-ellenőrzés és nincs személyazonosság-vizsgálat. Az ilyen formátumú, még kredittel nem rendelkező kulcs <code>402</code>, akárcsak az elköltött egyenlegű kulcs. A hiányzó kulcs, vagy egy érték, amely nem lehet kulcs, <code>401</code>.</p> <h2>Chat completions</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Mező</th><th scope="col">Típus</th><th scope="col">Megjegyzés</th></tr></thead><tbody><tr><td><code>model</code></td><td>string</td><td>Kötelező. Modell-azonosító vagy alias.</td></tr><tr><td><code>messages</code></td><td>array</td><td>Kötelező. <code>system</code>, <code>user</code> és <code>assistant</code> szerep, szöveges tartalommal.</td></tr><tr><td><code>stream</code></td><td>boolean</td><td>Server-sent events egy válasz helyett. Alapértelmezés <code>false</code>.</td></tr><tr><td><code>max_tokens</code></td><td>integer</td><td>A generált tokenek felső korlátja.</td></tr><tr><td><code>temperature, top_p, top_k, min_p</code></td><td>number</td><td>Mintavételezés. Minden érték ellenőrzött, tartományon kívül elutasított.</td></tr><tr><td><code>presence_penalty, frequency_penalty</code></td><td>number</td><td>-2 és 2 között.</td></tr><tr><td><code>logit_bias</code></td><td>object</td><td>Token-azonosító -100 és 100 közötti eltoláshoz. Legfeljebb 1024 bejegyzés.</td></tr><tr><td><code>dry_multiplier, dry_*</code></td><td>number</td><td>Bünteti az ismétlődő sorozatokat, ami megszakítja a token-büntetés számára láthatatlan hurkokat.</td></tr><tr><td><code>response_format</code></td><td>object</td><td><code>text</code>, <code>json_object</code> vagy <code>json_schema</code>.</td></tr><tr><td><code>tools, tool_choice</code></td><td>array, value</td><td>Függvényhívás. Lásd alább.</td></tr><tr><td><code>max_price_per_token_micro_usdc</code></td><td>integer</td><td>Elutasítja a kérést, ha az ár efölött van, még bármilyen elszámolás előtt.</td></tr></tbody></table></div> <p>A válasz tartalmazza a szöveget, hogy miért állt le a generálás, és mennyibe került.</p> <pre class="code">{
+  "choices": [
+    {
+      "message": { "role": "assistant", "content": "Hello." },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 6,
+    "cost_micro_usdc": 6
+  }
+}</pre> <p><code>finish_reason</code> akkor <code>stop</code>, ha a modell végzett, <code>length</code>, ha elérte a <code>max_tokens</code>-t, és <code>tool_calls</code>, ha függvényt kért. A <code>prompt_tokens</code> a kéréshez megszámolt bemeneti tokenek száma, a <code>prompt_tokens_measured</code> pedig <code>false</code>, ha nem sikerült megszámolni őket.</p> <h2>Streamelés</h2> <p><code>stream: true</code> esetén a válasz server-sent events, eseményenként egy szövegrész, <code>data: [DONE]</code> zárással.</p> <pre class="code">data: {"choices":[{"delta":{"content":"Hel"}}]}
+
+data: {"choices":[{"delta":{"content":"lo"}}]}
+
+data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]</pre> <p>Egy még be nem töltött modellnél az első esemény sokáig tarthat, és épp ezért érdemes streamelni: haladást látsz egyetlen válaszra várakozás helyett. Ne állíts pár másodperces időtúllépést az első eseményre.</p> <h2>Eszközhívások</h2> <p>Add át a <code>tools</code> mezőt OpenAI formában, és a modell szöveg helyett hívással is válaszolhat. A <code>tool_choice</code> elfogadja: <code>auto</code>, <code>required</code>, <code>none</code> vagy egy megnevezett függvény.</p> <pre class="code">{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": { "name": "get_weather", "arguments": "{\"city\":\"Oslo\"}" }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ]
+}</pre> <p>Küldd vissza az eredményt felhasználói üzenetként, és kérdezz újra. A streamelt hívás a stream végén teljes egészében érkezik, mert a név és az argumentumok nem választhatók szét, amíg mindkettő nem létezik.</p> <h2>Strukturált kimenet</h2> <p><code>response_format</code> <code>json_object</code>-tel JSON-objektumot ad. <code>json_schema</code>-vel a kimenet a sémádat követi, és ha a séma csak véges dokumentumhalmazt enged meg, a generálás magától megáll: a szöveg parse-olható, a <code>finish_reason</code> pedig <code>stop</code>. Egy nyitott objektum a <code>max_tokens</code>-ig nőhet, adj neki reális keretet.</p> <h2>Gondolkodó modellek</h2> <p>A válasz előtt gondolkodó modell a gondolkodást a <code>reasoning_content</code> mezőben adja vissza, a <code>content</code>-től külön. Mindkettő a generált tokenszám része.</p> <h2>Elutasított paraméterek</h2> <p>Ezek <code>400</code>-at adnak <code>unsupported_parameter</code>-rel, nem pedig figyelmen kívül maradnak: <code>stop</code>, <code>seed</code>, <code>logprobs</code>, egynél több eredmény, egynél több médiaelem egy kérésben, és minden, ami a fenti táblázaton kívül esik.</p> <h2>Hibák</h2> <p>A hibatest <code>code</code>-ot, üzenetet és <code>retryable</code> jelzőt hordoz, így a kliens próza egyeztetése nélkül dönthet.</p> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Állapot</th><th scope="col">Kód</th><th scope="col">Mit tegyél</th></tr></thead><tbody><tr><td>400</td><td><code>unsupported_parameter</code></td><td>Módosítsd vagy távolítsd el az üzenetben megnevezett paramétert.</td></tr><tr><td>401</td><td><code>invalid_api_key</code></td><td>A kulcs hiányzik, visszavont, vagy nem kulcsformátumú. A visszavont kulcs feltöltése nem segít: használd a helyettesítőjét.</td></tr><tr><td>402</td><td><code>insufficient_quota</code></td><td>Az ár a korlátod felett van, vagy a kulcsnak még nincs kreditje. Semmit nem számoltunk fel.</td></tr><tr><td>404</td><td><code>model_not_found</code></td><td>Nincs ilyen modell. A lista a <code>GET /v1/models</code> válaszában van.</td></tr><tr><td>409</td><td><code>idempotency_in_progress</code></td><td>Várd ki a <code>Retry-After</code> értékét, és kérdezz újra.</td></tr><tr><td>429</td><td><code>rate_limited</code></td><td>Lassíts, majd próbáld újra visszalépéses késleltetéssel.</td></tr><tr><td>503</td><td><code>unavailable</code></td><td>A kérést most nem tudtuk kiszolgálni. Próbáld újra visszalépéses késleltetéssel.</td></tr></tbody></table></div> <p><a href="/hu/docs/billing/">A számlázás</a> elmagyarázza, mely hibák ingyenesek, és hogyan próbálható újra egy kérés dupla fizetés nélkül.</p> <h2>Kérdések</h2> <div class="faq"><details><summary>Mi az alap URL?</summary> <div class="answer"><code>https://api.autarcho.com/v1</code>. A forma az OpenAI chat-completions formája, így egy kliens, amely már beszél OpenAI-val, csak a címet és a kulcsot cseréli.</div></details><details><summary>Mely OpenAI paraméterek működnek, és melyeket utasítjuk el?</summary> <div class="answer">Működik a streamelés, a <code>max_tokens</code>, a mintavételi paraméterek, a büntetések, a <code>logit_bias</code>, a <code>response_format</code>, a <code>tools</code> és a <code>tool_choice</code>. Elutasítjuk a <code>stop</code>, <code>seed</code>, <code>logprobs</code> paramétert és egynél több választ, és a hiba megnevezi a paramétert.</div></details><details><summary>Hogyan kapcsolom be a streamelést?</summary> <div class="answer">Küldd a <code>"stream": true</code> értéket. A válasz server-sent events, darabonként egy <code>data:</code> sor, a végén <code>data: [DONE]</code>.</div></details><details><summary>Hogyan jönnek vissza az eszközhívások?</summary> <div class="answer"><code>tool_calls</code> formában, <code>content: null</code> és <code>finish_reason: "tool_calls"</code> mellett. Streameléskor a hívás összegyűlik és a végén megy ki, mert a név és az argumentumok nem választhatók szét, amíg mindkettő nincs meg.</div></details><details><summary>Mit jelentenek a hibakódok?</summary> <div class="answer"><code>400</code> nem támogatott paraméter, <code>401</code> érvénytelen kulcs, <code>402</code> nincs hitel a kulcson, <code>404</code> a modell nincs a katalógusban, <code>409</code> egy idempotens kérés még fut, <code>429</code> túl sok kérés, <code>503</code> a modell létezik, de abban a másodpercben senki nem szolgálja ki.</div></details><details><summary>Mely hibák ingyenesek?</summary> <div class="answer">Minden, ami a modell indulása előtt elutasításra kerül: nem támogatott paraméter, rossz kulcs, üres egyenleg, ismeretlen modell, gyakorisági korlát. Ezek a válaszok nem számolnak fel semmit.</div></details><details><summary>Biztonságos újrapróbálni?</summary> <div class="answer"><code>Idempotency-Key</code> fejléccel az újrapróbálás nem számolható fel kétszer. A lezárt, nem streamelt kérés a tárolt választ adja vissza; a streamelt <code>409</code>-et, mert a hálózat nem tart meg kész válaszokat.</div></details><details><summary>Honnan tudom, mennyibe került egy kérés?</summary> <div class="answer">A válasz <code>usage.cost_micro_usdc</code> mezője a kérésért felszámított összeg. A <code>GET /model/{hash}/price</code> kulcs nélkül olvassa mindkét árat. A bemeneti tokenek is beszámítanak, a bemeneti áron, vagy a kimeneti ár negyedén, ha a modell nem állít be sajátot.</div></details><details><summary>Mik a gyakorisági korlátok?</summary> <div class="answer">A kérések ügyfélcímenként korlátozottak. A <code>429 rate_limited</code> azt jelenti, várj és küldd újra; ez nem a kérés hibája.</div></details><details><summary>Hogyan működnek a kötegek?</summary> <div class="answer">A <code>POST /v1/batches</code> sok csevegőkérést fogad, sorba állít és egy id-t ad vissza. A válaszok JSONL-ben jönnek a <code>GET /v1/batches/{id}/results</code> címen. A megszakítás csak azokat a tételeket téríti vissza, amelyek soha nem indultak el.</div></details></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/hu/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">Decentralizált inferenciahálózat nyílt GGUF modellekhez.</p></div> <nav class="footer-links" aria-label="Lábléc navigáció"><a href="/go/chat?src=footer">Csevegés</a> <a href="/hu/use/">Használat</a> <a href="/hu/use/#openai">API</a> <a href="/hu/models/">Modellek</a> <a href="/hu/docs/">Dokumentáció</a> <a href="/hu/earn/">Worker futtatása</a> <a href="/hu/workers/">Worker útmutató</a> <a href="/hu/eula/">Worker EULA</a> <a href="/hu/terms/">Feltételek</a> <a href="/hu/privacy/">Adatvédelem</a> <a href="/hu/contact/">Kapcsolat</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>Kifizetés USDC-ben a Solana mainneten</span></div> <p class="footer-note">A dokumentáció, a worker útmutató és a jogi oldalak angolul vannak.</p></div></footer> 
+  </body>
+</html>

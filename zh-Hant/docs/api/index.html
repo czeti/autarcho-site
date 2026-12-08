@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="Autarcho API 參考：端點、請求與回應欄位、串流、工具呼叫、JSON 輸出，以及被拒絕的參數。"/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/zh-Hant/docs/api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/docs/api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/docs/api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/docs/api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/docs/api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/docs/api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/docs/api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/docs/api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/docs/api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/docs/api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/docs/api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/docs/api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/docs/api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/docs/api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/docs/api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/docs/api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/docs/api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="zh_TW"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="API 參考 | Autarcho"/> <meta property="og:description" content="Autarcho API 參考：端點、請求與回應欄位、串流、工具呼叫、JSON 輸出，以及被拒絕的參數。"/> <meta property="og:url" content="https://autarcho.com/zh-Hant/docs/api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="API 參考 | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="API 參考 | Autarcho"/> <meta name="twitter:description" content="Autarcho API 參考：端點、請求與回應欄位、串流、工具呼叫、JSON 輸出，以及被拒絕的參數。"/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="API 參考 | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "API 參考",
+      "description": "Autarcho API 參考：端點、請求與回應欄位、串流、工具呼叫、JSON 輸出，以及被拒絕的參數。",
+      "url": "https://autarcho.com/zh-Hant/docs/api/",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hant",
+      "url": "https://autarcho.com/zh-Hant/docs/api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "基底網址是什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "https://api.autarcho.com/v1。形式與 OpenAI 的 chat-completions 相同，所以已經在用 OpenAI 的用戶端只要換掉位址和金鑰。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "哪些 OpenAI 參數可用，哪些會被拒絕？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "串流、max_tokens、取樣參數、懲罰、logit_bias、response_format、tools 與 tool_choice 可用。stop、seed、logprobs 與一次要多個答案會被拒絕，錯誤訊息會指出是哪個參數。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼開啟串流？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送出 \"stream\": true。回應是 server-sent events，每個片段一行 data:，最後是 data: [DONE]。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "工具呼叫怎麼回來？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "以 tool_calls 回傳，content: null、finish_reason: \"tool_calls\"。串流時呼叫會先累積、最後才送出，因為名稱和引數在兩者都存在前無法分開。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "錯誤碼代表什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "400 參數不受支援，401 金鑰無效，402 金鑰沒有額度，404 目錄裡沒有這個模型，409 冪等請求仍在執行，429 請求太多，503 模型存在但那一秒沒人提供服務。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "哪些失敗不收費？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在模型啟動前就被拒絕的都免費：不受支援的參數、錯誤的金鑰、額度為零、不存在的模型、頻率限制。這些回應不會扣任何費用。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "重試安全嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "帶上 Idempotency-Key 標頭，重試不會被扣兩次。已完成的非串流請求會重播儲存的答案；串流的則回 409，因為網路不保留完成的回答。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "怎麼知道一次請求花了多少？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "回應裡的 usage.cost_micro_usdc 就是該次請求實際收取的金額。GET /model/{hash}/price 不用金鑰就能讀兩個價格。輸入的 token 也會計入，並依輸入單價收費；模型沒有設定時，為輸出單價的四分之一。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "頻率限制是什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "請求依用戶端位址限制。429 rate_limited 表示等一下再送，不是請求本身有錯。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "批次怎麼運作？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "POST /v1/batches 接受多筆對話請求，排入佇列並回傳 id。答案以 JSONL 從 GET /v1/batches/{id}/results 取得。取消只退還從未開始的項目。"
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>API 參考 | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至內容</a> <header class="site-header"><div class="wrap"><a class="brand" href="/zh-Hant/" aria-label="Autarcho 首頁"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="主要導覽"><a href="/zh-Hant/use/">使用方式</a><a href="/zh-Hant/models/">模型</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/zh-Hant/docs/" aria-current="page">文件</a><a href="/zh-Hant/earn/">執行 worker</a><a class="nav-hide" href="/zh-Hant/workers/">worker 指南</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="語言: 繁體中文"><span lang="zh-Hant" dir="ltr">繁體中文</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/docs/api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/docs/api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/docs/api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/docs/api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/docs/api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/docs/api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/docs/api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/docs/api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/docs/api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/docs/api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/docs/api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr" aria-current="true">繁體中文</a></li><li><a href="/ar/docs/api/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/docs/api/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/docs/api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/docs/api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"><section class="wrap"><div class="docs"><nav class="docs-nav" aria-label="文件"><div class="group"><p>文件</p> <a href="/zh-Hant/docs/">總覽</a><a href="/zh-Hant/docs/api/" aria-current="page">API 參考</a><a href="/zh-Hant/docs/billing/">計費</a><a href="/zh-Hant/docs/batches/">批次請求</a></div> <div class="group"><p>其他</p> <a href="/zh-Hant/use/">費用</a> <a href="/zh-Hant/models/">模型</a> <a href="/zh-Hant/start/">付款流程</a></div></nav> <div class="docs-body prose"> <h1>API 參考</h1> <p>API 依循 OpenAI 的 chat-completions 形式。它是一個子集：子集之外的東西會以指明參數名稱的錯誤被拒絕，而不是被接受後默默改掉。</p> <p>這一頁的機器可讀版本是 <a href="https://api.autarcho.com/openapi.yaml">api.autarcho.com/openapi.yaml</a>，一份 OpenAPI 3.1 文件。它不需要金鑰，因此用戶端產生器、編輯器外掛或 agent 工具可以在任何東西存在之前就指向它。</p> <h2>從你的技術堆疊</h2> <p>任何說 OpenAI 聊天形式的工具都指向這個基底 URL。以下是常被問到的兩個，以及目前可用的寫法：</p> <pre class="code">curl https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer $AUTARCHO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "lfm2.5-350m", "messages": [{"role": "user", "content": "hello"}]}'</pre> <pre class="code">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(client.chat.completions.create(
+    model="lfm2.5-350m",
+    messages=[{"role": "user", "content": "hello"}],
+).choices[0].message.content)</pre> <pre class="code">from litellm import completion
+
+<span class="c"># LiteLLM 以 openai/ 前綴轉送任何相容 OpenAI 的端點。</span>
+response = completion(
+    model="openai/&lt;model>",
+    api_base="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+    messages=[{"role": "user", "content": "hello"}],
+)
+print(response.choices[0].message.content)</pre> <pre class="code">from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    model="&lt;model>",
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(llm.invoke("hello").content)</pre> <p>當這個呼叫下個月必須指同一個模型時，請用雜湊。別名是方便，模型擁有者可以把它指到別處；雜湊就是那個檔案。離開已驗證目錄的模型會回 <code>404 model_not_found</code>，這是確定的；而沒有營運者在線上的模型回 <code>503</code>，值得重試。每個生成 token 的價格是 <code>GET /model/{hash}/price</code>，成本追蹤可以讀它，而不是寫死在程式裡。</p> <h2>給 agent</h2> <p>有給 agent 用戶端的 MCP 伺服器：<code>npx autarcho-mcp</code>。它提供 <code>list_models</code>、<code>get_price</code>、<code>chat_completion</code> 與 <code>get_balance</code>，只需要 <code>AUTARCHO_API_KEY</code>，並把單次完成限制在 2048 個生成 token。原始碼與設定：<a href="https://www.npmjs.com/package/autarcho-mcp">npmjs.com/package/autarcho-mcp</a>。</p> <h2>端點</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">方法與路徑</th><th scope="col">功能</th></tr></thead><tbody><tr><td><code>POST /v1/chat/completions</code></td><td>一段對話的一次完成。</td></tr><tr><td><code>GET /v1/models</code></td><td>你的金鑰可用的模型。</td></tr><tr><td><code>GET /v1/models/{model}</code></td><td>依 id 或別名取得一個模型。</td></tr><tr><td><code>GET /model/{hash}/price</code></td><td>價格。加上 <code>?for_client=true</code> 就不需要金鑰。</td></tr><tr><td><code>POST /v1/batches</code></td><td>請求清單。見<a href="/zh-Hant/docs/batches/">批次請求</a>。</td></tr></tbody></table></div> <h2>驗證</h2> <p>除了查價之外，每次呼叫都送出 <code>Authorization: Bearer ak_&lt;64 hex&gt;</code>。金鑰由你的用戶端產生，不是透過註冊表單發放：沒有電子郵件驗證，也沒有身分檢查。符合該格式但還沒有額度的金鑰是 <code>402</code>，與額度用盡的金鑰相同。缺少金鑰，或根本不可能是金鑰的值，是 <code>401</code>。</p> <h2>Chat completions</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">欄位</th><th scope="col">型別</th><th scope="col">備註</th></tr></thead><tbody><tr><td><code>model</code></td><td>string</td><td>必填。模型 id 或別名。</td></tr><tr><td><code>messages</code></td><td>array</td><td>必填。<code>system</code>、<code>user</code>、<code>assistant</code> 角色，內容為字串。</td></tr><tr><td><code>stream</code></td><td>boolean</td><td>以 server-sent events 取代單一回應。預設 <code>false</code>。</td></tr><tr><td><code>max_tokens</code></td><td>integer</td><td>生成 token 的上限。</td></tr><tr><td><code>temperature, top_p, top_k, min_p</code></td><td>number</td><td>取樣。每個值都會驗證，超出範圍即拒絕。</td></tr><tr><td><code>presence_penalty, frequency_penalty</code></td><td>number</td><td>介於 -2 與 2 之間。</td></tr><tr><td><code>logit_bias</code></td><td>object</td><td>token id 對應 -100 到 100 的偏誤。最多 1024 筆。</td></tr><tr><td><code>dry_multiplier, dry_*</code></td><td>number</td><td>懲罰重複的序列，能打斷單一 token 懲罰看不見的迴圈。</td></tr><tr><td><code>response_format</code></td><td>object</td><td><code>text</code>、<code>json_object</code> 或 <code>json_schema</code>。</td></tr><tr><td><code>tools, tool_choice</code></td><td>array, value</td><td>函式呼叫。見下方。</td></tr><tr><td><code>max_price_per_token_micro_usdc</code></td><td>integer</td><td>若價格高於此值，在收費前拒絕請求。</td></tr></tbody></table></div> <p>回應包含文字、生成停止的原因，以及費用。</p> <pre class="code">{
+  "choices": [
+    {
+      "message": { "role": "assistant", "content": "Hello." },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 6,
+    "cost_micro_usdc": 6
+  }
+}</pre> <p><code>finish_reason</code> 在模型完成時為 <code>stop</code>，達到 <code>max_tokens</code> 時為 <code>length</code>，要求函式時為 <code>tool_calls</code>。<code>prompt_tokens</code> 是該請求實際計入的輸入 token 數，<code>prompt_tokens_measured</code> 在無法計入時為 <code>false</code>。</p> <h2>串流</h2> <p>使用 <code>stream: true</code> 時，回應是 server-sent events，每個事件一段文字，最後以 <code>data: [DONE]</code> 結束。</p> <pre class="code">data: {"choices":[{"delta":{"content":"Hel"}}]}
+
+data: {"choices":[{"delta":{"content":"lo"}}]}
+
+data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]</pre> <p>在尚未載入的模型上，第一個事件可能要等一段時間，這正是要串流的原因：你看得到進度，而不是等一個回應。不要對第一個事件設幾秒的逾時。</p> <h2>工具呼叫</h2> <p>以 OpenAI 的形式傳入 <code>tools</code>，模型就能以呼叫取代文字回答。<code>tool_choice</code> 接受 <code>auto</code>、<code>required</code>、<code>none</code> 或具名函式。</p> <pre class="code">{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": { "name": "get_weather", "arguments": "{\"city\":\"Oslo\"}" }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ]
+}</pre> <p>把結果當成使用者訊息送回並再問一次。串流的呼叫會在串流結束時完整送達，因為名稱與參數在兩者都存在之前無法拆開。</p> <h2>結構化輸出</h2> <p><code>response_format</code> 搭配 <code>json_object</code> 回傳 JSON 物件。搭配 <code>json_schema</code> 時輸出依你的結構描述，而當結構描述只允許有限的文件集合，生成會自行停止：文字可以解析，<code>finish_reason</code> 是 <code>stop</code>。開放的物件可能一路長到 <code>max_tokens</code>，請給它實際的預算。</p> <h2>推理模型</h2> <p>回答前會思考的模型會把思考放在 <code>reasoning_content</code>，與 <code>content</code> 分開。兩者都計入生成的 token 數。</p> <h2>被拒絕的參數</h2> <p>這些會回 <code>400</code> 並附 <code>unsupported_parameter</code>，而不是被忽略：<code>stop</code>、<code>seed</code>、<code>logprobs</code>、多於一個結果、一個請求中多於一個媒體項目，以及上表之外的一切。</p> <h2>錯誤</h2> <p>錯誤主體帶有 <code>code</code>、訊息與 <code>retryable</code> 旗標，用戶端不必比對文字就能判斷。</p> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">狀態</th><th scope="col">代碼</th><th scope="col">該怎麼做</th></tr></thead><tbody><tr><td>400</td><td><code>unsupported_parameter</code></td><td>修改或移除訊息中指名的那個參數。</td></tr><tr><td>401</td><td><code>invalid_api_key</code></td><td>金鑰缺少、已停用，或不是金鑰格式。替已停用的金鑰加值也沒用：請用它的替代品。</td></tr><tr><td>402</td><td><code>insufficient_quota</code></td><td>價格高於你的上限，或金鑰還沒有額度。沒有收取任何費用。</td></tr><tr><td>404</td><td><code>model_not_found</code></td><td>沒有這個模型。清單在 <code>GET /v1/models</code>。</td></tr><tr><td>409</td><td><code>idempotency_in_progress</code></td><td>等 <code>Retry-After</code> 之後再問一次。</td></tr><tr><td>429</td><td><code>rate_limited</code></td><td>放慢速度，再以退避方式重試。</td></tr><tr><td>503</td><td><code>unavailable</code></td><td>這次無法服務這個請求。以退避方式重試。</td></tr></tbody></table></div> <p><a href="/zh-Hant/docs/billing/">計費</a>說明哪些失敗免費，以及如何重試而不被收兩次錢。</p> <h2>問題</h2> <div class="faq"><details><summary>基底網址是什麼？</summary> <div class="answer"><code>https://api.autarcho.com/v1</code>。形式與 OpenAI 的 chat-completions 相同，所以已經在用 OpenAI 的用戶端只要換掉位址和金鑰。</div></details><details><summary>哪些 OpenAI 參數可用，哪些會被拒絕？</summary> <div class="answer">串流、<code>max_tokens</code>、取樣參數、懲罰、<code>logit_bias</code>、<code>response_format</code>、<code>tools</code> 與 <code>tool_choice</code> 可用。<code>stop</code>、<code>seed</code>、<code>logprobs</code> 與一次要多個答案會被拒絕，錯誤訊息會指出是哪個參數。</div></details><details><summary>怎麼開啟串流？</summary> <div class="answer">送出 <code>"stream": true</code>。回應是 server-sent events，每個片段一行 <code>data:</code>，最後是 <code>data: [DONE]</code>。</div></details><details><summary>工具呼叫怎麼回來？</summary> <div class="answer">以 <code>tool_calls</code> 回傳，<code>content: null</code>、<code>finish_reason: "tool_calls"</code>。串流時呼叫會先累積、最後才送出，因為名稱和引數在兩者都存在前無法分開。</div></details><details><summary>錯誤碼代表什麼？</summary> <div class="answer"><code>400</code> 參數不受支援，<code>401</code> 金鑰無效，<code>402</code> 金鑰沒有額度，<code>404</code> 目錄裡沒有這個模型，<code>409</code> 冪等請求仍在執行，<code>429</code> 請求太多，<code>503</code> 模型存在但那一秒沒人提供服務。</div></details><details><summary>哪些失敗不收費？</summary> <div class="answer">在模型啟動前就被拒絕的都免費：不受支援的參數、錯誤的金鑰、額度為零、不存在的模型、頻率限制。這些回應不會扣任何費用。</div></details><details><summary>重試安全嗎？</summary> <div class="answer">帶上 <code>Idempotency-Key</code> 標頭，重試不會被扣兩次。已完成的非串流請求會重播儲存的答案；串流的則回 <code>409</code>，因為網路不保留完成的回答。</div></details><details><summary>怎麼知道一次請求花了多少？</summary> <div class="answer">回應裡的 <code>usage.cost_micro_usdc</code> 就是該次請求實際收取的金額。<code>GET /model/{hash}/price</code> 不用金鑰就能讀兩個價格。輸入的 token 也會計入，並依輸入單價收費；模型沒有設定時，為輸出單價的四分之一。</div></details><details><summary>頻率限制是什麼？</summary> <div class="answer">請求依用戶端位址限制。<code>429 rate_limited</code> 表示等一下再送，不是請求本身有錯。</div></details><details><summary>批次怎麼運作？</summary> <div class="answer"><code>POST /v1/batches</code> 接受多筆對話請求，排入佇列並回傳 id。答案以 JSONL 從 <code>GET /v1/batches/{id}/results</code> 取得。取消只退還從未開始的項目。</div></details></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/zh-Hant/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">為開放 GGUF 模型打造的去中心化推論網路。</p></div> <nav class="footer-links" aria-label="頁尾導覽"><a href="/go/chat?src=footer">聊天</a> <a href="/zh-Hant/use/">使用方式</a> <a href="/zh-Hant/use/#openai">API</a> <a href="/zh-Hant/models/">模型</a> <a href="/zh-Hant/docs/">文件</a> <a href="/zh-Hant/earn/">執行 worker</a> <a href="/zh-Hant/workers/">worker 指南</a> <a href="/zh-Hant/eula/">worker 授權條款</a> <a href="/zh-Hant/terms/">服務條款</a> <a href="/zh-Hant/privacy/">隱私權</a> <a href="/zh-Hant/contact/">聯絡我們</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>以 Solana 主網上的 USDC 支付</span></div> <p class="footer-note">文件、worker 指南與法律頁面為英文。</p></div></footer> 
+  </body>
+</html>

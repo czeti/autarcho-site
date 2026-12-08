@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="GGUF-Modelle über eine OpenAI-kompatible API nutzen und nur die erzeugten Token bezahlen. Adresse, Schlüssel, Preise und die Stelle, an der dieser Endpunkt endet."/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/de/gguf-inference-api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/gguf-inference-api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/gguf-inference-api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/gguf-inference-api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/gguf-inference-api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/gguf-inference-api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/gguf-inference-api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/gguf-inference-api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/gguf-inference-api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/gguf-inference-api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/gguf-inference-api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/gguf-inference-api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/gguf-inference-api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/gguf-inference-api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/gguf-inference-api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/gguf-inference-api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/gguf-inference-api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="de_DE"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="GGUF-Inferenz-API, OpenAI-kompatibel | Autarcho"/> <meta property="og:description" content="GGUF-Modelle über eine OpenAI-kompatible API nutzen und nur die erzeugten Token bezahlen. Adresse, Schlüssel, Preise und die Stelle, an der dieser Endpunkt endet."/> <meta property="og:url" content="https://autarcho.com/de/gguf-inference-api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="GGUF-Inferenz-API, OpenAI-kompatibel | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="GGUF-Inferenz-API, OpenAI-kompatibel | Autarcho"/> <meta name="twitter:description" content="GGUF-Modelle über eine OpenAI-kompatible API nutzen und nur die erzeugten Token bezahlen. Adresse, Schlüssel, Preise und die Stelle, an der dieser Endpunkt endet."/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="GGUF-Inferenz-API, OpenAI-kompatibel | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Eine GGUF-Inferenz-API.",
+      "description": "GGUF-Modelle über eine OpenAI-kompatible API nutzen und nur die erzeugten Token bezahlen. Adresse, Schlüssel, Preise und die Stelle, an der dieser Endpunkt endet.",
+      "url": "https://autarcho.com/de/gguf-inference-api/",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "de",
+      "url": "https://autarcho.com/de/gguf-inference-api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Brauche ich eine GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Die Modelle laufen auf Hardware anderer Leute. Sie brauchen einen Schlüssel und Guthaben; die GPU gehört dem, der die Anfrage beantwortet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich ein eigenes GGUF-Modell hinzufügen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Laden Sie die Datei mit einem Schlüssel hoch. Sie wird geprüft, bevor sie gelistet wird, und bekommt eine id, die Sie aufrufen können. Ein ungeprüftes Modell erscheint nicht und wird nicht bedient."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ist das genau die OpenAI-API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Eine Teilmenge davon. Alles außerhalb wird mit einer Fehlermeldung abgelehnt, die das Problem nennt. Das ist der Unterschied zwischen einem Client, der funktioniert, und einem, der still eine andere Antwort bekommt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kostet eine Anfrage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bezahlt werden die Token, die Sie senden, und die, die das Modell schreibt, nicht die Anfrage selbst. Jedes Modell hat seine eigenen Preise, sie stehen vor dem Senden fest, und der Standardpreis ergibt einen Dollar pro Million geschriebener Token, die Eingabe ein Viertel davon."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich den OpenAI-Client weiterverwenden, den ich schon habe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Adresse auf https://api.autarcho.com/v1 ändern und einen ak_-Schlüssel verwenden. Chat, Streaming, Tool-Aufrufe und JSON-Ausgabe nehmen dieselbe Anfrageform."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Welche Modelle kann ich aufrufen, und woher kommt die id?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GET /v1/models listet sie mit Preis und Dateigröße. Ins Feld model gehört die id von dort. Eine id meint immer dasselbe Modell, ein Spitzname nicht."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was passiert, wenn kein Rechner das Modell geladen hat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sie bekommen 503, und ein neuer Versuch lohnt sich: das Modell existiert, in dieser Sekunde läuft es nur nirgends. Ein Modell, das aus der Liste gefallen ist, antwortet 404 und kommt nicht zurück."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kann ich begrenzen, was eine Anfrage kosten darf?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Schicken Sie max_price_per_token_micro_usdc mit. Liegt der Preis darüber, wird die Anfrage abgelehnt, bevor etwas abgebucht wird, und eine automatische Schleife kann nicht davonlaufen."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Speichern Sie meine Prompts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. Ihre Unterhaltung speichert niemand: das Netz hält keine Historie, und die App legt sie auf Ihrem Gerät ab. Der Rechner, der einen Prompt ausführt, kann ihn während der Ausführung lesen, wie bei jeder gehosteten API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gibt es ein Abo oder einen Mindestbetrag?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Weder noch. Guthaben wird in USDC gekauft und pro Token verbraucht. Nichts verlängert sich, und ein Schlüssel ohne Guthaben wird abgelehnt, bevor ein Modell läuft."
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>GGUF-Inferenz-API, OpenAI-kompatibel | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">Zum Inhalt springen</a> <header class="site-header"><div class="wrap"><a class="brand" href="/de/" aria-label="Autarcho Startseite"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="Hauptnavigation"><a href="/de/use/">Netz nutzen</a><a href="/de/models/">Modelle</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/de/docs/">Doku</a><a href="/de/earn/">Worker betreiben</a><a class="nav-hide" href="/de/workers/">Worker-Anleitung</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="Sprache: Deutsch"><span lang="de" dir="ltr">Deutsch</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/gguf-inference-api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/gguf-inference-api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/gguf-inference-api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/gguf-inference-api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/gguf-inference-api/" hreflang="de" lang="de" dir="ltr" aria-current="true">Deutsch</a></li><li><a href="/fr/gguf-inference-api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/gguf-inference-api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/gguf-inference-api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/gguf-inference-api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/gguf-inference-api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/gguf-inference-api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/gguf-inference-api/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/gguf-inference-api/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/gguf-inference-api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/gguf-inference-api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"> <section class="hero"><div class="wrap"><h1>Eine GGUF-Inferenz-API.</h1> <p class="lede">GGUF ist das Format, in dem offene Modelle erscheinen: eine Datei je Modell, klein genug für einen Rechner. Sie brauchen keinen. Senden Sie eine Anfrage, und die Antwort kommt von einem Rechner, der das Modell hat.</p> <div class="btn-row"><a class="btn" href="/de/start/">Erste Anfrage senden <span class="arrow" aria-hidden="true">→</span></a> <a class="btn btn--ghost" href="/de/models/">Modelle ansehen</a></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>Was Sie bekommen</h2> <p>Zwei Zeilen, und ein bestehender OpenAI-Client zeigt hierher: die Adresse wird https://api.autarcho.com/v1, und der Schlüssel wird ein ak_-Schlüssel, den Sie selbst erzeugt haben. Sonst ändert sich nichts an der Anfrage, es ist nichts zu installieren, und es ist kein Tarif zu kaufen.</p> <p>Die Modelle sind offen. Jedes zeigt seinen Preis, bevor Sie senden, und bezahlt wird, was Sie senden, und was zurückkommt.</p></div></div></section> <section class="section section--wash"><div class="wrap"><div class="section-head"><h2>Der Aufruf</h2> <p class="lede">Drei Werte: die Adresse, ein Schlüssel und das Modell, das Sie wollen.</p></div> <div class="code-wrap"><pre class="code"><span class="c"># Adresse, Schlüssel, Modell: mehr ändert sich nicht</span>
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+)
+
+stream = client.chat.completions.create(
+    model="&lt;model id>",
+    messages=[{"role": "user", "content": "Hello"}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")</pre></div> <div class="prose mt-24"><p>Ein Schlüssel ist eine Zeichenkette, die Sie selbst bilden, <code>ak_</code> und 64 Zeichen. Niemand stellt ihn aus, nichts registriert ihn; die erste Zahlung hängt sich daran. Ein Schlüssel ohne Guthaben wird abgewiesen, bevor ein Modell läuft, und diese Abweisung kostet nichts.</p> <p>Dieselbe Anfrage mit dem offiziellen Python-Client:</p></div> <div class="code-wrap"><pre class="code">curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "&lt;model id>",
+    "messages": [{"role": "user", "content": "Hello"}],
+    "max_tokens": 64
+  }'</pre></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>Was es kostet</h2> <p>Bezahlt werden die Token, die Sie senden, und die, die das Modell schreibt. Ein langes Dokument mit kurzer Antwort wird auf beiden Seiten berechnet. Der Preis gilt je Modell; voreingestellt ist ein Dollar je Million geschriebener Token, die Eingabe kostet ein Viertel davon.</p> <p>Eine Anfrage kann eine Obergrenze tragen, <code>max_price_per_token_micro_usdc</code>. Ist das Modell teurer, wird die Anfrage abgelehnt, bevor etwas berechnet wird. Das ist der einfachste Weg, die Ausgaben einer automatischen Schleife zu begrenzen.</p> <p>Der geltende Preis braucht keinen Schlüssel: <code>GET /model/&lt;model id&gt;/price?for_client=true</code>.</p></div></div></section> <section class="section section--wash"><div class="wrap"><div class="prose"><h2>Ein Modell finden</h2> <p><code>GET /v1/models</code> listet die Modelle, die Ihr Schlüssel nutzen kann, mit Preis und Dateigröße. Nehmen Sie die id des Modells statt eines Spitznamens, wenn eine Anfrage auch nächsten Monat dasselbe Modell meinen soll: ein Spitzname ist Bequemlichkeit, und sein Besitzer kann ihn woandershin zeigen lassen.</p> <p>Ein Modell, das die Liste verlassen hat, antwortet mit <code>404</code> und kommt nicht zurück. Ein Modell, das gerade niemand laufen lässt, antwortet mit <code>503</code>, und ein neuer Versuch lohnt: es existiert, ist in dieser Sekunde nur nicht verfügbar.</p></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>Wo es endet</h2> <ul><li>Nur Text. Keine Bilder, kein Audio, keine Dateien.</li><li>Einige OpenAI-Parameter werden abgelehnt statt still ignoriert: <code>stop</code>, <code>seed</code>, <code>logprobs</code> und die Bitte um mehr als eine Antwort. Die Fehlermeldung nennt den Parameter.</li><li>Streaming, Tool-Aufrufe, JSON-Modus und JSON Schema funktionieren.</li><li>Wer das Modell laufen lässt, kann alles lesen, was Sie senden, wie bei jeder gehosteten API. Danach bleibt nichts: der Rechner schreibt kein Protokoll, und das Netz hält keine Kopie. Behandeln Sie einen Prompt wie etwas, das ein Fremder lesen kann, und schicken Sie keine Zugangsdaten mit.</li><li>Ein Modell in der Liste ist kein Versprechen, dass es verfügbar ist. Die Verfügbarkeit folgt dem, der es in diesem Moment laufen lässt.</li><li>Prompts werden weder berechnet noch gemessen, deshalb steht bei ihnen immer null.</li></ul></div></div></section> <section class="section section--wash"><div class="wrap"><div class="section-head"><h2>Fragen</h2></div> <div class="faq"><details><summary>Brauche ich eine GPU?</summary> <div class="answer">Nein. Die Modelle laufen auf Hardware anderer Leute. Sie brauchen einen Schlüssel und Guthaben; die GPU gehört dem, der die Anfrage beantwortet.</div></details><details><summary>Kann ich ein eigenes GGUF-Modell hinzufügen?</summary> <div class="answer">Ja. Laden Sie die Datei mit einem Schlüssel hoch. Sie wird geprüft, bevor sie gelistet wird, und bekommt eine id, die Sie aufrufen können. Ein ungeprüftes Modell erscheint nicht und wird nicht bedient.</div></details><details><summary>Ist das genau die OpenAI-API?</summary> <div class="answer">Eine Teilmenge davon. Alles außerhalb wird mit einer Fehlermeldung abgelehnt, die das Problem nennt. Das ist der Unterschied zwischen einem Client, der funktioniert, und einem, der still eine andere Antwort bekommt.</div></details><details><summary>Was kostet eine Anfrage?</summary> <div class="answer">Bezahlt werden die Token, die Sie senden, und die, die das Modell schreibt, nicht die Anfrage selbst. Jedes Modell hat seine eigenen Preise, sie stehen vor dem Senden fest, und der Standardpreis ergibt einen Dollar pro Million geschriebener Token, die Eingabe ein Viertel davon.</div></details><details><summary>Kann ich den OpenAI-Client weiterverwenden, den ich schon habe?</summary> <div class="answer">Ja. Adresse auf <code>https://api.autarcho.com/v1</code> ändern und einen <code>ak_</code>-Schlüssel verwenden. Chat, Streaming, Tool-Aufrufe und JSON-Ausgabe nehmen dieselbe Anfrageform.</div></details><details><summary>Welche Modelle kann ich aufrufen, und woher kommt die id?</summary> <div class="answer"><code>GET /v1/models</code> listet sie mit Preis und Dateigröße. Ins Feld <code>model</code> gehört die id von dort. Eine id meint immer dasselbe Modell, ein Spitzname nicht.</div></details><details><summary>Was passiert, wenn kein Rechner das Modell geladen hat?</summary> <div class="answer">Sie bekommen <code>503</code>, und ein neuer Versuch lohnt sich: das Modell existiert, in dieser Sekunde läuft es nur nirgends. Ein Modell, das aus der Liste gefallen ist, antwortet <code>404</code> und kommt nicht zurück.</div></details><details><summary>Kann ich begrenzen, was eine Anfrage kosten darf?</summary> <div class="answer">Ja. Schicken Sie <code>max_price_per_token_micro_usdc</code> mit. Liegt der Preis darüber, wird die Anfrage abgelehnt, bevor etwas abgebucht wird, und eine automatische Schleife kann nicht davonlaufen.</div></details><details><summary>Speichern Sie meine Prompts?</summary> <div class="answer">Nein. Ihre Unterhaltung speichert niemand: das Netz hält keine Historie, und die App legt sie auf Ihrem Gerät ab. Der Rechner, der einen Prompt ausführt, kann ihn während der Ausführung lesen, wie bei jeder gehosteten API.</div></details><details><summary>Gibt es ein Abo oder einen Mindestbetrag?</summary> <div class="answer">Weder noch. Guthaben wird in USDC gekauft und pro Token verbraucht. Nichts verlängert sich, und ein Schlüssel ohne Guthaben wird abgelehnt, bevor ein Modell läuft.</div></details></div></div></section> <section class="section--tight section--cta"><div class="wrap"><div class="cta-band"><h2>Senden Sie eine Anfrage.</h2> <div class="btn-row"><a class="btn" href="/de/start/">Mit einem Schlüssel starten</a> <a class="btn btn--ghost" href="/de/models/">Modelle ansehen</a></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/de/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">Ein dezentrales Inferenznetz für offene GGUF-Modelle.</p></div> <nav class="footer-links" aria-label="Fußzeilennavigation"><a href="/go/chat?src=footer">Chat</a> <a href="/de/use/">Netz nutzen</a> <a href="/de/use/#openai">API</a> <a href="/de/models/">Modelle</a> <a href="/de/docs/">Dokumentation</a> <a href="/de/earn/">Worker betreiben</a> <a href="/de/workers/">Worker-Anleitung</a> <a href="/de/eula/">Worker-EULA</a> <a href="/de/terms/">AGB</a> <a href="/de/privacy/">Datenschutz</a> <a href="/de/contact/">Kontakt</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>Auszahlungen in USDC auf Solana Mainnet</span></div> <p class="footer-note">Doku, Worker-Anleitung und rechtliche Seiten sind auf Englisch.</p></div></footer> 
+  </body>
+</html>

@@ -1,0 +1,125 @@
+# docker-compose.worker.yml: one remote worker, pointed at the public gateway.
+#
+# This is the compose file an operator uses to join Autarcho without gateway-side
+# intervention. It stands up one `autarcho-node`, onboards via
+# `/bootstrap.json`, and publishes no inbound ports.
+#
+#   mkdir -p autarcho-worker && cd autarcho-worker
+#   curl -fsSLO https://autarcho.com/workers/docker-compose.yml
+#   curl -fsSLO https://autarcho.com/workers/docker-compose.gpu.yml
+#   curl -fsSLO https://autarcho.com/workers/install.sh
+#   chmod +x install.sh
+#   ./install.sh --wallet <SOLANA_PUBKEY>
+#   docker compose pull && docker compose up -d
+#
+# Requirements:
+#   * Docker Engine + Compose v2.
+#   * Outbound TCP to the gateway on 443 (bootstrap + receipts) and 4001
+#     (libp2p). No inbound ports, port forwarding, or DNS setup.
+#   * A Solana mainnet USDC wallet address for payouts.
+#
+# The worker authenticates the gateway by its libp2p PeerId. No shared worker
+# token, account, or gateway-side allowlist entry is required.
+
+name: autarcho-worker
+
+services:
+  node:
+    image: ${REGISTRY:-ghcr.io/czeti}/node:${TAG:?set TAG in .env (e.g. 0.1.0)}
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    ulimits:
+      nofile: { soft: 65536, hard: 65536 }
+
+    environment:
+      # Quiet by default: the worker says what the operator must act on and
+      # nothing about how the system works. See worker.env.example for the
+      # verbose value to use when support asks for a log.
+      RUST_LOG: ${RUST_LOG:-info,libp2p_swarm=warn,libp2p_kad=error}
+
+      # ── identity: generated on first start, persisted on the volume.
+      # Keep this volume: the PeerId it derives is the worker's identity, and
+      # losing it means losing that identity and its receipt history.
+      AUTARCHO_KEYPAIR_PATH: /data/identity.key
+
+      # ── onboarding. The node fetches <GATEWAY_URL>/bootstrap.json at startup
+      # to learn where to submit receipts.
+      AUTARCHO_BOOTSTRAP_URL: ${GATEWAY_URL:?set GATEWAY_URL in .env}/bootstrap.json
+
+      # ── listen address. No inbound ports are needed, and the NAT'd case must
+      # not announce its internal address into the DHT.
+      AUTARCHO_LISTEN_ADDR: /ip4/0.0.0.0/tcp/0
+      AUTARCHO_ANNOUNCE_LISTEN_ADDR: "false"
+
+      # ── dial address. bootstrap.json does not hand the node a dialable
+      # multiaddr, so the operator/installer supplies the gateway's address.
+      # DNS multiaddrs are supported; the install script uses the /dns4/
+      # address returned by bootstrap.json.
+      AUTARCHO_BOOTSTRAP_PEERS: ${GATEWAY_P2P_ADDR:?set GATEWAY_P2P_ADDR in .env (run install.sh)}
+
+      # ── trusted-gateway allowlist. Required: the worker accepts jobs only
+      # from this PeerId. No shared token is needed on the public gateway.
+      AUTARCHO_TRUSTED_GATEWAYS: ${GATEWAY_PEER_ID:?set GATEWAY_PEER_ID in .env (run install.sh)}
+
+      # ── storage
+      AUTARCHO_MODEL_CACHE_DIR: /data/models
+      AUTARCHO_RECEIPT_STORAGE_PATH: /data/receipts.json
+      AUTARCHO_BLACKLIST_PATH: /data/blacklist.json
+      AUTARCHO_PEER_STORE: /data/peers.json
+
+      # ── cold fetch. `false` lets the worker fetch a model it does not hold;
+      # `true` serves only what is on disk and announces that set. The value is
+      # parsed strictly: a typo stops the worker rather than guessing between a
+      # metered download and a silent refusal.
+      AUTARCHO_SERVE_CACHED_ONLY: ${WORKER_SERVE_CACHED_ONLY:-false}
+
+      # ── receipts push (default off in code; turn on for this deployment)
+      AUTARCHO_RECEIPT_SUBMIT_ENABLED: "true"
+
+      # ── payout destination. Receipts carry this address so the payout
+      # service knows where to send USDC. Required for a paid worker.
+      AUTARCHO_SOLANA_WALLET: ${WORKER_SOLANA_WALLET:?set WORKER_SOLANA_WALLET in .env}
+
+      # ── capacity: default is 128 MiB, which advertises a worker that cannot
+      # serve a real model. Keep <= ~75% of the cgroup limit.
+      AUTARCHO_MAX_MEMORY_BYTES: ${WORKER_MAX_MEMORY_BYTES:-12884901888}
+      AUTARCHO_MAX_CONCURRENT_INFERENCE: ${WORKER_MAX_CONCURRENT_INFERENCE:-1}
+
+      # ── device selection. GPU overrides in docker-compose.gpu.yml.
+      AUTARCHO_GPU_DEVICE: ${WORKER_GPU_DEVICE:-cpu}
+
+      # ── HTTP surfaces bound to loopback inside the container only.
+      AUTARCHO_RECEIPTS_SERVER_ADDR: 127.0.0.1:8081
+      AUTARCHO_METRICS_ADDR: 127.0.0.1:9090
+
+    volumes:
+      - ${WORKER_DATA:-worker-data}:/data
+
+    deploy:
+      resources:
+        limits:
+          memory: ${WORKER_MEM_LIMIT:-16g}
+
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+
+    stop_grace_period: 45s
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+volumes:
+  worker-data:

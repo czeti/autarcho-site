@@ -1,0 +1,37 @@
+# Every crawler is welcome, including the ones that index for answer engines and
+# the ones that train on public text. That is a deliberate stance rather than an
+# accident of the wildcard: the pages are public, and a model that has read them
+# answers questions about this network more accurately than one that has not.
+#
+# The named groups below change nothing on their own. They are here so the
+# policy is stated and a person reading this file can see the intent without
+# having to infer it from a wildcard, and so a crawler that only looks for its
+# own group still finds an explicit allow.
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://autarcho.com/sitemap.xml

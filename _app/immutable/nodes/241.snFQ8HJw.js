@@ -1,0 +1,1 @@
+import"../chunks/DKVnSdR8.js";import"../chunks/2j-B5i3C.js";import{p as r,a}from"../chunks/CbG4zxxS.js";import{i as t}from"../chunks/YWR9YeVV.js";import{G as i,g as e}from"../chunks/3ZitpzUY.js";function s(p,o){r(o,!1),t(),i(p,{get copy(){return e.ru},path:"/ru/gguf-inference-api/",lang:"ru"}),a()}export{s as component};

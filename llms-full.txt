@@ -1,0 +1,3898 @@
+# Autarcho, in full
+
+Every English page on https://autarcho.com, as plain text.
+Generated from the built pages, so it cannot disagree with them.
+
+---
+
+Source: https://autarcho.com/
+
+# An OpenAI-compatible API, billed per token.
+
+Independent operators serve open GGUF models on their own hardware. You are billed for the tokens you send and the tokens it generates, at that model's price. There is no subscription, no account and no card:
+the key is made on your device, and the same key works against the OpenAI-compatible API.
+
+[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+
+```
+curl https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer $AUTARCHO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "lfm2.5-350m", "messages": [{"role": "user", "content": "hello"}]}'
+```
+
+Operators are paid in USDC on Solana mainnet. Prices are set per model and shown in the app
+before you send.
+
+## Use the chat.
+
+Credit is bought with USDC and spent per token. There is no subscription and nothing
+renews.
+
+- Metered per token, priced per model
+- Top up with USDC on Solana. No card and no sign-up
+
+[Open the chat](https://chat.autarcho.com)
+[What using it costs](https://autarcho.com/use/)
+
+## Run a worker.
+
+Serve GGUF models from your own machine and keep 80% of every job, paid in USDC on
+Solana. The worker makes outbound connections only.
+
+- 80% of job value, settled on-chain
+- A public payout address is the only wallet detail the worker needs
+
+[Run a worker](https://autarcho.com/earn/)
+[Requirements and install](https://autarcho.com/earn/#install)
+
+## What is different.
+
+**Account**
+None. The app generates a key on your device and only a hash of it is stored. There is no signup, no email and no profile.
+
+**Token**
+None. Operators are paid in USDC for jobs served. There is nothing to buy, hold or stake to take part.
+
+**Models**
+Models are GGUF files, added by the operators who run the hardware. Each one is checked before it is offered, and the app shows what is available right now.
+
+**Hardware**
+The network owns no GPUs. Operators run models on machines they already have, and a worker only makes outbound connections.
+
+## Bring your own client.
+
+There is an OpenAI-compatible chat-completions API at `https://api.autarcho.com/v1`. Point Open WebUI, Continue, aider, LangChain,
+or any other OpenAI-format client at it with your key. [The setup for each one](https://autarcho.com/works-with/) is one page.
+
+[Send your first request](https://autarcho.com/start/) [API details](https://autarcho.com/use/#openai)
+
+## Reading.
+
+[The GGUF inference API](https://autarcho.com/gguf-inference-api/) [What decentralised inference is](https://autarcho.com/decentralized-inference/)
+
+## What Autarcho is.
+
+Autarcho is not a model company. A model is added by uploading it, checked before it is
+listed, and shown in the app with whether it is available right now. Nothing is bundled
+with the client.
+
+Credit is bought once and spent per token. Operators keep 80% of each job; the remaining
+20% is the protocol fee. Payouts are USDC transfers on Solana mainnet, which can be
+checked on-chain.
+
+### It isn't
+
+- **Private end to end.** The connection is encrypted and nothing keeps your
+prompt or the reply, but the machine that runs them can read them while it runs, as with
+any hosted API.
+- **Uniform.** Models differ in size, context window and speed, because they
+run on different hardware. The app shows which are up.
+- **Open source.** The software is proprietary. What you can verify is the
+contract and the money.
+- **A guaranteed income.** Earnings depend on demand and on which models you
+serve.
+
+## Costs and payouts.
+
+There is no subscription and no allowance that resets. Credit is bought once and spent per
+token.
+
+**You pay**
+Per token, at the price the operator sets for that model. The current price is shown in
+the app before you send.
+
+**The operator keeps**
+80% of the job. The remaining 20% is the protocol fee.
+
+**Payouts**
+USDC on Solana mainnet, batched hourly, normally within about two hours of the work
+being verified. The first payout to a new wallet needs at least 2 USDC; anything below
+that is carried into the next batch.
+
+## Questions.
+
+#### Do I need an account?
+
+No. There is no signup. The app generates a key on your device and only a hash of it is stored, so the app cannot show the key again after you close it. A key in the form ak_ followed by 64 hex characters is the whole account.
+
+#### Do I need crypto to use the chat?
+
+Yes. Credit is bought with USDC on Solana. Card payments are not supported in this release. There is no card and no identity check, so the only thing you send is a wallet transfer.
+
+#### What do operators earn?
+
+80% of the value of each job served, in USDC on Solana mainnet. The remaining 20% is the protocol fee. Payouts are batched hourly: a completed receipt is held for one hour before it becomes eligible, so a payout normally lands within about two hours. There is no guaranteed amount. The first payout to a new wallet needs at least 2 USDC; anything below that is carried into the next batch.
+
+#### Is there a token to buy?
+
+No. There is no network token and nothing to stake. Clients pay for inference in USDC and operators are paid for the jobs they serve, to the Solana address they set at install.
+
+#### Can I add a model?
+
+Yes. Upload a GGUF file with a key. It is checked before it is listed, and a model that has not been checked is neither listed nor offered.
+
+#### Can an operator read my prompts?
+
+Yes. The prompt runs on the machine of the operator serving it, so that operator can read it. Do not send secrets or credentials.
+
+#### Is the software open source?
+
+No. The worker and server software are proprietary. What you can check is the contract (EULA version and hash recorded at install, pinned image tags, a pinned network PeerId) and the payouts, which are USDC transfers on Solana.
+
+#### What hardware does a worker need?
+
+x86_64 Linux with Docker Engine and Compose v2, or Windows 11 with WSL2 and Docker Desktop, 16 GB RAM, and 20 GB or more of free disk. A GPU is optional; CPU workers are supported. CUDA images are published for 61, 70, 75, 80, 86, 89, 90, 100 and 120; use the one matching the compute capability. AMD, Intel and an NVIDIA card without a matching tag use the Vulkan image. The 16 GB is the baseline for the worker, not a cap on model size: a model has to fit in the memory you give it.
+
+## Open the chat or install a worker.
+
+[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+
+---
+
+Source: https://autarcho.com/start/
+
+# Send your first request.
+
+Autarcho is an OpenAI-compatible API for open models, billed per token in USDC on Solana. Make a key, add credit, send a chat completion. There is no sign-up form and nothing to install. Credit is USDC on Solana, so you do not need a card, and you never send us a name, an email or an ID.
+
+The model runs on a machine someone else operates, so do not send anything you would not hand to a stranger.
+
+## Make a key
+
+A key is `ak_` followed by 64 lowercase hex characters. Generate one in your shell:
+
+```
+export AUTARCHO_KEY="ak_$(openssl rand -hex 32)"
+echo "$AUTARCHO_KEY"
+```
+
+Keep it. Only a hash of the key is stored, so nobody can show it to you again, and a key that is lost takes the balance under it with it.
+
+## Add credit
+
+Ask for a payment link under that key:
+
+```
+curl -sS -X POST "https://api.autarcho.com/deposits/intent?amount=10" \
+  -H "Authorization: Bearer $AUTARCHO_KEY"
+```
+
+The response carries the treasury address, the USDC mint, the amount and a `solana_pay_url`. Open that URL in any Solana wallet and pay it. Credit appears under the key once the transfer confirms. The amount is in USDC and defaults to 10.
+
+This is also where an account comes into being. A key is a random number, not a registration, so a key that has never taken a deposit has no balance and no history.
+
+## Send a request
+
+List what is available to this key, then send one message:
+
+```
+curl -sS https://api.autarcho.com/v1/models \
+  -H "Authorization: Bearer $AUTARCHO_KEY"
+
+curl -sS https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer $AUTARCHO_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "<model id>",
+    "messages": [{ "role": "user", "content": "Hello" }]
+  }'
+```
+
+The same request with the OpenAI Python client:
+
+```
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+)
+
+response = client.chat.completions.create(
+    model="<model id>",
+    messages=[{"role": "user", "content": "Hello"}],
+)
+print(response.choices[0].message.content)
+```
+
+## What does the API support?
+
+Chat completions in the OpenAI shape, with streaming. Text, plus one image, one recording or one clip in a request when the model accepts it.
+
+**Works**
+`messages`, `stream`, `max_tokens`, `temperature`, `top_p`, `top_k`, `min_p`, `presence_penalty`, `frequency_penalty`, `logit_bias`, the DRY repetition settings, `response_format` with `text`, `json_object` or `json_schema`, `tools` with `tool_choice`, and the `Idempotency-Key` header.
+
+**Refused**
+`stop`, `seed`, `logprobs`, `n` above 1, and non-text content. Each one is an error, not a silently ignored field.
+
+**Structured output**
+`response_format` with a `json_schema` makes the model produce a reply that matches that schema, rather than being asked to and usually complying. `json_object` asks for JSON with no schema attached.
+
+**Tool calls**
+A request with `tools` can return a call, and the result goes back as a `tool` message with its `tool_call_id`. The model reads that turn as text, so a loop works on every model here and not only on ones trained for a native tool block.
+
+**Reasoning models**
+A model that thinks before it answers returns the reasoning as `reasoning_content`, separate from `content`.
+
+**Lists**
+`POST /v1/batches` takes a set of chat requests in one submission and returns them as JSON Lines later, one line per finished request. Useful when a loop has more questions than a conversation. [The request shape](https://autarcho.com/use/#lists) is on the use page.
+
+Porting a client that already works against OpenAI? [The migration page](https://autarcho.com/migrate/) is the diff: three values to change and the five fields this endpoint refuses, with what to send instead.
+
+## What it costs
+
+You pay for the tokens you send and for the tokens the model writes. A model can set its own input rate; where it sets none, input costs a quarter of the output rate. The price is per token, set by the operator serving that model, and readable before you send anything with `GET /model/{hash}/price?for_client=true`.
+
+Add `max_price_per_token_micro_usdc` to a request and it is refused with a `402` if the model now costs more than that, before any credit is reserved. A request cannot spend more than the balance you hold.
+
+## When something goes wrong
+
+Errors carry a `code`, a `message` and a `retryable` flag. The flag is derived from the code, not the status, because two different `409`s mean opposite things: one says wait, the other says the key is spent.
+
+Send an `Idempotency-Key` header on any request you might retry. A retry with the same key and the same body is charged once. The same key with a different body is a `409`, because answering a changed question with the first answer would be worse than refusing.
+
+You are charged for tokens that were produced. A request refused before a model sees it costs nothing.
+
+Questions go to the Discord server or the Telegram channel. There is no support email.
+
+[Discord](https://discord.gg/4qx4rsCSE) · [Telegram](https://t.me/autarcho) · [Reddit](https://www.reddit.com/r/autarcho/)
+
+## Prefer a chat window?
+
+[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+
+---
+
+Source: https://autarcho.com/migrate/
+
+# Move an OpenAI client here.
+
+Three values change: the base URL, the key, and the model id. Everything else works the way it already does, except for four parameters listed below. Each one is an error that names itself rather than a field that disappears.
+
+## The three values
+
+If your client already accepts a base URL, this is the whole change. The key is made on your device and is not registered anywhere, and the [start page](https://autarcho.com/start/) has the three steps to create one and fund it.
+
+```
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+)
+```
+
+Model ids come from `GET /v1/models` with that key. They change as operators add and remove models, so read the list rather than pinning an id from a blog post.
+
+## What this endpoint refuses
+
+Four things an OpenAI client may send. Each returns a `400` with a `param` naming the field, so the failure points at the call site instead of producing a subtly different answer.
+
+**`stop`**
+Remove it. The reply will not stop where you asked, so use `max_tokens` and cut the text afterwards if the boundary matters.
+
+**`seed`**
+Remove it. There is no seed to send. `temperature: 0` is deterministic for a given model on a given machine, and that is the closest thing here to a fixed sample.
+
+**`logprobs`**
+Remove it. Token probabilities are not returned.
+
+**`n` > 1**
+Send separate requests. One request produces one completion.
+
+## Tool results
+
+An agent loop works as it does against OpenAI: send `tools`, take the `tool_calls` back, then send a `tool` message carrying the result and its `tool_call_id`.
+
+The model reads that turn as text, `Calling get_weather(...)` followed by `Tool result (get_weather): ...`. That is why the loop works on every model here and not only on models trained to read a native tool block. A tool-trained model is guided by text rather than formatted natively, and that is the trade.
+
+A loop with more questions than turns belongs in a list: the same chat requests, submitted together to `POST /v1/batches` and collected as JSON Lines afterwards. Each item is an ordinary chat request. [The request shape](https://autarcho.com/use/#lists) is on the use page.
+
+## What survives unchanged
+
+Streaming, `messages`, `max_tokens`, `temperature`, `top_p`, `presence_penalty` and `frequency_penalty` all behave as they do elsewhere. `tools` and `tool_choice` work for producing a call, the result goes back as a `tool` message, and `response_format` works for JSON, including a schema.
+
+Four extensions are also accepted: `top_k`, `min_p`, `logit_bias`, and the DRY repetition settings. The [start page](https://autarcho.com/start/) lists them with the rest.
+
+## Cost and retries
+
+You pay for input and output at two rates. Input is the cheaper side: a model that sets no input rate charges a quarter of the output rate, so a long document with a short answer is billed mostly on the input side.
+
+Add an `Idempotency-Key` header to any request you might retry. The same key with the same body is charged once, and the same key with a different body is a `409` rather than a silent answer to a different question.
+
+If you want a ceiling per request, send `max_price_per_token_micro_usdc`. A model priced above it is refused before any credit is reserved.
+
+## No key yet?
+
+[Send your first request](https://autarcho.com/start/) [What it costs](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/use/
+
+# Chat with open models.
+
+You pay for the tokens you send and the tokens the model writes. There is no subscription
+and no monthly minimum.
+
+[Open the chat](https://chat.autarcho.com)
+
+Topping up requires USDC on Solana. There is no card and no identity check. You send USDC from
+a wallet you control, and the balance is attached to the key you already made.
+
+## What it costs.
+
+Billing is per token, at two rates: what you send and what the model writes.
+
+**Billing**
+Per token, at the price set for the model you pick. You pay for the tokens you send and the
+tokens it generates, at those two rates.
+
+**Price**
+Set per model, per token, by the operator who publishes it. The current price for every
+model is shown in the app before you send anything. It can change. A month of use,
+worked through at the rate most models carry, is on the [pricing page](https://autarcho.com/pricing/).
+
+**Subscription**
+None.
+
+**Top-up**
+USDC on Solana. No card, no identity check, no subscription.
+
+## Choosing a model.
+
+The catalogue is whatever operators have registered. Models differ in size, context window
+and speed. The app shows which models are up and the current price of each one.
+
+Short replies, rewrites and extracting fields from an email work with small models. Longer
+inputs and harder questions need a larger one, when one is online.
+
+### Not for
+
+- Secrets, credentials, medical records, or anything confidential. The operator can
+read the prompt.
+- Code you would ship without reading it.
+- Arithmetic you need to be exact; a language model is not a calculator.
+- Anything where being wrong is expensive, unless you can check the answer.
+- A model that is offline. Availability depends on which operators are online.
+
+## What you pay.
+
+Credit is bought with USDC on Solana and spent per token. It is held in micro-USDC, so the
+arithmetic is exact rather than rounded.
+
+A message cannot spend more than the balance you hold. You pay for the tokens the model
+generates and for the tokens you send, at the two rates the model sets.
+
+Input is the cheaper side. A model can charge a quarter of the output rate for it, so a
+4,000-token document that returns a 120-token answer costs less than whole-message pricing
+suggests. The app shows both rates before you send.
+
+The operator who served the job keeps 80% of the charge. The remaining 20% is the
+protocol fee.
+
+## Use the OpenAI-compatible API.
+
+Point any OpenAI-compatible client at `https://api.autarcho.com/v1` and send
+your key as `Authorization: Bearer <key>`. The chat endpoint is `POST /v1/chat/completions`; `GET /v1/models` lists the catalogue.
+
+```
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+)
+
+stream = client.chat.completions.create(
+    model="<model id>",
+    messages=[{"role": "user", "content": "Hello"}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")
+```
+
+The [start page](https://autarcho.com/start/) has the key setup, the payment step and this request
+from a shell. Moving code that already talks to OpenAI? [The migration
+page](https://autarcho.com/migrate/) lists the five fields this endpoint refuses and what to send instead.
+
+Text, plus one image, one recording or one clip in a request when the model accepts it.
+Streaming, tool calls, JSON mode and JSON Schema output all work. Custom stop sequences, `seed`, `logprobs`, `n > 1` and a second media part are
+refused with an error rather than ignored. Model ids come from `GET /v1/models`. Every request accepts `max_price_per_token_micro_usdc`; a request priced above it is refused before
+anything is charged.
+
+## Send a list of requests.
+
+A list is a set of chat requests submitted in one call and collected later. Up to `1,000` at a time. Answers come back as JSON Lines when you ask for
+them, so nothing has to stay open while they are generated.
+
+```
+curl -s https://api.autarcho.com/v1/batches \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "<model id>",
+    "items": [
+      { "messages": [ { "role": "user", "content": "Hello" } ] },
+      { "messages": [ { "role": "user", "content": "Name three uses for a shed." } ] }
+    ]
+  }'
+```
+
+The submission returns a `batch_id` with a status URL and a results URL. Each
+finished request becomes one line carrying the question and the answer. How long a result
+stays readable comes from the API rather than from this page: the submission reports it as `retention_secs`.
+
+A request that never starts is refunded. So is one that fails without producing any text. `POST /v1/batches/{id}/cancel` refunds everything that has not started,
+and `GET /v1/batches` lists what you have already submitted.
+
+Items finish out of order, so read the whole set and order it by `seq`. Add an `Idempotency-Key` header if you might retry the submission: the same key with the
+same body returns the original `batch_id` and charges nothing again.
+
+## Questions.
+
+#### Do I need an account?
+
+No. There is no signup. A key is made on your device and only a hash of it is stored, so
+nobody can show it to you again. Keep a copy. A lost key takes the balance with it.
+
+#### Do I need a credit card or KYC?
+
+No. You pay with USDC on Solana, so there is no card. You never send a name, an email or
+an ID, and there is no verification step. The key you make in the app is the whole
+account. The payment is a public transfer from your wallet, so treat it as pseudonymous
+rather than anonymous.
+
+#### Can I cap what one request costs?
+
+On the API, yes. Send `max_price_per_token_micro_usdc` with a request and a
+model priced above it is refused before anything is charged. In the chat, the price of
+the selected model is shown before you send.
+
+#### Is there a free trial?
+
+Trial keys are issued directly during the preview. Outside an invited trial, the
+chat requires a funded balance.
+
+#### Can the operator see what I type?
+
+Yes, while it runs. The prompt is processed on the machine of the operator serving it, so
+that operator can read it. Nothing keeps it afterwards: the network stores no history, and
+the app keeps your history on your device. The Terms ask you not to send secrets.
+
+#### What happens if a model is offline?
+
+If no operator is online for a model, it is not offered. Availability depends on which
+operators are running.
+
+#### Is this cheaper than a subscription?
+
+It depends on how much you use it. For occasional use, per-token billing usually costs
+less than a flat plan. For heavy use, a flat plan can cost less.
+
+## Open the chat.
+
+[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+
+---
+
+Source: https://autarcho.com/models/
+
+# Models
+
+Every model here is a GGUF file, checked before it is listed. Each model sets its own price, and the table shows the unit it is billed in.
+
+[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+
+## Models and prices
+
+The app shows the same list, with the price in force and what is being served, before you send anything.
+
+| Model | File size | Price |
+| --- | --- | --- |
+| [GLM-4 9B](https://autarcho.com/models/glm-4-9b/) | 5.7 GB | 0.02 USDC per 1M generated tokens |
+| [LFM2 1.2B RAG](https://autarcho.com/models/lfm2-1.2b-rag/) | 697 MB | 0.005 USDC per 1M generated tokens |
+| [LFM2 1.2B Tool](https://autarcho.com/models/lfm2-1.2b-tool/) | 697 MB | 0.005 USDC per 1M generated tokens |
+| [LFM2.5 350M](https://autarcho.com/models/lfm2.5-350m/) | 219 MB | 0.01 USDC per 1M generated tokens |
+| [Phi-4 Mini Instruct](https://autarcho.com/models/phi-4-mini-instruct/) | 2.3 GB | 0.01 USDC per 1M generated tokens |
+| [Qwen2.5 Coder 3B](https://autarcho.com/models/qwen2.5-coder-3b/) | 2.0 GB | 0.01 USDC per 1M generated tokens |
+| [Qwen3 Embedding 0.6B](https://autarcho.com/models/qwen3-embedding-0.6b/) | 610 MB | 1.00 USDC per 1M requests |
+| [Qwen3-VL 2B](https://autarcho.com/models/qwen3-vl-2b/) | 1.0 GB | 0.03 USDC per 1M generated tokens |
+| [Ultravox 1B](https://autarcho.com/models/ultravox-1b/) | 770 MB | 0.03 USDC per 1M generated tokens |
+
+Prices are set per model and can change. A request is answered by an operator who has the model loaded, so what is available moves as operators come and go. You can see both in the app before you send anything.
+
+## How models are added
+
+**Upload**
+A GGUF file, sent with a key. The file hash is the model id, so two uploads of the same file are the same model.
+
+**Check**
+A model is listed only after it has been checked. An unchecked model appears in no listing and serves no request.
+
+**Price**
+Set per model, per generated token, by the operator who publishes it. The app answers with the price in force before you send.
+
+**Serving**
+A worker loads a model onto its own hardware. The network owns no GPUs, so whether a model answers depends on an operator running it at that moment.
+
+## Serving these models
+
+A worker earns 80% of what each job it serves is charged. Any model in the catalogue can be served by any machine that can hold it.
+
+[Run a worker](https://autarcho.com/earn/) [Send a request](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/pricing/
+
+# What a request costs
+
+Two rates per model: one for the tokens you send, one for the tokens it writes. No
+subscription, no minimum, and no charge for a request that never produced an answer.
+
+[Open the chat](https://chat.autarcho.com) [Models and rates](https://autarcho.com/models/)
+
+## How a request is priced
+
+A model publishes two rates. The output rate is per token written. The input rate is
+per million tokens sent, and a model that sets none charges a quarter of its output
+rate for input.
+
+The rate is a property of the model, not of the machine that answers. Two people using
+the same model pay the same rate, and a request costs the same whichever operator it
+reaches. Prices are set by whoever published the model, and the app shows the current
+rate before you send.
+
+| What is billed | Unit | Rate |
+| --- | --- | --- |
+| Tokens written by the model | per token | The model's output rate |
+| Tokens you send | per million tokens | The model's input rate, or a quarter of its output rate |
+| An image | per image | The model's per-image token count, at the output rate |
+| A recording | per second | The model's per-second token count, at the output rate |
+| A clip | per second | The model's per-second token count, at the output rate |
+
+Only one media part is accepted in a request, and a model that cannot read it refuses
+before anything is charged.
+
+## A month of use
+
+Three patterns, priced at 0.01 USDC per million tokens. That is the rate most of the
+catalogue carries, and input on those models is 0.002 USDC per million tokens. A model
+that sets its own rates bills differently, and the [catalogue](https://autarcho.com/models/) has
+the figure for each.
+
+| Usage | Requests a month | Tokens sent per request | Tokens written per request | Cost a month |
+| --- | --- | --- | --- | --- |
+| A support bot | 10,000 | 800 | 300 | 0.046 USDC |
+| Reading documents | 1,000 | 6,000 | 900 | 0.021 USDC |
+| Short drafts | 200,000 | 300 | 120 | 0.36 USDC |
+
+A request with 100 tokens sent and 300 written costs about 0.0032 USDC for a
+thousand of them, at the same rate. The app shows the exact figure for the model you
+pick, and the balance decreases by what was actually produced.
+
+## When nothing is charged
+
+- A request refused before it runs, such as one carrying a parameter this endpoint does not accept.
+- A request that fails without producing any text.
+- A request priced above the ceiling you set with `max_price_per_token_micro_usdc`.
+- A batch item that never starts.
+
+A stream that stops early is the one case that is charged in part: you pay for the
+tokens that arrived. That is deliberate. A request that could be abandoned after the
+answer had been read, and refunded, would be free inference for anyone who asked.
+
+## Paying
+
+Credit is bought with USDC on Solana. The app asks the service for a payment address,
+you send the transfer from a wallet you control, and the balance appears under your key
+once the transfer confirms. There is no card, no invoice and nothing that renews.
+
+A key is the whole account, so the balance is not portable: a key that is lost takes its
+balance with it. That is the trade for having no account to recover.
+
+## Questions
+
+#### Do I pay for what I send?
+
+Yes. A model can set its own rate for input, and where it sets none, input is billed at a quarter of its output rate. Every response reports what the request cost in cost_micro_usdc.
+
+#### Is there a subscription or a minimum?
+
+No. There is no subscription, no monthly minimum and no card. Credit is bought with USDC on Solana and sits under your key until it is spent.
+
+#### What happens if a request is refused?
+
+Nothing is charged. A request refused before it runs, one that fails without producing text, and one above the price ceiling you set all leave the balance unchanged.
+
+#### What happens if a stream stops early?
+
+You pay for the tokens that arrived, because they were delivered, and nothing for the rest.
+
+#### Can the price change?
+
+Yes. Each model has its own rates and they can change without a deploy. The app shows the current rate before you send, and max_price_per_token_micro_usdc refuses a request priced above a ceiling you choose.
+
+[Send your first request](https://autarcho.com/start/) [How billing works](https://autarcho.com/use/)
+
+Comparing this with another service? There is [one page per service](https://autarcho.com/vs/), and [a table of all of them](https://autarcho.com/alternatives/). If the question is how to spend
+less, [the levers that change the bill](https://autarcho.com/run-llm-inference-cheaply/) are on
+one page.
+
+---
+
+Source: https://autarcho.com/gguf-inference-api/
+
+# A GGUF inference API.
+
+GGUF is the format open models are published in: one file per model, small enough to run on a single machine. You do not need one. Send a request and the answer comes back from a machine that has it.
+
+[Send your first request](https://autarcho.com/start/) [See the models](https://autarcho.com/models/)
+
+## What you get
+
+Changing two lines points an existing OpenAI client here: the base URL becomes https://api.autarcho.com/v1, and the key becomes an ak_ key you made up. Nothing else in the request changes, there is nothing to install, and there is no plan to buy.
+
+The models are open ones. Each is listed with its price before you send anything, and you are charged for the words you send and the words that come back.
+
+## Calling it
+
+Three values: the address, a key, and the model you want.
+
+```
+# the address, the key and the model: that is the whole change
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+)
+
+stream = client.chat.completions.create(
+    model="<model id>",
+    messages=[{"role": "user", "content": "Hello"}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")
+```
+
+A key is a string you make up, `ak_` followed by 64 characters. Nobody issues it and nothing registers it; the first payment attaches to it. A key with no credit is turned away before any model runs, and that refusal costs nothing.
+
+The same request with the official Python client:
+
+```
+curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "<model id>",
+    "messages": [{"role": "user", "content": "Hello"}],
+    "max_tokens": 64
+  }'
+```
+
+## What it costs
+
+You pay for the tokens you send and for the tokens the model writes. A long document with a short answer is billed on both sides. Prices are set per model, and the default works out at one dollar per million tokens written, with input at a quarter of that rate.
+
+A request can carry a ceiling, `max_price_per_token_micro_usdc`. If the model costs more than that, the request is refused before anything is charged, which is the simplest way to bound what an automated loop can spend.
+
+The price in force needs no key: `GET /model/<model id>/price?for_client=true`.
+
+## Finding a model
+
+`GET /v1/models` lists the models available to your key, each with a price and a file size. Use the model's id rather than a nickname when a request has to mean the same model next month: a nickname is a convenience, and whoever owns it can point it somewhere else.
+
+A model that has left the list answers `404` and will not come back. A model nobody is running right now answers `503`, which is worth retrying: it exists, it is just not available this second.
+
+## Where it stops
+
+- Text, and one image, one recording or one clip in a request. No other file types.
+- A few OpenAI parameters are refused, and the refusal names the parameter, rather than being dropped: `stop`, `seed`, `logprobs`, and asking for more than one answer at a time. The error names the parameter.
+- Streaming, tool calls, JSON mode and JSON Schema all work.
+- Whoever runs the model can read what you send, as with any hosted API. Nothing is stored afterwards: the machine writes no transcript, and no copy is kept. Treat a prompt as something a stranger could read, and keep credentials out of it.
+- A model in the list is not a promise that it is available. Availability follows whoever is running it at that moment.
+- The prompt is counted and billed at the input rate, or at a quarter of the output rate when the model sets none. When the count is unavailable, the response says so and the input is not charged.
+
+## Questions
+
+#### Do I need a GPU?
+
+No. The models run on hardware other people own. You need a key and credit; the GPU belongs to whoever answers the request.
+
+#### Can I add my own GGUF model?
+
+Yes. Upload the file with a key. It is checked before it is listed, and it gets an id you can call. A model that has not been checked is neither listed nor offered.
+
+#### Is it exactly the OpenAI API?
+
+A subset of it. Anything outside the subset is refused with an error that names what was wrong, which is the difference between a client that works and one that gets a different answer without saying so.
+
+#### How much does a request cost?
+
+You pay for the tokens you send and for the tokens the model writes, and nothing for the request itself. Each model has its own prices, shown before you send, and the default works out at one dollar per million tokens written, with input at a quarter of that rate.
+
+#### Can I use the OpenAI client I already have?
+
+Yes. Change the address to `https://api.autarcho.com/v1` and use an `ak_` key. Chat, streaming, tool calls and JSON output take the same request shape.
+
+#### Which models can I call, and where does the id come from?
+
+`GET /v1/models` lists them with a price and a file size. Send the id it returns in the `model` field. An id always means the same model; a nickname does not.
+
+#### What happens if no machine has the model loaded?
+
+You get `503`, and it is worth retrying: the model exists, nobody is running it this second. A model that left the list answers `404` and does not come back.
+
+#### Can I cap what one request is allowed to spend?
+
+Yes. Send `max_price_per_token_micro_usdc`. Above that price the request is refused before anything is charged, so an automated loop cannot run away.
+
+#### Do you keep my prompts?
+
+No. Nothing keeps your conversation: the network stores no history, and the app keeps yours on your own device. The machine that runs a prompt can read it while it runs, like any hosted API.
+
+#### Is there a subscription or a minimum spend?
+
+Neither. Credit is bought in USDC and spent per token. Nothing renews, and a key with no credit is refused before a model runs.
+
+## Send a request.
+
+[Start with a key](https://autarcho.com/start/) [See the models](https://autarcho.com/models/)
+
+---
+
+Source: https://autarcho.com/decentralized-inference/
+
+# What decentralised inference is.
+
+Most AI runs in one company's data centre. Here the models run on machines owned by many different people, and each request goes to one of them.
+
+[Send your first request](https://autarcho.com/start/) [Run a worker](https://autarcho.com/earn/)
+
+## How the pieces fit
+
+Three parts. The people who run models on their own hardware. The service that decides which of them answers you. And you, with a key. Nobody holds anyone else's files, and there is no account in the usual sense: a balance is attached to a string you made up.
+
+You send a request, it goes to a machine that has the model ready, the answer streams back, and you are charged for what was written. The work is recorded on both sides, so the person who ran it can be paid and neither side can later disagree about what happened.
+
+## What it buys
+
+**No single owner of capacity**
+Capacity is whoever is online. A model running on forty machines does not stop because one of them does. A model running on one stops when that one does, and the network says so instead of pretending otherwise.
+
+**Pay for what you use**
+There is no subscription and no monthly minimum. An idle month costs nothing, which is the difference that matters for work that arrives in bursts.
+
+**Payments anyone can check**
+Money moves in USDC on Solana, visible in the wallet of the person who did the work and in any block explorer. Checking that someone was paid does not require taking this page's word for it.
+
+**Anyone can join**
+A machine that serves models needs to be x86_64, run Docker and have a public address to be paid at. There is no application, no token to buy and nothing to stake.
+
+## What it costs
+
+**Speed varies**
+Two requests to the same model can land on different hardware. How fast the answer starts and how fast it flows depend on the machine and on what else it is doing at that moment.
+
+**Availability follows supply**
+A model nobody is running is not offered. That is honest, and it is still a real limit for anything that has to answer at a fixed time.
+
+**Whoever runs it can read your prompt**
+Any hosted API runs your request on someone else's machine. Nothing is kept afterwards: no transcript on the operator's machine and no copy in the network. Treat a prompt as something a stranger could read.
+
+**Hardware is uneven**
+Context window and speed depend on the card and the memory. The same model can be fast on one machine and slow on another, and the price does not tell you which one you got.
+
+## How this network does it
+
+Models are open GGUF files, each checked before it is listed. Whoever serves a request keeps 80% of what it costs and the network takes 20%. Payments go out hourly in USDC on Solana, and a first payment to a new wallet needs at least 2 USDC so the wallet can be set up.
+
+A machine that serves models connects outward only: no open ports, no public address, nothing to expose. Before it accepts work it checks it is talking to the right network, so a copied configuration file cannot point it at an impostor.
+
+## What it is not
+
+- A hosted API has one company behind it, running the machines. Here the machines belong to other people, and the service routes between them.
+- A GPU marketplace rents you a machine by the hour and gives you a shell on it. This does neither: you send a request and you receive tokens.
+- Federated learning trains a model across many machines that hold data. Nothing here is trained: models are finished when they arrive, so a good one stays good and a bad one stays bad.
+
+## Questions
+
+#### What is decentralised inference?
+
+It means the models run on machines owned by many different people instead of one company's data centre, and a service sends each request to a machine that already has the model ready.
+
+#### Who owns the machines that run the models?
+
+Independent operators. Anyone with a machine that runs Docker can join: no application, no token to buy and nothing to stake.
+
+#### How is this different from a hosted API?
+
+The request is the same shape, so a client barely changes. The difference is where it runs: capacity is whoever is online, there is no subscription, and a model nobody runs is not offered.
+
+#### Where does my prompt go?
+
+To a single machine that holds the model, and nothing is kept afterwards: the network holds no copy. That machine can read it while it runs; a hosted API works the same way.
+
+#### How is the operator paid?
+
+Per job, in USDC on Solana, visible on chain. A worker keeps a share of what the job earned, and the earn page states the current split.
+
+#### What stops an operator from returning a wrong answer?
+
+The bytes you receive are bound to the payment, so a machine cannot be paid for output it did not deliver, and one that produces nothing is not paid. The network does not re-run a job to check the answer, so a machine that answers badly is one to stop using.
+
+#### Can I choose which machine runs my request?
+
+Not in the app. It picks whichever machine holds the model. A client that needs a particular one can name it, and the request is refused rather than moved to another without telling you.
+
+#### What happens if a machine goes offline mid-request?
+
+The stream ends. You are billed for the tokens that arrived and nothing for the ones that did not. Sending the request again goes to another machine.
+
+#### Is my conversation stored anywhere?
+
+No. The machine that ran it saw it while it ran. The network keeps no transcript, and the app keeps your history on your own device.
+
+#### Can I run a machine myself?
+
+Yes. It needs to be x86_64, run Docker and have a public address to be paid at. The worker guide has the steps, and the earn page has what it pays.
+
+## Try it, or join it.
+
+[Send a request](https://autarcho.com/start/) [Run a worker](https://autarcho.com/earn/)
+
+---
+
+Source: https://autarcho.com/docs/
+
+# Documentation
+
+Autarcho serves open models through an OpenAI-compatible API. You pay for the tokens a model generates and nothing for the prompt, so a long document costs whatever the answer costs.
+
+## Getting started
+
+The base URL is `https://api.autarcho.com/v1`. Every request carries a key in the `Authorization` header. A key is `ak_` followed by 64 hex characters, and you make it yourself rather than signing up for it.
+
+```
+printf 'ak_%s\n' "$(openssl rand -hex 32)"
+```
+
+Only a hash of the key is stored, so the key is the only copy. Save it before you close the terminal.
+
+## Add credit
+
+Credit is bought with USDC on Solana. Ask for a payment request, pay the address it returns, and the balance appears under that key once the transfer confirms.
+
+```
+curl -s -X POST "https://api.autarcho.com/deposits/intent?amount=10" \
+  -H "Authorization: Bearer ak_..."
+```
+
+The response includes a `solana_pay_url` you can open in any Solana wallet. The [payment walkthrough](https://autarcho.com/start/) covers the whole step, including what to do if the credit does not arrive.
+
+## Send a request
+
+```
+curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "<model id>",
+    "messages": [{ "role": "user", "content": "Hello" }],
+    "stream": true
+  }'
+```
+
+The same request through the OpenAI SDK, which needs only a new base URL and key.
+
+```
+from openai import OpenAI
+
+client = OpenAI(base_url="https://api.autarcho.com/v1", api_key="ak_...")
+
+stream = client.chat.completions.create(
+    model="<model id>",
+    messages=[{"role": "user", "content": "Hello"}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")
+```
+
+## Find a model
+
+`GET /v1/models` lists the models available to your key. A model id is the hash of the file, or an alias for it, and either works in a request.
+
+```
+curl -s https://api.autarcho.com/v1/models \
+  -H "Authorization: Bearer ak_..."
+```
+
+Prices are set per model and can change. To read one without a key, ask for it directly:
+
+```
+curl -s "https://api.autarcho.com/model/<hash>/price?for_client=true"
+```
+
+[The models page](https://autarcho.com/models/) has a price and a file size for each one.
+
+## Next
+
+- [API reference](https://autarcho.com/docs/api/): every parameter, and what happens with a stream
+- [Billing](https://autarcho.com/docs/billing/): what a request costs and how to retry without paying twice
+- [Batch requests](https://autarcho.com/docs/batches/): send a list of requests and collect the answers later
+
+A program that reads one file: [llms-full.txt](https://autarcho.com/llms-full.txt) is this documentation as plain text.
+
+---
+
+Source: https://autarcho.com/docs/api/
+
+# API reference
+
+The API follows the OpenAI chat-completions shape. It is a subset: anything outside it is refused with an error that names the parameter, rather than accepted and changed without saying so.
+
+The machine-readable version of this page is [api.autarcho.com/openapi.yaml](https://api.autarcho.com/openapi.yaml), an OpenAPI 3.1 document. It needs no key, so a client generator, an editor plugin or an agent tool can be pointed at it before anything exists.
+
+## From your stack
+
+Anything that speaks the OpenAI chat shape points at this base URL. Two that people ask about, with the form that works today:
+
+```
+curl https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer $AUTARCHO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "lfm2.5-350m", "messages": [{"role": "user", "content": "hello"}]}'
+```
+
+```
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_<64 hex>",
+)
+print(client.chat.completions.create(
+    model="lfm2.5-350m",
+    messages=[{"role": "user", "content": "hello"}],
+).choices[0].message.content)
+```
+
+```
+from litellm import completion
+
+# LiteLLM routes any OpenAI-compatible endpoint through its openai/ prefix.
+response = completion(
+    model="openai/<model>",
+    api_base="https://api.autarcho.com/v1",
+    api_key="ak_<64 hex>",
+    messages=[{"role": "user", "content": "hello"}],
+)
+print(response.choices[0].message.content)
+```
+
+```
+from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    model="<model>",
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_<64 hex>",
+)
+print(llm.invoke("hello").content)
+```
+
+Use the hash when the call has to mean the same model next month. An alias is a convenience and a model owner can point it somewhere else; the hash is the file. A model that has left the verified catalogue answers `404 model_not_found`, which is final, while a model with no operator online answers `503`, which is worth retrying. The price per generated token is `GET /model/{hash}/price`, so cost tracking can read it rather than hard-code it.
+
+## For agents
+
+There is an MCP server for agent clients: `npx autarcho-mcp`. It exposes `list_models`, `get_price`, `chat_completion` and `get_balance`, needs only `AUTARCHO_API_KEY`, and caps one completion at 2048 generated tokens. Source and configuration: [npmjs.com/package/autarcho-mcp](https://www.npmjs.com/package/autarcho-mcp).
+
+## Endpoints
+
+| Method and path | What it does |
+| --- | --- |
+| `POST /v1/chat/completions` | One completion for one conversation. |
+| `GET /v1/models` | The models available to your key. |
+| `GET /v1/models/{model}` | One model by id or alias. |
+| `GET /model/{hash}/price` | A price. Add `?for_client=true`, and no key is needed. |
+| `POST /v1/batches` | A list of requests. See [Batch requests](https://autarcho.com/docs/batches/). |
+
+## Authentication
+
+Send `Authorization: Bearer ak_<64 hex>` on every call except the price lookup. Keys are generated by your client, not issued through a sign-up form: there is no email verification and no identity check. A key in that format that has no credit yet is a `402`, the same as a key whose balance is spent. A missing key, or a value that could not be a key at all, is a `401`.
+
+## Chat completions
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `model` | string | Required. A model id or an alias. |
+| `messages` | array | Required. Roles `system`, `user` and `assistant`, with string content. |
+| `stream` | boolean | Server-sent events instead of one response. Default `false`. |
+| `max_tokens` | integer | Upper bound on the tokens generated. |
+| `temperature, top_p, top_k, min_p` | number | Sampling. Each is validated and refused if out of range. |
+| `presence_penalty, frequency_penalty` | number | Between -2 and 2. |
+| `logit_bias` | object | Token id to a bias between -100 and 100. Up to 1024 entries. |
+| `dry_multiplier, dry_*` | number | Penalises repeated sequences, which breaks loops a token penalty cannot see. |
+| `response_format` | object | `text`, `json_object` or `json_schema`. |
+| `tools, tool_choice` | array, value | Function calling. See below. |
+| `max_price_per_token_micro_usdc` | integer | Refuse the request if the price is above this, before anything is charged. |
+
+The response carries the text, why generation stopped, and what it cost.
+
+```
+{
+  "choices": [
+    {
+      "message": { "role": "assistant", "content": "Hello." },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 6,
+    "cost_micro_usdc": 6
+  }
+}
+```
+
+`finish_reason` is `stop` when the model finished, `length` when it reached `max_tokens`, and `tool_calls` when it asked for a function. `prompt_tokens` is the number of input tokens counted for the request, and `prompt_tokens_measured` is `false` when they could not be counted.
+
+## Streaming
+
+With `stream: true` the response is server-sent events, one piece of text per event, ending with `data: [DONE]`.
+
+```
+data: {"choices":[{"delta":{"content":"Hel"}}]}
+
+data: {"choices":[{"delta":{"content":"lo"}}]}
+
+data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]
+```
+
+The first event can take a while on a model that is not loaded yet, which is the reason to stream: you see progress instead of waiting on one response. Do not set a timeout of a few seconds on the first event.
+
+## Tool calls
+
+Pass `tools` in the OpenAI shape and the model can answer with a call instead of text. `tool_choice` takes `auto`, `required`, `none`, or a named function.
+
+```
+{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": { "name": "get_weather", "arguments": "{\"city\":\"Oslo\"}" }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ]
+}
+```
+
+Send the result back as a user message and ask again. A streamed call arrives complete at the end of the stream, because a name and its arguments cannot be split before both exist.
+
+## Structured output
+
+`response_format` with `json_object` returns a JSON object. With `json_schema` the output follows your schema, and when the schema admits only a finite set of documents generation stops on its own: the text parses and `finish_reason` is `stop`. An open object can keep growing until `max_tokens`, so give it a realistic budget.
+
+## Reasoning models
+
+A model that thinks before it answers returns the thinking in `reasoning_content`, separate from `content`. Both are part of the generated token count.
+
+## Parameters that are refused
+
+These return `400` with `unsupported_parameter` rather than being ignored: `stop`, `seed`, `logprobs`, more than one result, more than one media part in a request, and anything outside the table above.
+
+## Errors
+
+An error body carries a `code`, a message, and a `retryable` flag, so a client can decide without matching on prose.
+
+| Status | Code | What to do |
+| --- | --- | --- |
+| 400 | `unsupported_parameter` | Change or remove the parameter named in the message. |
+| 401 | `invalid_api_key` | The key is missing, retired, or not in the key format. Adding credit to a retired key does not help: use its replacement. |
+| 402 | `insufficient_quota` | The price is above your limit, or the key has no credit yet. Nothing was charged. |
+| 404 | `model_not_found` | No such model. `GET /v1/models` has the list. |
+| 409 | `idempotency_in_progress` | Wait for `Retry-After` and ask again. |
+| 429 | `rate_limited` | Slow down, then retry with backoff. |
+| 503 | `unavailable` | The request could not be served this time. Retry with backoff. |
+
+[Billing](https://autarcho.com/docs/billing/) explains which failures are free and how to retry a request without being charged twice.
+
+## Questions
+
+#### What is the base URL?
+
+`https://api.autarcho.com/v1`. The shape is OpenAI's chat-completions, so a client that already speaks OpenAI changes the address and the key and nothing else.
+
+#### Which OpenAI parameters work, and which are refused?
+
+Streaming, `max_tokens`, the sampling parameters, the penalties, `logit_bias`, `response_format`, `tools` and `tool_choice` work. `stop`, `seed`, `logprobs` and more than one answer at a time are refused, and the error names the parameter.
+
+#### How do I turn on streaming?
+
+Send `"stream": true`. The answer arrives as server-sent events, one `data:` line per chunk, ending with `data: [DONE]`.
+
+#### How do tool calls come back?
+
+As `tool_calls` with `content: null` and `finish_reason: "tool_calls"`. On a streamed call the call is buffered and sent at the end, because the name and the arguments cannot be split before both exist.
+
+#### What do the error codes mean?
+
+`400` a parameter is not supported, `401` the key is not valid, `402` the key has no credit, `404` the model is not in the catalogue, `409` an idempotent request is still running, `429` too many requests, `503` the model exists but nobody is serving it this second.
+
+#### Which failures are free?
+
+Anything refused before a model runs: an unsupported parameter, a bad key, an empty balance, an unknown model, a rate limit. Those answer with an error and charge nothing.
+
+#### Is it safe to retry?
+
+Send an `Idempotency-Key` header and a retry cannot be charged twice. A completed non-streaming request replays the stored answer; a streamed one answers `409`, because the network does not keep completions.
+
+#### How do I know what a request cost?
+
+The response carries `usage.cost_micro_usdc`, which is the amount charged for that request. `GET /model/{hash}/price` reads both rates with no key. Input tokens are counted and billed at the model’s input rate, or at a quarter of the output rate when it sets none.
+
+#### What are the rate limits?
+
+Requests are limited per client address. A `429 rate_limited` means wait and send it again; it is not a fault in the request.
+
+#### How do batches work?
+
+`POST /v1/batches` takes many chat requests, queues them and returns an id. Answers arrive as JSONL from `GET /v1/batches/{id}/results`. Cancelling refunds only the items that never started.
+
+---
+
+Source: https://autarcho.com/docs/billing/
+
+# Billing
+
+You pay for what you send and for what you get back. A model can set a lower rate for input than for output; where it sets none, input is a quarter of the output rate. A 4,000-token document that returns 120 tokens is billed on both sides.
+
+You pay with USDC on Solana. There is no card on file, no subscription and no invoice. You do not need an account in the usual sense: the key is generated on your device and the balance is attached to it. No name, email or ID is collected.
+
+## What a request costs
+
+Prices are set per model by the operator who publishes it: one rate for input and one for output. Neither depends on which machine serves the request. Prices can change; the app shows both before you send, and every response reports what the request cost.
+
+## Reading a price
+
+The price lookup does not need a key, so you can check a model before you hold credit.
+
+```
+curl -s "https://api.autarcho.com/model/<hash>/price?for_client=true"
+```
+
+[The models page](https://autarcho.com/models/) gives both rates for each model, and each model page shows the same figures.
+
+## When you are not charged
+
+- A request that is refused before it runs, such as a parameter we do not accept.
+- A request that fails without producing any text.
+- A request whose price is above the limit you set.
+
+In each case the balance is unchanged, and the error names the reason.
+
+## Capping the price
+
+Add `max_price_per_token_micro_usdc` to any request. If either rate is above it, the request is refused with `402` before anything is charged, which is the simplest way to bound what a loop can spend.
+
+## Streams that stop early
+
+If a stream is cut off, the tokens already produced are charged, because they were delivered. A client that gives up after a few seconds pays for what it received and nothing more.
+
+## Retrying without paying twice
+
+Send `Idempotency-Key` with a value between 1 and 255 characters using letters, digits, `.`, `_`, `:` or `-`. The key belongs to your account, so two accounts can use the same value without colliding.
+
+| Situation | What happens |
+| --- | --- |
+| The same request is sent again with the same key | The stored response is returned and nothing is charged. |
+| The first request is still running | `409 idempotency_in_progress` with `Retry-After`. |
+| The body changed under the same key | `409 idempotency_key_reused`. Use a new key for a different request. |
+| A stream was already completed under the key | `409 idempotency_already_completed`. Streamed answers are not replayed. |
+
+A request that failed can be retried with the same key. A failed request is not charged, so retrying it is what the key is for.
+
+## What a response reports
+
+`usage.completion_tokens` is the number of tokens generated. `usage.prompt_tokens` is the number of input tokens counted for the request, and `usage.prompt_tokens_measured` is `false` when the input could not be counted. `usage.cost_micro_usdc` is what the request cost, in millionths of a USDC.
+
+---
+
+Source: https://autarcho.com/docs/batches/
+
+# Batch requests
+
+A batch is a list of chat requests submitted in one call and collected later. Use it for work that does not need an answer immediately: classifying a file line by line, rewriting a set of descriptions, running the same prompt against many inputs.
+
+## Submit a batch
+
+`POST /v1/batches` takes a model and an array of chat requests. Up to `1,000` items at a time.
+
+```
+curl -s https://api.autarcho.com/v1/batches \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "<model id>",
+    "items": [
+      { "messages": [{ "role": "user", "content": "Name three uses for a shed." }] },
+      { "messages": [{ "role": "user", "content": "Rewrite this in one sentence: ..." }] }
+    ]
+  }'
+```
+
+The answer carries a `batch_id`, a status URL, a results URL, and the window your results are retained for.
+
+## Check a batch
+
+`GET /v1/batches/{id}` reports how many items are queued, running, finished or failed, and how much credit the submission holds. `GET /v1/batches` lists your submissions newest first, which is how you find a batch again after losing the response.
+
+```
+curl -s https://api.autarcho.com/v1/batches/<batch_id> \
+  -H "Authorization: Bearer ak_..."
+```
+
+## Fetch results
+
+`GET /v1/batches/{id}/results` returns JSON Lines, one line per finished request, with the question it answered and the answer.
+
+```
+{"seq":1,"state":"done","prompt":"Name three uses for a shed.","content":"Storage, workshop, office.","finish_reason":"stop"}
+{"seq":2,"state":"done","prompt":"Rewrite this in one sentence: ...","content":"The shed is used for storage.","finish_reason":"stop"}
+```
+
+Items finish out of order. Read the whole set and match lines by `seq` rather than assuming the highest number you have seen means the batch is complete. A line with no text says why: the item failed, or its result had already expired.
+
+## Cancel a batch
+
+`POST /v1/batches/{id}/cancel` refunds every item that has not started. Items already finished, or running at that moment, are not affected.
+
+## What a batch costs
+
+The price is the same per generated token as a chat request. The amount held when you submit is an upper bound, calculated from the item count, the token budget and the price; the charge is the sum of what each item actually generated. An item that fails without producing any text is refunded.
+
+[Billing](https://autarcho.com/docs/billing/) covers the per-token rate, and [the API reference](https://autarcho.com/docs/api/) covers the request fields inside an item.
+
+---
+
+Source: https://autarcho.com/earn/
+
+# Earn USDC on your own hardware.
+
+Serve open GGUF models from your own machine and keep 80% of every job, paid in USDC on Solana. The worker only makes outbound connections.
+
+[Install a worker](#install) [What it pays](https://autarcho.com/earn/calculator/) [Worker guide](https://autarcho.com/workers/)
+
+Release 0.1.0. x86_64 Linux, or Windows 11 in WSL2, with or without an NVIDIA GPU.
+
+## Install.
+
+The installer shows the EULA, records the version and hash you accept, fetches the network's bootstrap document, and rejects one whose PeerId does not match.
+
+```
+# CPU worker. For GPU, add --gpu --compute-cap and the gpu overlay.
+mkdir -p autarcho-worker && cd autarcho-worker
+curl -fsSLO https://autarcho.com/workers/docker-compose.yml
+curl -fsSLO https://autarcho.com/workers/docker-compose.gpu.yml
+curl -fsSLO https://autarcho.com/workers/install.sh
+chmod +x install.sh
+./install.sh --wallet <YOUR_SOLANA_ADDRESS>
+docker compose pull
+docker compose up -d
+docker compose logs -f node
+```
+
+```
+$ ./install.sh --wallet DWXCxtYLofeG772uMfNC3FRge5cinwFb5tnHmk7sf2bF --accept-eula
+
+Fetching https://api.autarcho.com/bootstrap.json
+
+Wrote .env for https://api.autarcho.com
+  gateway peer: 12D3KooWPEc9EMvcNttN1G6CSkNQm4gLKT9LEE5uKBJrCS2Wz4nE
+  p2p address:  /dns4/api.autarcho.com/tcp/4001/p2p/12D3KooWPEc9EMvcNttN1G6CSkNQm4gLKT9LEE5uKBJrCS2Wz4nE
+  wallet:       DWXCxtYLofeG772uMfNC3FRge5cinwFb5tnHmk7sf2bF
+  EULA:         version 1.0, sha256 75195dbf8ebe35ad9c75c967ca051702d37b0995ac628ebaf4a907e7d2391012, accepted at 2026-10-28T18:51:27Z
+  image:        ghcr.io/czeti/node:0.1.0
+
+Next:
+  docker compose pull
+  docker compose up -d
+  docker compose logs -f node
+
+Data: worker-data holds your worker identity. Back it up; set WORKER_DATA to an
+absolute host path in .env if you want a simple bind-mount backup.
+```
+
+Output from a real run against the public network on 28 October 2026, copied out of the terminal. The wallet is a throwaway address generated for that run. The PeerId and EULA hash are the live values.
+
+`--wallet` is a public Solana address, not a key. The compose file refuses to start without it, and the node never needs the private key. Models download into the cache volume on first request.
+
+## Requirements.
+
+**Operating system**
+x86_64 Linux, natively or inside WSL2 on a Windows PC. ARM is not supported in this release.
+
+**Runtime**
+Docker Engine and Compose v2, plus `curl` and `jq` for the installer.
+
+**Memory and disk**
+At least 16 GB RAM and 20+ GB free for the GGUF model cache. Larger models need more of both.
+
+**Network**
+Outbound TCP 443 and 4001 only. No inbound ports, no public IP, no DNS.
+
+**GPU**
+Optional. CPU workers are supported. The published images are CUDA 61, 70, 75, 80, 86, 89, 90, 100 and 120 (Pascal through Blackwell), plus Vulkan for AMD, Intel and other NVIDIA cards.
+
+**Release**
+Pin `TAG=0.1.0`. Never run `latest`.
+
+## Payouts.
+
+Completed work is checked, then paid to your wallet in USDC on Solana mainnet. Payouts are batched hourly: a completed receipt is held for one hour before it becomes eligible, so a payout normally lands within about two hours.
+
+The operator keeps 80% of each job; the remaining 20% is the protocol fee. A first payout to a new wallet needs at least 2 USDC; anything below that is carried into the next batch. The protocol pays the rent for the token account that the first payout creates.
+
+Electricity, hardware and tax are your own costs. No earnings are guaranteed. The formula a payout comes from is [on its own page](https://autarcho.com/earn/calculator/): generation rate, the share of the day the machine is given work, and the model price.
+
+The installer asks for a public address and nothing else. There is no name, no bank detail and no invoice, and the node never holds a private key.
+
+## What you can verify.
+
+The software is proprietary. These are the parts you can check.
+
+- **Payout address only.** The worker never asks for a private key or a seed phrase. The installer validates a public address and writes it to the config.
+- **Outbound only.** No inbound ports, no port forwarding, no public IP, no DNS record. The container publishes nothing.
+- **Pinned identity.** The installer checks the PeerId in the bootstrap document and rejects a different one. The current one is 12D3KooWPEc9EMvcNttN1G6CSkNQm4gLKT9LEE5uKBJrCS2Wz4nE.
+- **EULA on record.** The accepted version, document hash and timestamp are written at install, so the terms you agreed to can be audited later.
+- **No self-update.** The node never patches itself. You update with `docker compose pull`, on your schedule, to a pinned tag.
+- **Verifiable money.** Every payout is a USDC transfer on Solana mainnet to the address you set at install, and it is visible in your own wallet and in any Solana explorer. Confirming that you were paid does not depend on this page. Each receipt is re-verified immediately before the batch is signed.
+
+## Questions.
+
+#### Do I need to open any ports?
+
+No. The worker connects outbound on TCP 443 and 4001. The compose file publishes no ports.
+
+#### Do I need to buy a token or stake anything?
+
+No. There is no network token and nothing is locked or staked. You install the worker, set a public payout address, and are paid in USDC for the jobs served.
+
+#### Can the worker touch my wallet?
+
+It only receives a public address. The worker never asks for a private key or a seed phrase, and the payout service sends USDC to the address rather than withdrawing from it.
+
+#### How often do I get paid?
+
+Completed work is paid in batches on-chain, hourly. A completed receipt is held for one hour before it becomes eligible, so a payout normally lands within about two hours. The first payout to a new wallet needs at least 2 USDC; anything below that is carried into the next batch.
+
+#### What happens if I lose the data volume?
+
+You get a new PeerId and appear as a new worker. Back up the worker data volume, or bind-mount it to a host path. The backup contains the worker identity; keep it private.
+
+#### What do I actually earn?
+
+It depends on three things: how fast your machine generates, how much of the day it is given work, and the price of the model it serves. No earnings are guaranteed. The formula and a table of tokens per day are on [the earnings page](https://autarcho.com/earn/calculator/).
+
+## Install a worker.
+
+[Download install.sh](https://autarcho.com/workers/install.sh) [Worker guide](https://autarcho.com/workers/)
+
+---
+
+Source: https://autarcho.com/earn/calculator/
+
+# What a worker earns.
+
+Three numbers decide a payout: how fast your machine generates, how much of the day it is given work, and the price per token of the model it serves. The first is measurable on your own hardware. The second is not knowable in advance. The third is published per model and shown in the app.
+
+[The arithmetic](#arithmetic) [Install a worker](https://autarcho.com/earn/#install)
+
+## Arithmetic
+
+One formula. Every input is either measured on your machine or published for the model you serve.
+
+```
+# price is in USDC per token, so divide micro-USDC by 1,000,000
+USDC per day = tokens/sec × 86,400 × utilisation × price × 0.80
+
+# the same formula in the units the app shows
+USDC per day = tokens/sec × 86,400 × utilisation
+             × price_per_million_tokens / 1,000,000 × 0.80
+```
+
+The `0.80` is the worker share. The remaining 20% is the protocol fee.
+
+## Tokens per day
+
+Generation rate against the share of the day the network has work for the machine. Pick the row nearest your measured rate and the column nearest a day you think is realistic.
+
+| tokens/sec | 10% | 25% | 50% | 100% |
+| --- | --- | --- | --- | --- |
+| `10` | 86,400 | 216,000 | 432,000 | 864,000 |
+| `25` | 216,000 | 540,000 | 1,080,000 | 2,160,000 |
+| `50` | 432,000 | 1,080,000 | 2,160,000 | 4,320,000 |
+| `100` | 864,000 | 2,160,000 | 4,320,000 | 8,640,000 |
+| `250` | 2,160,000 | 5,400,000 | 10,800,000 | 21,600,000 |
+| `500` | 4,320,000 | 10,800,000 | 21,600,000 | 43,200,000 |
+| `1,000` | 8,640,000 | 21,600,000 | 43,200,000 | 86,400,000 |
+
+A day is 86,400 seconds. 100% is a machine that is generating for every one of them, which is the upper bound and not a forecast.
+
+## Price per token
+
+The price belongs to the model, not to the machine serving it. Whoever publishes a model to the catalogue sets its price when they upload it, and can change it later. Every worker serving that model is paid the same price. A worker cannot set a price of their own.
+
+The price is quoted in micro-USDC per token. One micro-USDC per token is one US dollar per million tokens, which is the easier unit to reason about.
+
+At one dollar per million tokens, a machine generating 100 tokens per second for a full day produces 8,640,000 tokens. That is 8.64 USDC before the split, and 6.91 USDC to the worker. For any other price, multiply that figure by the price in dollars per million.
+
+A first payout to a new wallet needs at least 2 USDC, because the protocol creates the USDC token account and pays its rent. At the rate above the floor is cleared inside a day. Anything below it carries into the next batch.
+
+## Your throughput
+
+Speed depends on the model, its quantisation, the card and whether the weights fit in VRAM. A figure quoted for the same model on different hardware does not transfer.
+
+```
+$ autarcho-node probe --model /models/<file>.gguf --tokens 128
+model=/models/<file>.gguf tokens_requested=128 elapsed_ms=... bytes=...
+output="..."
+```
+
+`probe` runs inside the worker image. Divide the token count by `elapsed_ms / 1000` for tokens per second, once the weights are loaded. The first run of a model includes the load and is not the rate.
+
+The same command prints one line per device before its result, in the index order `GGML_VK_VISIBLE_DEVICES` takes. A GPU is not always faster than the CPU.
+
+## Limits
+
+- Utilisation depends on the jobs the network routes to you. There is no guaranteed share of a day, and the column you pick is an assumption.
+- The price is per model and can change, in either direction, after you install.
+- Electricity, hardware and tax are your own costs, and they are not in the formula.
+- No earnings are guaranteed.
+
+[Install a worker](https://autarcho.com/earn/#install) [Worker guide](https://autarcho.com/workers/)
+
+---
+
+Source: https://autarcho.com/workers/
+
+# Run a worker.
+
+Autarcho workers serve GGUF models on operator hardware and are paid in USDC on Solana for verified work. The installer writes your configuration and joins the public gateway. No account is required.
+
+[Install a worker](#quickstart) [Full operator guide](https://autarcho.com/workers/README.md)
+
+## Requirements.
+
+**Operating system**
+x86_64 Linux, natively or inside WSL2 on a Windows PC. ARM hosts are not supported in this release.
+
+**Runtime**
+Docker Engine and Compose v2, plus `curl` and `jq` for the installer.
+
+**Memory and disk**
+At least 16 GB RAM and 20+ GB free for the GGUF model cache. Larger models need more.
+
+**Network**
+Outbound TCP 443 and 4001 only. No inbound ports, no public IP, no DNS.
+
+**GPU**
+Optional. CPU workers are supported. For NVIDIA, install the driver and nvidia-container-toolkit; Docker Desktop supplies both on Windows. The published images are CUDA 61 to 120, plus Vulkan.
+
+**Release**
+Pin `TAG=0.1.0`. Never run `latest`.
+
+## Install.
+
+The installer shows the EULA, records the version and hash you accept, fetches the gateway's bootstrap document, and rejects it if the PeerId does not match.
+
+```
+# CPU worker. For GPU, add --gpu --compute-cap and the gpu overlay.
+mkdir -p autarcho-worker && cd autarcho-worker
+curl -fsSLO https://autarcho.com/workers/docker-compose.yml
+curl -fsSLO https://autarcho.com/workers/docker-compose.gpu.yml
+curl -fsSLO https://autarcho.com/workers/install.sh
+chmod +x install.sh
+./install.sh --wallet <YOUR_SOLANA_ADDRESS>
+docker compose pull
+docker compose up -d
+docker compose logs -f node
+```
+
+The installer displays the EULA and records your acceptance in `.env`. Unattended installs can pass `--accept-eula`. `--wallet` is a public Solana address, not a key. The public gateway is [api.autarcho.com](https://api.autarcho.com).
+
+## GPU workers.
+
+Pass the compute capability for your NVIDIA GPU. Each image targets one capability; the wrong image fails at CUDA startup.
+
+```
+./install.sh --wallet <YOUR_SOLANA_ADDRESS> --gpu --compute-cap 89
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml pull
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+```
+
+| Compute cap | Architecture | Typical GPUs | Image tag |
+| --- | --- | --- | --- |
+| `61` | Pascal | GTX 10-series, P40, P100 | `ghcr.io/czeti/node:0.1.0-cuda61` |
+| `70` | Volta | V100 | `ghcr.io/czeti/node:0.1.0-cuda70` |
+| `75` | Turing | GTX 16-series, RTX 20-series | `ghcr.io/czeti/node:0.1.0-cuda75` |
+| `80` | Ampere | A100 | `ghcr.io/czeti/node:0.1.0-cuda80` |
+| `86` | Ampere | RTX 30-series | `ghcr.io/czeti/node:0.1.0-cuda86` |
+| `89` | Ada | RTX 40-series | `ghcr.io/czeti/node:0.1.0-cuda89` |
+| `90` | Hopper | H100 | `ghcr.io/czeti/node:0.1.0-cuda90` |
+| `100` | Blackwell | B100, B200 | `ghcr.io/czeti/node:0.1.0-cuda100` |
+| `120` | Blackwell | RTX 50-series | `ghcr.io/czeti/node:0.1.0-cuda120` |
+
+Check your GPU with `nvidia-smi --query-gpu=compute_cap --format=csv,noheader`. Strip the dot (`8.9` to `89`) and pass that value to `--compute-cap`. A card with no matching tag, or a host without a working CUDA stack, uses the Vulkan image. The CPU image needs no GPU at all.
+
+## Vulkan workers.
+
+AMD, Intel, and an NVIDIA card without a matching CUDA tag use one Vulkan image. The driver stays on the host; the image carries the loader.
+
+```
+docker compose -f docker-compose.yml -f docker-compose.vulkan.yml pull
+docker compose -f docker-compose.yml -f docker-compose.vulkan.yml up -d
+```
+
+Vulkan is slower than CUDA on the same card. Check the device ggml picked before trusting it: `docker compose exec node /usr/local/bin/autarcho-node probe --model /models/<name>.gguf --tokens 64 | grep '^device'`. The index it prints is the one `GGML_VK_VISIBLE_DEVICES` takes, and it is not the order `vulkaninfo` uses. An integrated GPU can be slower than the CPU.
+
+## Payouts.
+
+Verified work is paid in USDC on Solana mainnet to the wallet set in `WORKER_SOLANA_WALLET`. The split is 80% to the operator and 20% protocol fee. A first payout to a new wallet needs at least 2 USDC; anything below that is carried into the next batch. The protocol pays the rent for the token account that the first payout creates.
+
+There is no fixed payout schedule. You are responsible for your wallet, keys, taxes and legal obligations.
+
+## Files.
+
+- [README.md](https://autarcho.com/workers/README.md): full operator guide, troubleshooting, backups
+- [EULA.md](https://autarcho.com/workers/EULA.md): licence, acceptable use, sanctions, and data terms
+- [install.sh](https://autarcho.com/workers/install.sh): installer
+- [docker-compose.yml](https://autarcho.com/workers/docker-compose.yml): worker stack
+- [docker-compose.gpu.yml](https://autarcho.com/workers/docker-compose.gpu.yml): GPU override
+- [worker.env.example](https://autarcho.com/workers/worker.env.example): annotated configuration template
+
+Keep `TAG=0.1.0` pinned, never `latest`. Update with `docker compose pull` and `docker compose up -d`. Back up the worker data volume: it holds the libp2p identity, and losing it changes your worker PeerId.
+
+Autarcho worker software is proprietary and licensed, not sold. Use is governed by the [Autarcho Worker EULA](https://autarcho.com/eula/), version 1.0.
+
+---
+
+Source: https://autarcho.com/workers/windows/
+
+# Run a worker on Windows.
+
+A Windows PC runs the same worker image as a Linux box. Docker Desktop runs a Linux machine
+through WSL2, the worker container runs inside it, and from there the host is x86_64 Linux
+with whatever GPU the Windows driver exposes.
+
+There is no Windows container build. Do not port the worker and do not run the Linux image as
+a Windows container. WSL2 is the supported shape, because the CUDA path you want is the Linux
+one.
+
+## What you need.
+
+**Windows**
+Windows 11, or Windows 10 21H2 or later.
+
+**WSL2**
+An Ubuntu distro on WSL2, x86_64. Windows on ARM laptops are not supported in this
+release, for the same reason bare-metal ARM is not.
+
+**Docker Desktop**
+Installed, with the WSL2 backend and WSL integration enabled for the distro you will use.
+
+**Driver, for a GPU**
+The current NVIDIA driver installed on the Windows side. That driver is what gives CUDA to
+WSL2. Do not install a Linux NVIDIA driver inside WSL: it is the most common way this
+setup breaks. A CPU worker needs none of this.
+
+**Disk**
+20 GB or more for the model cache. It lives on the WSL virtual disk, which grows to fit
+and does not hand space back to Windows on its own, so leave headroom rather than planning
+to reclaim it later.
+
+## Set it up.
+
+### 1. Install WSL2 and Ubuntu
+
+From an elevated PowerShell:
+
+```
+wsl --install -d Ubuntu
+```
+
+Reboot if it asks, then finish the Ubuntu first run and set a username and password.
+
+### 2. Install Docker Desktop
+
+Then enable two settings:
+
+```
+General   -> Use the WSL 2 based engine
+Resources -> WSL Integration -> your Ubuntu distro
+```
+
+### 3. Check the three things that have to be true
+
+Everything from here on runs inside Ubuntu, not PowerShell and not `cmd.exe`.
+Open Ubuntu from the Start menu, or run `wsl`, and confirm:
+
+```
+uname -m                       # x86_64
+nvidia-smi                     # your GPU, seen through the Windows driver
+docker run --rm hello-world    # Docker Desktop is reachable from WSL
+```
+
+On a CPU worker `nvidia-smi` is expected to fail. The other two are not.
+
+## Install the worker.
+
+With an NVIDIA GPU:
+
+```
+sudo apt-get update && sudo apt-get install -y curl jq
+
+mkdir -p ~/autarcho-worker && cd ~/autarcho-worker
+curl -fsSLO https://autarcho.com/workers/docker-compose.yml
+curl -fsSLO https://autarcho.com/workers/docker-compose.gpu.yml
+curl -fsSLO https://autarcho.com/workers/install.sh
+chmod +x install.sh
+
+./install.sh --wallet <SOLANA_PUBKEY> --gpu --compute-cap <NN>
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml pull
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml logs -f node
+```
+
+`<NN>` is the compute capability without the dot. `nvidia-smi --query-gpu=compute_cap --format=csv,noheader` prints `8.6`, so you pass `86`.
+
+Without a GPU, drop `--gpu --compute-cap <NN>` and both `-f` overrides, and use the CPU quickstart on the [worker page](https://autarcho.com/workers/) unchanged.
+
+## Check that the GPU reached the container.
+
+WSL2 seeing the GPU does not mean the container was given it, and a worker that fell back to the
+CPU still serves, just far slower. The worker names the device it can see:
+
+```
+docker compose -f docker-compose.yml -f docker-compose.gpu.yml logs node \
+  | grep -i gpu_name
+```
+
+A line naming your card means the GPU path is live. Nothing matching means the container has
+no accelerated device: check that both `-f` files are passed on every command and
+that `WORKER_CUDA_COMPUTE_CAP` is set in `.env`.
+
+## Keep it running.
+
+Docker Desktop has to stay running, because the worker lives inside its machine. Turn on *Start Docker Desktop when you sign in*. A sleeping Windows host stops the machine and
+the worker leaves the network until it wakes.
+
+```
+powercfg /change standby-timeout-ac 0
+```
+
+WSL2 gives its machine about half the host's memory by default, while the compose file caps
+the container at 16 GB. On a 32 GB machine that leaves the worker pressed against its own
+limit. Set the share deliberately in `%UserProfile%\.wslconfig`, then restart WSL
+with `wsl --shutdown`:
+
+```
+[wsl2]
+memory=24GB
+```
+
+Keep `WORKER_MAX_MEMORY_BYTES` at or below about 75% of `WORKER_MEM_LIMIT`, as on Linux.
+
+Back up the worker identity exactly as you would on Linux. It lives in the `worker-data` volume, and losing it changes the worker's identity on the network.
+The recipe is in the [full operator guide](https://autarcho.com/workers/README.md).
+
+## When it does not work.
+
+#### nvidia-smi fails inside Ubuntu
+
+Either the Windows driver is too old for WSL GPU support, in which case update it on the
+Windows side, or the distro is not on WSL2. `wsl -l -v` shows the version.
+
+#### docker is not found inside Ubuntu
+
+Docker Desktop is not running, or WSL integration is off for this distro. Check *Settings, Resources, WSL Integration*.
+
+#### The container runs but stays on the CPU
+
+Pass both compose files on every `pull`, `up` and `logs`, and set `WORKER_CUDA_COMPUTE_CAP` in `.env`.
+The image tag carries the capability and compose will not start without it. `install.sh --gpu --compute-cap NN` writes that value for you.
+
+#### Everything is slow and the container sits at its memory limit
+
+The WSL machine, not the worker, is the constraint. Raise the share in `.wslconfig` as above.
+
+## What is not supported.
+
+A native Windows build of the worker. There is no Windows binary, and a Linux container is
+the supported shape. Everything on this page is how Windows runs it.
+
+Windows on ARM. The worker images are x86_64, and a Snapdragon laptop cannot run them with
+GPU acceleration. Neither bare-metal ARM nor Windows on ARM is supported in this release.
+
+Windows containers. The image is a Linux image and WSL2 is where it runs.
+
+## Next.
+
+[The full worker guide](https://autarcho.com/workers/) [What it pays](https://autarcho.com/earn/)
+
+---
+
+Source: https://autarcho.com/terms/
+
+Version 1.0 · 28 October 2026
+
+# Terms.
+
+These terms apply to this deployment of the Autarcho network. Read them before you add
+credit. By using the network you accept them.
+
+## 1. Who these terms are between
+
+These terms are between you and the operator of this deployment of the Autarcho network
+("Autarcho", "the network"). They are not between you and the authors of the software, and
+they are not between you and the independent operators who serve models on the network.
+
+There is no company, registered address or legal entity published for this deployment.
+Support is through the Discord server and the Telegram channel linked from the [contact page](https://autarcho.com/contact/). If you need a counterparty with a legal identity before
+you spend money, do not use the network.
+
+## 2. The service
+
+The network routes a prompt to an independent operator running a model, and returns the
+generated text. Generation is metered per token. The network does not host the models, does
+not control the hardware they run on, and does not guarantee that any particular model is
+online.
+
+The models are third-party artefacts. Their outputs can be wrong, biased, offensive or
+unsafe. You are responsible for deciding whether an output is fit for your purpose.
+
+## 3. Keys and accounts
+
+An API key is the account. There is no email address, password reset or account recovery.
+The gateway stores only a hash of the key and cannot show it to you again. Anyone who holds
+the key can spend the credit attached to it. If you lose the key, its balance cannot be
+recovered; rotate the key from the client while you still hold it.
+
+You are responsible for keeping the key confidential and for everything done with it. Do not
+put a key in a public repository, a client-side application you do not control, or a support
+message.
+
+## 4. Credit and payment
+
+Credit is bought with USDC on Solana mainnet and is spent per token at the price set by the
+operator serving the model. That price can change between requests. The current price is
+shown in the app before you send.
+
+Credit is a prepaid balance recorded against your key. It is not a bank deposit, a wallet
+you control, or an investment. It bears no interest, is not redeemable for cash, and is not
+transferable except through key rotation, which moves the balance with the account.
+
+USDC transfers on Solana are irreversible. A transfer sent to the wrong address, sent as
+SOL instead of USDC, or sent without the reference account required by the deposit flow may
+not be credited and cannot be reversed by the network. Credits are not refundable except
+where the law requires it or where the operator chooses to refund in its discretion.
+
+The protocol fee is 20% of the value of each job; the operator serving it keeps 80%. This is
+a split of what you are charged, not an additional charge.
+
+## 5. Acceptable use
+
+You must not use the network to:
+
+- break any law that applies to you, including laws on illegal content, harassment, fraud, or sanctions;
+- generate or distribute content that sexualises minors, incites violence, or gives instructions for weapons, malware or serious harm;
+- circumvent metering, billing or rate limits, or attempt to obtain service without paying for it;
+- attack, overload, probe or reverse-engineer the gateway, the payout service, or an operator's machine;
+- resell access in a way that hides who is generating the traffic, or use the network as a proxy for unrelated traffic;
+- infringe intellectual property or violate the rights of others.
+
+The operator may suspend or terminate access, with or without notice, if it reasonably
+believes these rules have been broken or that the network is being harmed.
+
+## 6. Prompts and confidentiality
+
+Your prompt is processed on an independent operator's machine. The operator can read it. The
+network provides no end-to-end encryption and no confidentiality for prompts or outputs. Do
+not send secrets, credentials, personal data you are not entitled to process, medical
+records, or anything you would not put in a public place.
+
+## 7. Availability and changes
+
+The network is provided on a best-effort basis. There is no service level, no uptime
+commitment and no guarantee of capacity. Models can disappear when an operator goes offline.
+Features, prices and these terms can change; material changes will be reflected on this page
+with a new version number.
+
+## 8. Suspension and termination
+
+Access may be suspended or terminated for breach of these terms, for non-payment, or to
+protect the network or its operators. On termination for breach, unused credit is forfeited.
+On any other termination, unused credit remains attached to the key and can be spent if
+access is restored, but is not refundable in cash.
+
+## 9. Disclaimers
+
+The network and the models are provided "as is" and "as available", without warranties of
+any kind, express or implied, including merchantability, fitness for a particular purpose,
+accuracy and non-infringement. The operator does not warrant that outputs are correct, that
+the service will be uninterrupted or error-free, or that defects will be corrected.
+
+## 10. Limitation of liability
+
+To the maximum extent permitted by law, the operator is not liable for indirect, incidental,
+special, consequential or punitive damages, or for lost profits, lost data, lost credit, or
+business interruption, however caused. The total liability for any claim relating to the
+network is limited to the amount of credit you spent in the 30 days before the event giving
+rise to the claim.
+
+Nothing in these terms excludes or limits liability that cannot be excluded or limited by
+law, including for fraud or for death or personal injury caused by negligence.
+
+## 11. Indemnity
+
+You agree to indemnify the operator against claims, damages and costs arising from your use
+of the network, your content, or your breach of these terms, to the extent permitted by law.
+
+## 12. Changes to these terms
+
+The current version is always on this page. Continuing to use the network after a change
+means you accept the new version. If you do not accept it, stop using the network and spend
+or abandon the remaining credit.
+
+## 13. Contact
+
+Questions about these terms go to the Discord server or the Telegram channel linked from
+the [contact page](https://autarcho.com/contact/). Do not include API keys or private keys in a
+message.
+
+---
+
+Source: https://autarcho.com/privacy/
+
+Version 1.0 · 28 October 2026
+
+# Privacy.
+
+This describes what this deployment of the Autarcho network actually stores. It is written
+from the software's behaviour, not from a template.
+
+## The short version
+
+- The gateway stores a hash of your API key, your balance, and billing records. It does not keep the text of your prompt or the reply, and this deployment has never stored a conversation.
+- The operator serving your model can read the prompt and the reply while the request runs. Any hosted API runs the request on someone else's machine. Treat a prompt as something a stranger could read.
+- Nothing is sold. This site and the app record page views with our own analytics server, without advertising identifiers and without cross-site tracking.
+- On-chain transfers are public and permanent by nature. The network cannot change that.
+
+## What the gateway stores
+
+**API keys.** Only a SHA-256 digest of the key is stored. The raw key exists in
+your browser's local storage and wherever you have copied it. A rotated-away key is kept as
+a tombstone so that it cannot be used again.
+
+**Balance and payments.** Your credit balance, deposit intents (a reference
+public key and creation time), completed deposits (amount, transaction signature, processing
+time), and key rotations.
+
+**Billing records.** For each job: a job id, the worker's peer id, a client
+identifier, token counts, the price per token, and timestamps. These records are what
+receipts and payouts are built from. They do not contain the text of your prompt or the
+model's reply.
+
+**Operational data.** IP addresses are processed to enforce rate limits and to
+detect abuse, and can appear in server logs alongside request metadata. Logs are kept only
+as long as needed to operate and secure the service.
+
+## What the operator can see
+
+Prompts are generated on independent machines. The operator serving your request can read
+the prompt and the reply while it runs, and any hosted API is built the same way. Nothing is
+kept afterwards: the operator's machine writes no transcript, and the network holds no copy.
+What an independent operator does with data on its own machine is not something the network
+can promise.
+
+There is no end-to-end encryption. Treat every prompt as visible to the operator serving it.
+
+## Cookies and local storage
+
+The marketing site sets no cookies. It loads one script from our own analytics server, which
+records the page you viewed and the site that referred you; the request never goes to a third
+party. The web client stores your API key,
+the selected model, theme and chat settings in your browser's local storage so you do not
+have to re-enter them. Clearing site data removes them; the key on the server keeps working
+until you rotate it.
+
+## On-chain data
+
+Deposits and payouts are USDC transfers on Solana mainnet. Addresses, amounts and timestamps
+are public and permanent. The network cannot delete or alter them, and this notice cannot
+make them private.
+
+## Discord, Telegram and Reddit
+
+Support happens on Discord, Telegram and Reddit. All three are separate services with their own terms and
+privacy policies. Anything you post there is visible to the room you post it in and to the
+platform. Do not post API keys, private keys or prompt content you consider confidential.
+
+## Retention
+
+Balances and billing records are kept while the account exists and afterwards as needed for
+accounting and dispute handling. Deposit intents that are never paid remain until they are
+cleaned up. Server logs rotate. There is no fixed deletion schedule published, because there
+is no entity to publish one against; ask on Discord, Telegram or Reddit if you need a specific record
+removed.
+
+## Your choices
+
+You can stop using the network at any time. You can rotate your key to invalidate the old
+one, which also breaks the link between the old key and future activity. Because there is no
+account identity beyond the key, there is no profile to export or delete beyond the records
+above; deleting them would also delete the balance attached to them.
+
+## Contact
+
+Privacy questions go to the Discord server, the Telegram channel or the subreddit linked from the [contact page](https://autarcho.com/contact/). Do not send API keys or private keys.
+
+---
+
+Source: https://autarcho.com/contact/
+
+# Contact.
+
+There are three places to get support: the Discord server, the Telegram channel and the subreddit. There is no email address and no ticket system.
+
+[Open the Discord server](https://discord.gg/4qx4rsCSE) [Open the Telegram channel](https://t.me/autarcho) [Open the subreddit](https://www.reddit.com/r/autarcho/)
+
+## What they are for
+
+- Support with credit, deposits or payouts that did not arrive.
+- Trial keys during the preview, while they are being issued.
+- Reports of a model that is offline, a failed job, or a client bug.
+- Worker installation questions.
+
+Answers are best effort. There is no response-time commitment and no on-call rota.
+
+## Never send a key
+
+Do not post an API key, a Solana private key, or a seed phrase. Nobody operating the network will ask for one. If you need help with an account, send the first 12 characters of the SHA-256 fingerprint of the key instead; the gateway logs and the admin API both use that form, and it is enough to find the account without exposing it.
+
+## Security reports
+
+Report a vulnerability privately to a moderator on the Discord server rather than in a public channel. Include what you tested, how to reproduce it, and what you think the impact is. Do not run denial-of-service tests, do not touch accounts that are not yours, and do not exfiltrate data.
+
+## Payout and deposit problems
+
+Have the transaction signature ready. Deposits are matched on the reference account in the transfer, so a transfer sent without it cannot be attributed automatically and needs a manual look. Payouts are batched hourly, and a first payout to a new wallet needs at least 2 USDC before it is sent, because the protocol creates the USDC token account and pays its rent. Anything below that is carried into the next batch.
+
+---
+
+Source: https://autarcho.com/eula/
+
+# Autarcho Worker End User Licence Agreement
+
+**Version 1.0**
+
+**Effective 28 October 2026**
+
+This Agreement applies to the Autarcho worker software, container images, installer, and accompanying documentation published at [https://autarcho.com/workers/](https://autarcho.com/workers/) (the "Software"). It is a legally binding agreement between you ("you") and Autarcho ("Autarcho", "we", "us", "our").
+
+## 1. Acceptance
+
+You accept this Agreement by doing any of the following:
+
+- clicking or selecting "I agree" in the installer;
+- running the installer with `--accept-eula`;
+- installing, copying, or using the Software.
+
+If you do not accept this Agreement, do not install or use the Software.
+
+You confirm that you are at least 18 years old and have the legal capacity to enter into this Agreement. Autarcho offers the Software to individual consumers. You act for yourself and not on behalf of any organisation.
+
+## 2. Licence
+
+Subject to this Agreement, we grant you a limited, non-exclusive, non-transferable, revocable, royalty-free licence to install and run the Software on hardware you own or control, solely to contribute inference compute to the Autarcho network and receive any applicable payouts.
+
+The Software is proprietary and is licensed, not sold. No source code, source code access, or ownership right is granted. All rights not expressly granted in this Agreement are reserved.
+
+You must not:
+
+- copy the Software except as necessary to install it or to keep one backup copy;
+- sell, resell, sublicense, lease, rent, distribute, publish, or rebrand the Software;
+- make the Software available to any third party as a hosted or managed service;
+- reverse engineer, decompile, disassemble, or otherwise attempt to derive the source code, except to the extent that applicable law expressly permits it;
+- remove, obscure, or alter any copyright, licence, or proprietary notice; or
+- use the Software in a way that infringes our intellectual property rights or those of a third party.
+
+We may provide updates, patches, or new releases. Those releases are part of the Software and are governed by this Agreement or by the version of this Agreement published with them.
+
+## 3. Network participation
+
+The Software connects to one or more Autarcho gateways, receives inference jobs, runs supported GGUF models on your hardware, returns outputs, and submits cryptographic receipts for verification.
+
+We may change, suspend, or discontinue the network, the available models, job allocation, supported hardware, payout rates, payout thresholds, or other network terms for operational, security, legal, or business reasons. Where a change is material, we will publish it on the worker page at least 14 days before it takes effect, unless a shorter period is required by law, a regulator, or an emergency security fix.
+
+We do not guarantee that you will receive jobs, that any particular model will remain available, or that you will earn any amount. Payouts are compensation for verified work. They are not wages, salary, or a guaranteed income.
+
+## 4. Payouts
+
+Subject to verification, applicable law, and this Agreement, Autarcho pays for verified work in USDC on Solana mainnet to the Solana address you provide.
+
+The current payout terms are:
+
+- 80% of the verified worker payment is paid to the worker and 20% to the Autarcho treasury;
+- a new worker token account may require a minimum payout threshold of 2 USDC, with smaller verified balances carried into the next payout batch; and
+- payouts are batched on an hourly cadence, though the timing of any individual payout is not guaranteed.
+
+We may change the split, threshold, supported assets, or payout method in accordance with Section 3. We may withhold, delay, or decline a payout where we reasonably believe it is required by law, sanctions, a court or regulator, or where the work, receipt, identity, or wallet is fraudulent, invalid, or linked to prohibited activity.
+
+You are responsible for:
+
+- providing a correct Solana address and keeping control of your wallet and keys;
+- any wallet, network, or transaction fees;
+- any tax, reporting, or regulatory obligation arising from your participation; and
+- any loss caused by an incorrect address, lost key, compromised wallet, or third-party wallet service.
+
+We do not control your wallet and do not hold your private keys. We are not responsible for transfers sent to an address you supplied incorrectly or for a wallet you no longer control.
+
+## 5. Your obligations
+
+You are responsible for your worker, including its hardware, operating system, network connection, electricity, storage, security, backups, and physical environment. You must:
+
+- keep the Software and your host reasonably updated and secured;
+- protect your worker identity, data volume, wallet address, and any signing material;
+- monitor your worker and respond to security incidents;
+- comply with all laws and regulations applicable to you, including tax, anti-money-laundering, sanctions, export-control, privacy, and consumer laws;
+- obtain any permission required from the owner of the hardware or network you use; and
+- ensure that your use of the Software does not breach a contract or duty you owe to another person.
+
+You are an independent individual. Nothing in this Agreement creates an employment, agency, partnership, joint venture, or franchise relationship between you and Autarcho. You have no authority to bind Autarcho.
+
+## 6. Prompts, outputs, and data
+
+The Software processes prompts and outputs on your hardware. Prompts may contain personal data, confidential information, or material belonging to another person. You may see prompts and outputs while a job runs.
+
+You must:
+
+- process prompts and outputs only to perform the work;
+- keep them confidential;
+- not retain them after the job is complete, except where retention is required by law;
+- not disclose them to any third party;
+- not use them to train, fine-tune, or improve any model, or for any purpose unrelated to the work;
+- secure your systems against unauthorised access; and
+- notify us promptly through the contact channel in section 16 if you become aware of unauthorised access to, or disclosure of, prompts, outputs, or worker data.
+
+You must use reasonable technical and organisational measures to meet these obligations, including preventing prompts and outputs from being written to logs, crash dumps, backups, or shared storage. Autarcho does not intentionally log prompt content, but your operating system, container runtime, or monitoring tools may capture it.
+
+We process network data needed to operate the network, route jobs, verify work, pay workers, prevent abuse, and comply with law. That data includes your wallet address, PeerId, job metadata, receipts, and operational metrics. We do not require your private keys.
+
+## 7. Acceptable use
+
+You must not use the Software, or the compute you contribute, to:
+
+- violate any law or regulation;
+- infringe any person's intellectual property, privacy, or other rights;
+- create, distribute, or facilitate malware, fraud, phishing, or unauthorised access to a system;
+- interfere with, disrupt, overload, or attempt to gain unauthorised access to the network, a gateway, a worker, or another person's system;
+- evade sanctions, export controls, or other trade restrictions;
+- misrepresent your identity, work, receipts, or wallet in order to obtain a payout to which you are not entitled;
+- create or distribute child sexual abuse material;
+- facilitate violence, terrorism, or other serious harm; or
+- encourage or assist any person to do any of the above.
+
+We may report suspected unlawful activity to the appropriate authorities and may suspend or terminate your access in accordance with Section 9.
+
+## 8. Sanctions and export controls
+
+You represent and warrant that:
+
+- you are not a person with whom we are legally prohibited from dealing under applicable sanctions laws, and you are not acting on behalf of such a person;
+- you are not located in, ordinarily resident in, or organised under the laws of a country or territory subject to comprehensive sanctions that prohibit the provision of the Software to you; and
+- you will not use the Software for a prohibited end-use, including a military, weapons, or sanctioned end-use.
+
+The Software may be subject to export-control and sanctions laws, including those of the United Kingdom, the European Union, and the United States. You must comply with those laws and must not export, re-export, transfer, or make the Software available in breach of them.
+
+We may block access, refuse work, or withhold or delay a payout where we reasonably believe it is necessary to comply with sanctions, export-control, or other legal requirements. Where legally permitted, we will tell you the general reason for a hold.
+
+## 9. Suspension and termination
+
+We may suspend or terminate your access to the Software or the network if:
+
+- you breach this Agreement;
+- we are required to do so by law, a court, a regulator, or a sanctions authority;
+- your use poses a security, fraud, or legal risk to Autarcho, the network, or another person; or
+- we discontinue the Software or the network.
+
+Where practicable, we will give you notice and a reasonable opportunity to cure a breach before terminating for that breach.
+
+You may stop using the Software at any time by uninstalling it and disconnecting your worker.
+
+On termination, the licence ends immediately, and you must stop using the Software and delete all copies you control, except for one copy retained solely for legal or archival purposes. We will pay valid, verified amounts accrued before termination, subject to this Agreement, applicable law, and any fraud or sanctions hold. Sections 2, 4, 6, 8, 10, 11, 12, 14, and 15 survive termination.
+
+## 10. Warranty
+
+To the maximum extent permitted by law, the Software is provided "as is" and "as available". We disclaim all express and implied warranties, including warranties of merchantability, fitness for a particular purpose, title, non-infringement, accuracy, and quiet enjoyment.
+
+We do not warrant that the Software will be uninterrupted, error-free, secure, or compatible with your hardware; that defects will be corrected; or that the network will be available or will provide any particular job, result, or income.
+
+Nothing in this Agreement excludes or limits any statutory right you have as a consumer that cannot lawfully be excluded or limited.
+
+## 11. Liability
+
+To the maximum extent permitted by law, we are not liable for indirect, incidental, special, consequential, exemplary, or punitive loss, or for loss of profits, revenue, data, goodwill, digital assets, or business interruption, arising out of or in connection with the Software or this Agreement, even if we were advised of the possibility of that loss.
+
+We are not liable for loss caused by your hardware, software, network, electricity supply, wallet, keys, third-party services, or breach of this Agreement.
+
+Nothing in this Agreement excludes or limits our liability for:
+
+- death or personal injury caused by our negligence;
+- fraud or fraudulent misrepresentation; or
+- any liability that cannot lawfully be excluded or limited.
+
+Subject to the exclusions in this Section, we do not impose a monetary cap on our liability for direct loss under this Agreement.
+
+You must take reasonable steps to mitigate any loss you suffer.
+
+## 12. Indemnity
+
+You will indemnify and hold harmless Autarcho against third-party claims, losses, liabilities, damages, costs, and reasonable legal fees arising from:
+
+- your unlawful use of the Software;
+- your infringement of a third party's rights; or
+- your violation of applicable law.
+
+This obligation does not apply to the extent the claim or loss is caused by our breach, negligence, or wilful misconduct. We will notify you promptly of a claim and may participate in the defence. You may not settle a claim in a way that admits liability for us without our written consent.
+
+## 13. Changes to this Agreement
+
+We may publish a new version of this Agreement for future releases of the Software. The version in force is the version published with the release you are installing or using.
+
+If we make a material change, we will publish the new version and require you to accept it before you use the new release. If you do not accept the new version, you must stop using the new release. Your continued use after you accept the new version constitutes agreement to it.
+
+## 14. Governing law and disputes
+
+This Agreement is governed by the laws of England and Wales.
+
+We do not require arbitration, a class-action waiver, or an exclusive court. Disputes may be brought in any court that has jurisdiction. If you are a consumer resident outside England and Wales, you keep the benefit of any mandatory protection and any right to bring proceedings in your local courts.
+
+Before starting proceedings, you may contact us through the contact channel in section 16 so that we can try to resolve the issue. This does not prevent either party from taking legal action.
+
+## 15. General
+
+**Entire agreement.** This Agreement is the entire agreement between you and Autarcho about the Software and replaces any earlier understanding about its subject matter.
+
+**Severability.** If a provision is found unenforceable, it will be limited or removed to the minimum extent necessary, and the remaining provisions will continue in effect.
+
+**No waiver.** A failure or delay in enforcing a provision is not a waiver of that provision or any other provision.
+
+**Assignment.** You may not assign or transfer this Agreement without our written consent. We may assign this Agreement to an affiliate, successor, or purchaser of the Autarcho network or its assets.
+
+**Notices.** We may give notice through the worker page, the installer, the Software, or any email address you provide. Legal notices to us must be sent through the contact channel in section 16.
+
+**Third-party rights.** No person other than you and Autarcho has a right to enforce this Agreement.
+
+**Language.** This Agreement is written in English. If it is translated, the English version prevails to the extent permitted by law.
+
+## 16. Contact
+
+Support and legal notices: [https://discord.gg/4qx4rsCSE](https://discord.gg/4qx4rsCSE)
+
+That invite is the only channel we monitor, and it covers both support and legal notices. We do not operate a support email address; any support address or invite published before this version is withdrawn and must not be used.
+
+Worker documentation: [https://autarcho.com/workers/](https://autarcho.com/workers/)
+
+This page renders [the canonical Markdown file](https://autarcho.com/workers/EULA.md) without
+modification. Where the two differ, the Markdown file is authoritative; its SHA-256 is
+printed by the installer so you can verify you accepted the same text.
+
+---
+
+Source: https://autarcho.com/models/glm-4-9b/
+
+[Models](https://autarcho.com/models/)
+
+# GLM-4 9B
+
+A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
+at the two rates set for this model.
+
+[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+
+## Model details
+
+Prices can change without a deploy. You can see the current price in the app before you send
+anything, and [what a month of use costs](https://autarcho.com/pricing/) is worked through on one page.
+
+**Model id**
+`glm-4-9b@1.0` or the full hash `8027e1089273e8817b2df0d91c9aa17c5ea467246dcdacac34989f8919fe6540`
+
+**Format**
+GGUF, 5.7 GB. Checked before it was listed.
+
+**Quantisation**
+Q4_K. Read from the file: the format most of its weights are stored in. Size
+and speed both follow from it.
+
+**Parameters**
+9.40B, counted from the file.
+
+**Context**
+32,768 tokens, as the file declares it. A prompt longer than that is refused before
+it runs, and nothing is charged.
+
+**Licence**
+mit, as the publisher put it in the file. This model is served by independent
+operators; check that licence before you build on the output.
+
+**Price**
+0.02 USDC per 1M generated tokens. Input 0.004 USDC per 1M input tokens.
+
+**A thousand requests**
+About 0.0064 USDC for a thousand requests that each send 100 tokens and write
+300. The app shows the running total, because the answer is what actually bills.
+
+**Availability**
+Answered by an operator who has this model loaded. The app shows what is being served when
+you send.
+
+Architecture `glm4`, read from the file's own header. It is what the
+runtime uses to load the model, and it is not a claim about what the model is good at.
+
+## Example request
+
+The endpoint is OpenAI-compatible, so the model id is the only thing that changes.
+
+```
+curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "glm-4-9b@1.0",
+    "messages": [{ "role": "user", "content": "Hello" }],
+    "stream": true
+  }'
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine. The [start page](https://autarcho.com/start/) covers the key, the credit and this request from a shell.
+You pay for the tokens the request sends and the tokens it generates, at the two rates
+printed above.
+
+## Questions
+
+#### What does GLM-4 9B cost?
+
+0.02 USDC per 1M generated tokens. Input 0.004 USDC per 1M input tokens. A request is billed for the tokens it sends and the tokens it generates.
+
+#### What does GLM-4 9B cost for a thousand requests?
+
+About 0.0064 USDC for a thousand requests that each send 100 tokens and write 300, at this model's rates. Larger prompts and longer answers cost more; the app shows the running figure.
+
+#### How much can GLM-4 9B read at once?
+
+The model's own file declares a context of 32,768 tokens. A request longer than that is refused before it runs, and nothing is charged.
+
+#### How do I call GLM-4 9B?
+
+Use the model id glm-4-9b@1.0 with any OpenAI-compatible client, pointed at https://api.autarcho.com/v1. The example above is the whole request.
+
+## Serving this model
+
+An operator who runs this model keeps 80% of what each job it serves is charged. The network
+owns no hardware; a worker is somebody's own machine, making outbound connections only.
+
+[Run a worker](https://autarcho.com/earn/) [All models](https://autarcho.com/models/)
+
+[Prices and billing](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/models/lfm2-1.2b-rag/
+
+[Models](https://autarcho.com/models/)
+
+# LFM2 1.2B RAG
+
+A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
+at the two rates set for this model.
+
+[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+
+## Model details
+
+Prices can change without a deploy. You can see the current price in the app before you send
+anything, and [what a month of use costs](https://autarcho.com/pricing/) is worked through on one page.
+
+**Model id**
+`lfm2-1.2b-rag@1.0` or the full hash `5e4d123cd76dd38a1b55f86a5e1f5fa579e452ff89fa636709edbecd3513db0a`
+
+**Format**
+GGUF, 697 MB. Checked before it was listed.
+
+**Quantisation**
+Q4_K. Read from the file: the format most of its weights are stored in. Size
+and speed both follow from it.
+
+**Parameters**
+1.17B, counted from the file.
+
+**Context**
+128,000 tokens, as the file declares it. A prompt longer than that is refused before
+it runs, and nothing is charged.
+
+**Price**
+0.005 USDC per 1M generated tokens. Input 0.001 USDC per 1M input tokens.
+
+**A thousand requests**
+About 0.0016 USDC for a thousand requests that each send 100 tokens and write
+300. The app shows the running total, because the answer is what actually bills.
+
+**Availability**
+Answered by an operator who has this model loaded. The app shows what is being served when
+you send.
+
+Architecture `lfm2`, read from the file's own header. It is what the
+runtime uses to load the model, and it is not a claim about what the model is good at.
+
+## Example request
+
+The endpoint is OpenAI-compatible, so the model id is the only thing that changes.
+
+```
+curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "lfm2-1.2b-rag@1.0",
+    "messages": [{ "role": "user", "content": "Hello" }],
+    "stream": true
+  }'
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine. The [start page](https://autarcho.com/start/) covers the key, the credit and this request from a shell.
+You pay for the tokens the request sends and the tokens it generates, at the two rates
+printed above.
+
+## Same family
+
+Models whose names share this one's prefix. They are different files with different
+rates, not versions of one another.
+
+| Model | Size | Price |
+| --- | --- | --- |
+| [LFM2 1.2B Tool](https://autarcho.com/models/lfm2-1.2b-tool/) | 697 MB | 0.005 USDC per 1M generated tokens |
+
+## Questions
+
+#### What does LFM2 1.2B RAG cost?
+
+0.005 USDC per 1M generated tokens. Input 0.001 USDC per 1M input tokens. A request is billed for the tokens it sends and the tokens it generates.
+
+#### What does LFM2 1.2B RAG cost for a thousand requests?
+
+About 0.0016 USDC for a thousand requests that each send 100 tokens and write 300, at this model's rates. Larger prompts and longer answers cost more; the app shows the running figure.
+
+#### How much can LFM2 1.2B RAG read at once?
+
+The model's own file declares a context of 128,000 tokens. A request longer than that is refused before it runs, and nothing is charged.
+
+#### How do I call LFM2 1.2B RAG?
+
+Use the model id lfm2-1.2b-rag@1.0 with any OpenAI-compatible client, pointed at https://api.autarcho.com/v1. The example above is the whole request.
+
+## Serving this model
+
+An operator who runs this model keeps 80% of what each job it serves is charged. The network
+owns no hardware; a worker is somebody's own machine, making outbound connections only.
+
+[Run a worker](https://autarcho.com/earn/) [All models](https://autarcho.com/models/)
+
+[Prices and billing](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/models/lfm2-1.2b-tool/
+
+[Models](https://autarcho.com/models/)
+
+# LFM2 1.2B Tool
+
+A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
+at the two rates set for this model.
+
+[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+
+## Model details
+
+Prices can change without a deploy. You can see the current price in the app before you send
+anything, and [what a month of use costs](https://autarcho.com/pricing/) is worked through on one page.
+
+**Model id**
+`lfm2-1.2b-tool@1.0` or the full hash `3a942f51f9f3088c0b502b61ee49480a3d8c54de369f9c53ee5668419caf67a7`
+
+**Format**
+GGUF, 697 MB. Checked before it was listed.
+
+**Quantisation**
+Q4_K. Read from the file: the format most of its weights are stored in. Size
+and speed both follow from it.
+
+**Parameters**
+1.17B, counted from the file.
+
+**Context**
+128,000 tokens, as the file declares it. A prompt longer than that is refused before
+it runs, and nothing is charged.
+
+**Price**
+0.005 USDC per 1M generated tokens. Input 0.001 USDC per 1M input tokens.
+
+**A thousand requests**
+About 0.0016 USDC for a thousand requests that each send 100 tokens and write
+300. The app shows the running total, because the answer is what actually bills.
+
+**Availability**
+Answered by an operator who has this model loaded. The app shows what is being served when
+you send.
+
+Architecture `lfm2`, read from the file's own header. It is what the
+runtime uses to load the model, and it is not a claim about what the model is good at.
+
+## Example request
+
+The endpoint is OpenAI-compatible, so the model id is the only thing that changes.
+
+```
+curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "lfm2-1.2b-tool@1.0",
+    "messages": [{ "role": "user", "content": "Hello" }],
+    "stream": true
+  }'
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine. The [start page](https://autarcho.com/start/) covers the key, the credit and this request from a shell.
+You pay for the tokens the request sends and the tokens it generates, at the two rates
+printed above.
+
+## Same family
+
+Models whose names share this one's prefix. They are different files with different
+rates, not versions of one another.
+
+| Model | Size | Price |
+| --- | --- | --- |
+| [LFM2 1.2B RAG](https://autarcho.com/models/lfm2-1.2b-rag/) | 697 MB | 0.005 USDC per 1M generated tokens |
+
+## Questions
+
+#### What does LFM2 1.2B Tool cost?
+
+0.005 USDC per 1M generated tokens. Input 0.001 USDC per 1M input tokens. A request is billed for the tokens it sends and the tokens it generates.
+
+#### What does LFM2 1.2B Tool cost for a thousand requests?
+
+About 0.0016 USDC for a thousand requests that each send 100 tokens and write 300, at this model's rates. Larger prompts and longer answers cost more; the app shows the running figure.
+
+#### How much can LFM2 1.2B Tool read at once?
+
+The model's own file declares a context of 128,000 tokens. A request longer than that is refused before it runs, and nothing is charged.
+
+#### How do I call LFM2 1.2B Tool?
+
+Use the model id lfm2-1.2b-tool@1.0 with any OpenAI-compatible client, pointed at https://api.autarcho.com/v1. The example above is the whole request.
+
+## Serving this model
+
+An operator who runs this model keeps 80% of what each job it serves is charged. The network
+owns no hardware; a worker is somebody's own machine, making outbound connections only.
+
+[Run a worker](https://autarcho.com/earn/) [All models](https://autarcho.com/models/)
+
+[Prices and billing](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/models/lfm2.5-350m/
+
+[Models](https://autarcho.com/models/)
+
+# LFM2.5 350M
+
+A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
+at the two rates set for this model.
+
+[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+
+## Model details
+
+Prices can change without a deploy. You can see the current price in the app before you send
+anything, and [what a month of use costs](https://autarcho.com/pricing/) is worked through on one page.
+
+**Model id**
+`lfm2.5-350m@1.0` or the full hash `7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4`
+
+**Format**
+GGUF, 219 MB. Checked before it was listed.
+
+**Quantisation**
+Q4_K. Read from the file: the format most of its weights are stored in. Size
+and speed both follow from it.
+
+**Parameters**
+354M, counted from the file.
+
+**Context**
+128,000 tokens, as the file declares it. A prompt longer than that is refused before
+it runs, and nothing is charged.
+
+**Licence**
+other, as the publisher put it in the file. This model is served by independent
+operators; check that licence before you build on the output.
+
+**Price**
+0.01 USDC per 1M generated tokens. Input 0.002 USDC per 1M input tokens.
+
+**A thousand requests**
+About 0.0032 USDC for a thousand requests that each send 100 tokens and write
+300. The app shows the running total, because the answer is what actually bills.
+
+**Availability**
+Answered by an operator who has this model loaded. The app shows what is being served when
+you send.
+
+Architecture `lfm2`, read from the file's own header. It is what the
+runtime uses to load the model, and it is not a claim about what the model is good at.
+
+## Example request
+
+The endpoint is OpenAI-compatible, so the model id is the only thing that changes.
+
+```
+curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "lfm2.5-350m@1.0",
+    "messages": [{ "role": "user", "content": "Hello" }],
+    "stream": true
+  }'
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine. The [start page](https://autarcho.com/start/) covers the key, the credit and this request from a shell.
+You pay for the tokens the request sends and the tokens it generates, at the two rates
+printed above.
+
+## Questions
+
+#### What does LFM2.5 350M cost?
+
+0.01 USDC per 1M generated tokens. Input 0.002 USDC per 1M input tokens. A request is billed for the tokens it sends and the tokens it generates.
+
+#### What does LFM2.5 350M cost for a thousand requests?
+
+About 0.0032 USDC for a thousand requests that each send 100 tokens and write 300, at this model's rates. Larger prompts and longer answers cost more; the app shows the running figure.
+
+#### How much can LFM2.5 350M read at once?
+
+The model's own file declares a context of 128,000 tokens. A request longer than that is refused before it runs, and nothing is charged.
+
+#### How do I call LFM2.5 350M?
+
+Use the model id lfm2.5-350m@1.0 with any OpenAI-compatible client, pointed at https://api.autarcho.com/v1. The example above is the whole request.
+
+## Serving this model
+
+An operator who runs this model keeps 80% of what each job it serves is charged. The network
+owns no hardware; a worker is somebody's own machine, making outbound connections only.
+
+[Run a worker](https://autarcho.com/earn/) [All models](https://autarcho.com/models/)
+
+[Prices and billing](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/models/phi-4-mini-instruct/
+
+[Models](https://autarcho.com/models/)
+
+# Phi-4 Mini Instruct
+
+A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
+at the two rates set for this model.
+
+[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+
+## Model details
+
+Prices can change without a deploy. You can see the current price in the app before you send
+anything, and [what a month of use costs](https://autarcho.com/pricing/) is worked through on one page.
+
+**Model id**
+`phi-4-mini-instruct@1.0` or the full hash `88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a`
+
+**Format**
+GGUF, 2.3 GB. Checked before it was listed.
+
+**Quantisation**
+Q4_K. Read from the file: the format most of its weights are stored in. Size
+and speed both follow from it.
+
+**Parameters**
+3.84B, counted from the file.
+
+**Context**
+131,072 tokens, as the file declares it. A prompt longer than that is refused before
+it runs, and nothing is charged.
+
+**Price**
+0.01 USDC per 1M generated tokens. Input 0.002 USDC per 1M input tokens.
+
+**A thousand requests**
+About 0.0032 USDC for a thousand requests that each send 100 tokens and write
+300. The app shows the running total, because the answer is what actually bills.
+
+**Availability**
+Answered by an operator who has this model loaded. The app shows what is being served when
+you send.
+
+Architecture `phi3`, read from the file's own header. It is what the
+runtime uses to load the model, and it is not a claim about what the model is good at.
+
+## Example request
+
+The endpoint is OpenAI-compatible, so the model id is the only thing that changes.
+
+```
+curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "phi-4-mini-instruct@1.0",
+    "messages": [{ "role": "user", "content": "Hello" }],
+    "stream": true
+  }'
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine. The [start page](https://autarcho.com/start/) covers the key, the credit and this request from a shell.
+You pay for the tokens the request sends and the tokens it generates, at the two rates
+printed above.
+
+## Questions
+
+#### What does Phi-4 Mini Instruct cost?
+
+0.01 USDC per 1M generated tokens. Input 0.002 USDC per 1M input tokens. A request is billed for the tokens it sends and the tokens it generates.
+
+#### What does Phi-4 Mini Instruct cost for a thousand requests?
+
+About 0.0032 USDC for a thousand requests that each send 100 tokens and write 300, at this model's rates. Larger prompts and longer answers cost more; the app shows the running figure.
+
+#### How much can Phi-4 Mini Instruct read at once?
+
+The model's own file declares a context of 131,072 tokens. A request longer than that is refused before it runs, and nothing is charged.
+
+#### How do I call Phi-4 Mini Instruct?
+
+Use the model id phi-4-mini-instruct@1.0 with any OpenAI-compatible client, pointed at https://api.autarcho.com/v1. The example above is the whole request.
+
+## Serving this model
+
+An operator who runs this model keeps 80% of what each job it serves is charged. The network
+owns no hardware; a worker is somebody's own machine, making outbound connections only.
+
+[Run a worker](https://autarcho.com/earn/) [All models](https://autarcho.com/models/)
+
+[Prices and billing](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/models/qwen2.5-coder-3b/
+
+[Models](https://autarcho.com/models/)
+
+# Qwen2.5 Coder 3B
+
+A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
+at the two rates set for this model.
+
+[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+
+## Model details
+
+Prices can change without a deploy. You can see the current price in the app before you send
+anything, and [what a month of use costs](https://autarcho.com/pricing/) is worked through on one page.
+
+**Model id**
+`qwen2.5-coder-3b@1.0` or the full hash `724fb256bec1ff062b2f65e4569e871ad2e95ab2a3989723d1769c54294730b7`
+
+**Format**
+GGUF, 2.0 GB. Checked before it was listed.
+
+**Quantisation**
+Q4_K. Read from the file: the format most of its weights are stored in. Size
+and speed both follow from it.
+
+**Parameters**
+3.40B, counted from the file.
+
+**Context**
+32,768 tokens, as the file declares it. A prompt longer than that is refused before
+it runs, and nothing is charged.
+
+**Price**
+0.01 USDC per 1M generated tokens. Input 0.002 USDC per 1M input tokens.
+
+**A thousand requests**
+About 0.0032 USDC for a thousand requests that each send 100 tokens and write
+300. The app shows the running total, because the answer is what actually bills.
+
+**Availability**
+Answered by an operator who has this model loaded. The app shows what is being served when
+you send.
+
+Architecture `qwen2`, read from the file's own header. It is what the
+runtime uses to load the model, and it is not a claim about what the model is good at.
+
+## Example request
+
+The endpoint is OpenAI-compatible, so the model id is the only thing that changes.
+
+```
+curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "qwen2.5-coder-3b@1.0",
+    "messages": [{ "role": "user", "content": "Hello" }],
+    "stream": true
+  }'
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine. The [start page](https://autarcho.com/start/) covers the key, the credit and this request from a shell.
+You pay for the tokens the request sends and the tokens it generates, at the two rates
+printed above.
+
+## Questions
+
+#### What does Qwen2.5 Coder 3B cost?
+
+0.01 USDC per 1M generated tokens. Input 0.002 USDC per 1M input tokens. A request is billed for the tokens it sends and the tokens it generates.
+
+#### What does Qwen2.5 Coder 3B cost for a thousand requests?
+
+About 0.0032 USDC for a thousand requests that each send 100 tokens and write 300, at this model's rates. Larger prompts and longer answers cost more; the app shows the running figure.
+
+#### How much can Qwen2.5 Coder 3B read at once?
+
+The model's own file declares a context of 32,768 tokens. A request longer than that is refused before it runs, and nothing is charged.
+
+#### How do I call Qwen2.5 Coder 3B?
+
+Use the model id qwen2.5-coder-3b@1.0 with any OpenAI-compatible client, pointed at https://api.autarcho.com/v1. The example above is the whole request.
+
+## Serving this model
+
+An operator who runs this model keeps 80% of what each job it serves is charged. The network
+owns no hardware; a worker is somebody's own machine, making outbound connections only.
+
+[Run a worker](https://autarcho.com/earn/) [All models](https://autarcho.com/models/)
+
+[Prices and billing](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/models/qwen3-embedding-0.6b/
+
+[Models](https://autarcho.com/models/)
+
+# Qwen3 Embedding 0.6B
+
+A GGUF embedding model on Autarcho. One request is one fee, whatever it carries.
+
+[Send a request](https://autarcho.com/use/)
+
+## Model details
+
+Prices can change without a deploy. You can see the current price in the app before you send
+anything, and [what a month of use costs](https://autarcho.com/pricing/) is worked through on one page.
+
+**Model id**
+`qwen3-embedding-0.6b@1.0` or the full hash `06507c7b42688469c4e7298b0a1e16deff06caf291cf0a5b278c308249c3e439`
+
+**Format**
+GGUF, 610 MB. Checked before it was listed.
+
+**Quantisation**
+Q8_0. Read from the file: the format most of its weights are stored in. Size
+and speed both follow from it.
+
+**Parameters**
+596M, counted from the file.
+
+**Context**
+32,768 tokens, as the file declares it. A prompt longer than that is refused before
+it runs, and nothing is charged.
+
+**Licence**
+apache-2.0, as the publisher put it in the file. This model is served by independent
+operators; check that licence before you build on the output.
+
+**Price**
+1.00 USDC per 1M requests.
+
+**Availability**
+Answered by an operator who has this model loaded. The app shows what is being served when
+you send.
+
+Architecture `qwen3`, read from the file's own header. It is what the
+runtime uses to load the model, and it is not a claim about what the model is good at.
+
+## Example request
+
+The endpoint is OpenAI-compatible and takes one string or an array of them.
+
+```
+curl -s https://api.autarcho.com/v1/embeddings \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "qwen3-embedding-0.6b@1.0",
+    "input": ["the text to embed"]
+  }'
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine. The [start page](https://autarcho.com/start/) covers the key and the credit. The response holds one
+vector per input, and `cost_micro_usdc` is the fee for the request. This surface
+does not count input tokens, so `usage.prompt_tokens` is 0.
+
+## Questions
+
+#### What does Qwen3 Embedding 0.6B cost?
+
+1.00 USDC per 1M requests. One request is one fee, whatever it carries.
+
+#### How much can Qwen3 Embedding 0.6B read at once?
+
+The model's own file declares a context of 32,768 tokens. A request longer than that is refused before it runs, and nothing is charged.
+
+#### How do I call Qwen3 Embedding 0.6B?
+
+Use the model id qwen3-embedding-0.6b@1.0 with any OpenAI-compatible client, pointed at https://api.autarcho.com/v1. The example above is the whole request.
+
+## Serving this model
+
+An operator who runs this model keeps 80% of what each job it serves is charged. The network
+owns no hardware; a worker is somebody's own machine, making outbound connections only.
+
+[Run a worker](https://autarcho.com/earn/) [All models](https://autarcho.com/models/)
+
+[Prices and billing](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/models/qwen3-vl-2b/
+
+[Models](https://autarcho.com/models/)
+
+# Qwen3-VL 2B
+
+A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
+at the two rates set for this model.
+
+[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+
+## Model details
+
+Prices can change without a deploy. You can see the current price in the app before you send
+anything, and [what a month of use costs](https://autarcho.com/pricing/) is worked through on one page.
+
+**Model id**
+`qwen3-vl-2b@1.0` or the full hash `089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae`
+
+**Format**
+GGUF, 1.0 GB. Checked before it was listed.
+
+**Quantisation**
+Q4_K. Read from the file: the format most of its weights are stored in. Size
+and speed both follow from it.
+
+**Parameters**
+1.72B, counted from the file.
+
+**Context**
+262,144 tokens, as the file declares it. A prompt longer than that is refused before
+it runs, and nothing is charged.
+
+**Licence**
+apache-2.0, as the publisher put it in the file. This model is served by independent
+operators; check that licence before you build on the output.
+
+**Price**
+0.03 USDC per 1M generated tokens. Input 0.006 USDC per 1M input tokens.
+
+**A thousand requests**
+About 0.0096 USDC for a thousand requests that each send 100 tokens and write
+300. The app shows the running total, because the answer is what actually bills.
+
+**Availability**
+Answered by an operator who has this model loaded. The app shows what is being served when
+you send.
+
+Architecture `qwen3vl`, read from the file's own header. It is what the
+runtime uses to load the model, and it is not a claim about what the model is good at.
+
+## Example request
+
+The endpoint is OpenAI-compatible, so the model id is the only thing that changes.
+
+```
+curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "qwen3-vl-2b@1.0",
+    "messages": [{ "role": "user", "content": "Hello" }],
+    "stream": true
+  }'
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine. The [start page](https://autarcho.com/start/) covers the key, the credit and this request from a shell.
+You pay for the tokens the request sends and the tokens it generates, at the two rates
+printed above.
+
+## Questions
+
+#### What does Qwen3-VL 2B cost?
+
+0.03 USDC per 1M generated tokens. Input 0.006 USDC per 1M input tokens. A request is billed for the tokens it sends and the tokens it generates.
+
+#### What does Qwen3-VL 2B cost for a thousand requests?
+
+About 0.0096 USDC for a thousand requests that each send 100 tokens and write 300, at this model's rates. Larger prompts and longer answers cost more; the app shows the running figure.
+
+#### How much can Qwen3-VL 2B read at once?
+
+The model's own file declares a context of 262,144 tokens. A request longer than that is refused before it runs, and nothing is charged.
+
+#### How do I call Qwen3-VL 2B?
+
+Use the model id qwen3-vl-2b@1.0 with any OpenAI-compatible client, pointed at https://api.autarcho.com/v1. The example above is the whole request.
+
+## Serving this model
+
+An operator who runs this model keeps 80% of what each job it serves is charged. The network
+owns no hardware; a worker is somebody's own machine, making outbound connections only.
+
+[Run a worker](https://autarcho.com/earn/) [All models](https://autarcho.com/models/)
+
+[Prices and billing](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/models/ultravox-1b/
+
+[Models](https://autarcho.com/models/)
+
+# Ultravox 1B
+
+A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
+at the two rates set for this model.
+
+[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+
+## Model details
+
+Prices can change without a deploy. You can see the current price in the app before you send
+anything, and [what a month of use costs](https://autarcho.com/pricing/) is worked through on one page.
+
+**Model id**
+`ultravox-1b@1.0` or the full hash `6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83`
+
+**Format**
+GGUF, 770 MB. Checked before it was listed.
+
+**Quantisation**
+Q4_K. Read from the file: the format most of its weights are stored in. Size
+and speed both follow from it.
+
+**Parameters**
+1.24B, counted from the file.
+
+**Context**
+131,072 tokens, as the file declares it. A prompt longer than that is refused before
+it runs, and nothing is charged.
+
+**Licence**
+llama3.2, as the publisher put it in the file. This model is served by independent
+operators; check that licence before you build on the output.
+
+**Price**
+0.03 USDC per 1M generated tokens. Input 0.006 USDC per 1M input tokens.
+
+**A thousand requests**
+About 0.0096 USDC for a thousand requests that each send 100 tokens and write
+300. The app shows the running total, because the answer is what actually bills.
+
+**Availability**
+Answered by an operator who has this model loaded. The app shows what is being served when
+you send.
+
+Architecture `llama`, read from the file's own header. It is what the
+runtime uses to load the model, and it is not a claim about what the model is good at.
+
+## Example request
+
+The endpoint is OpenAI-compatible, so the model id is the only thing that changes.
+
+```
+curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "ultravox-1b@1.0",
+    "messages": [{ "role": "user", "content": "Hello" }],
+    "stream": true
+  }'
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine. The [start page](https://autarcho.com/start/) covers the key, the credit and this request from a shell.
+You pay for the tokens the request sends and the tokens it generates, at the two rates
+printed above.
+
+## Questions
+
+#### What does Ultravox 1B cost?
+
+0.03 USDC per 1M generated tokens. Input 0.006 USDC per 1M input tokens. A request is billed for the tokens it sends and the tokens it generates.
+
+#### What does Ultravox 1B cost for a thousand requests?
+
+About 0.0096 USDC for a thousand requests that each send 100 tokens and write 300, at this model's rates. Larger prompts and longer answers cost more; the app shows the running figure.
+
+#### How much can Ultravox 1B read at once?
+
+The model's own file declares a context of 131,072 tokens. A request longer than that is refused before it runs, and nothing is charged.
+
+#### How do I call Ultravox 1B?
+
+Use the model id ultravox-1b@1.0 with any OpenAI-compatible client, pointed at https://api.autarcho.com/v1. The example above is the whole request.
+
+## Serving this model
+
+An operator who runs this model keeps 80% of what each job it serves is charged. The network
+owns no hardware; a worker is somebody's own machine, making outbound connections only.
+
+[Run a worker](https://autarcho.com/earn/) [All models](https://autarcho.com/models/)
+
+[Prices and billing](https://autarcho.com/use/)
+
+---
+
+Source: https://autarcho.com/vs/
+
+# How this compares
+
+Five services, each read on its own site, each with the situations where it is the better
+choice. If one of them is yours, the page says so before it says anything about Autarcho.
+
+[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+
+## What the comparison is about
+
+Renting a machine and buying an answer are different purchases, and most comparisons
+blur the two. Every page here starts from the unit: a GPU-hour on one side, a token on
+the other, or in OpenRouter's case a token with a fee on the credit you buy.
+
+Prices and features move. Each page carries the date its competitor facts were read, and
+a link to the page they came from, so a reader can check rather than trust. Where a
+service's own site would not load, the page says what could not be verified instead of
+quoting a figure.
+
+## [Autarcho and OpenRouter](https://autarcho.com/vs/openrouter/)
+
+Pick OpenRouter if you need hundreds of models, a card payment, or a provider-backed SLA. Pick Autarcho if you want open models only, a key instead of an account, and USDC instead of a card.
+
+## [Autarcho and Runpod](https://autarcho.com/vs/runpod/)
+
+Pick Runpod if you need a whole machine: a model too large to publish here, fine-tuning, or a workload that is not a chat request. Pick Autarcho if you want an answer, not a server: no container, no driver, no idle GPU between requests.
+
+## [Autarcho and Akash](https://autarcho.com/vs/akash/)
+
+Pick Akash if you want a GPU you control, a container you deploy, or a reserved cluster with an uptime promise. Pick Autarcho if you want the answer and none of the deployment: no container, no bid, no machine running between requests.
+
+## [Autarcho and io.net](https://autarcho.com/vs/io-net/)
+
+Pick io.net if you need distributed training, a multi-GPU cluster, or a machine that stays yours for the duration of a job. Pick Autarcho if the job is a chat request: no cluster, no orchestration, and nothing billed between requests.
+
+## [Autarcho and Bittensor](https://autarcho.com/vs/bittensor/)
+
+Pick Bittensor if you want to compete for token emissions, and you are willing to hold and stake a volatile asset. Pick Autarcho if you want to be paid in USDC by the customer whose request you served, with no token to buy or stake.
+
+## If you are choosing between several
+
+[The alternatives page](https://autarcho.com/alternatives/) puts them in one table with what each
+is best at and what it costs you in effort. It is the page to read if you have not
+picked a service yet; the pages above are for when you have.
+
+And if the question is only what using this costs, that is answered in full on [the pricing page](https://autarcho.com/pricing/), which works through a month of use at the rate
+most of the catalogue carries.
+
+---
+
+Source: https://autarcho.com/alternatives/
+
+# Alternatives, in one table
+
+A hosted API and a rented GPU solve different problems, and a list that mixes them without
+saying which is which is worse than no list. Each row says what the service is best at and
+what it asks of you.
+
+[What a request costs here](https://autarcho.com/pricing/) [One page per service](https://autarcho.com/vs/)
+
+| Service | Best for | What it asks of you |
+| --- | --- | --- |
+| [Autarcho](https://autarcho.com/) | Open GGUF models, a key instead of an account, USDC | A small catalogue, no uptime promise, no training |
+| [OpenRouter](https://openrouter.ai/) | Hundreds of models behind one key, card or crypto | An account, and a 5.5% fee on credit bought |
+| [Runpod](https://www.runpod.io/pricing) | A GPU by the second, and serverless workers | You operate the server and pay while it idles |
+| [Akash](https://akash.network/pricing/gpus/) | Provider bids for a GPU you control, no egress fee | You deploy a container and pay while it runs |
+| [io.net](https://io.net/) | Clusters of GPUs from a decentralized pool | A cluster to orchestrate; check their rates |
+| [Bittensor](https://bittensor.com/) | Competing for token emissions on a scored task | You must hold and stake a volatile asset |
+| [Together AI](https://www.together.ai/pricing) | A managed catalogue of open models, per token | An account and a card |
+| [Fireworks AI](https://fireworks.ai/pricing) | Fast serving of open models | Card billing and a platform fee |
+| [Groq](https://groq.com/pricing/) | Low latency on the models it hosts | Its own model list, not an open catalogue |
+| [Vast.ai](https://vast.ai/pricing) | The lowest hourly rates on consumer cards | Hardware quality varies by host |
+
+## How to read it
+
+The first two rows sell an answer to a request and bill by the token. The rest sell a
+machine and bill by the hour or the second. Those are not competing prices, so a
+per-token figure next to an hourly rate would be meaningless; what differs is what you
+have to do and what you pay for when nothing is happening.
+
+Autarcho is one row here, and not the top recommendation for everyone: it serves open
+GGUF models only, it has no uptime promise, and its catalogue is what operators have
+published. What it has is no account, no card, and nothing billed between requests.
+
+Competitor facts on this table come from each service's own pricing page, read on
+2026-12-01. Their prices move; check the page before you budget.
+
+For a service-by-service account of what each does and where it is the better choice,
+see [the comparison pages](https://autarcho.com/vs/).
+
+[Open the chat](https://chat.autarcho.com) [Models and rates](https://autarcho.com/models/)
+
+---
+
+Source: https://autarcho.com/run-llm-inference-cheaply/
+
+# Running inference cheaply
+
+Most of an inference bill is decided before the request is sent: which model, how long the
+answer is, and whether a machine is running while nobody is asking anything.
+
+[What a request costs](https://autarcho.com/pricing/) [The models](https://autarcho.com/models/)
+
+| Lever | What it changes | What it costs |
+| --- | --- | --- |
+| Smaller model | A model with fewer parameters answers faster and costs less per token if its publisher priced it lower. | Quality on hard questions. A 350M model is fine at rewriting and poor at arithmetic. |
+| Smaller answer | The output rate applies per generated token, so a shorter answer is a smaller bill at the same rate. | Nothing, if the question was specific. `max_tokens` is a bound, not a target. |
+| A list instead of a conversation | A batch is answered from a queue at half the model rate. | You wait for it, and the answers arrive out of order. |
+| Nothing running between requests | Billing is per token. An idle key costs nothing, unlike a rented GPU that bills by the hour. | Availability depends on an operator being online for that model. |
+| Refusals and failures | A request refused before it runs, or one that produces no text, is not charged. | Nothing. This is why a wrong parameter is an error rather than a silently different answer. |
+
+## The idle machine
+
+The largest single difference in a month's bill is whether anything is charged while
+you are not asking, and the price of a token comes second. A rented GPU costs its hourly rate from the moment it
+starts: on the numbers published by the services in [the comparisons](https://autarcho.com/vs/), an A100 is between one and two dollars an hour at
+rest. A month of that is more than most projects spend on tokens in a year.
+
+Per-token billing inverts the risk. A quiet week costs nothing, and the expensive hour is
+the hour you used. The trade is that you do not get a machine of your own, and a model
+needs an operator online to answer at all.
+
+## The model
+
+Every model here is a GGUF file, and the publisher chooses how much of it is quantised.
+A 4-bit quantisation is roughly a quarter the size of the 16-bit original with a small
+quality cost, which is why most of the catalogue is small. The [catalogue](https://autarcho.com/models/) shows the file size for each one, and each model page
+says the format its weights are stored in when the gateway could read it.
+
+Choosing the smallest model that answers well is the lever with the largest effect and the
+one most often skipped. A model twice the size is not twice as useful.
+
+## The answer
+
+The output rate is per generated token. A question that asks for one sentence gets one
+sentence; a question that asks for "a full analysis" gets what it asked for and is billed
+for it. Set `max_tokens` to what you actually need: it is an upper bound, and
+reaching it truncates the answer rather than extending it.
+
+## The list
+
+A batch is a list of requests submitted once and answered later, and it bills at half the
+model rate. If the work does not need an answer in the same second, that is half the
+money for the same tokens. It is the one place this endpoint sells the same thing cheaper
+because it can be scheduled.
+
+## What a failure costs
+
+Nothing. A request refused before it runs, one that fails without producing text, and one
+priced above a ceiling you set all leave the balance alone. Budget for the answers you
+get, and treat a broken client as free to fix.
+
+## The cheapest models here
+
+By the rate each model carries. A rate can change, so the [catalogue](https://autarcho.com/models/) is the page to check.
+
+| Model | Price |
+| --- | --- |
+| [LFM2 1.2B RAG](https://autarcho.com/models/lfm2-1.2b-rag/) | 0.005 USDC per 1M generated tokens |
+| [LFM2 1.2B Tool](https://autarcho.com/models/lfm2-1.2b-tool/) | 0.005 USDC per 1M generated tokens |
+| [LFM2.5 350M](https://autarcho.com/models/lfm2.5-350m/) | 0.01 USDC per 1M generated tokens |
+
+---
+
+Source: https://autarcho.com/works-with/
+
+# What works with this
+
+The endpoint speaks the OpenAI chat-completions shape, so anything built on that shape
+works without an adapter. Each page here is the change that runs, not a tour.
+
+[Send your first request](https://autarcho.com/start/) [The API reference](https://autarcho.com/docs/api/)
+
+| Client | What you change |
+| --- | --- |
+| [the OpenAI SDK](https://autarcho.com/works-with/openai-sdk/) | Set `base_url` and `api_key`. Nothing else changes. |
+| [LangChain](https://autarcho.com/works-with/langchain/) | Pass `base_url` to the chat model and use a model id from the catalogue. |
+| [LiteLLM](https://autarcho.com/works-with/litellm/) | Register the model with `api_base` and the `openai/` prefix. |
+| [an MCP client](https://autarcho.com/works-with/mcp/) | Add the server to your MCP client and set `AUTARCHO_API_KEY`. |
+
+## If your client is not on the list
+
+It works if it lets you set a base URL and speaks chat completions. The two things that
+are not interchangeable are the model id, which is an alias or a 64-hex hash from [the catalogue](https://autarcho.com/models/), and the key, which is `ak_` and 64 hex
+characters you generate yourself.
+
+What this endpoint does not do is listed once, on [the API reference](https://autarcho.com/docs/api/): `stop`, `seed`, `logprobs` and `n` above 1 are refused rather than ignored, and a
+refusal never costs anything.
+
+---
+
+Source: https://autarcho.com/works-with/openai-sdk/
+
+[Works with](https://autarcho.com/works-with/)
+
+# Use the OpenAI SDK with Autarcho
+
+The official SDKs take a base URL. Give it this endpoint and the rest of your code does not move.
+
+[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+
+## The change
+
+Set `base_url` and `api_key`. Nothing else changes.
+
+```
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+)
+
+stream = client.chat.completions.create(
+    model="lfm2-1.2b-extract@1.0",
+    messages=[{"role": "user", "content": "Summarise this in one line."}],
+    stream=True,
+)
+
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine; the [start page](https://autarcho.com/start/) covers making one and adding credit. Model ids come from [the catalogue](https://autarcho.com/models/).
+
+## What works
+
+- Streaming, tool calls and JSON output, with the same shapes the SDK already parses.
+- A reasoning model returns its scratchpad in `reasoning_content`, separate from `content`.
+- `max_price_per_token_micro_usdc` as an extra body field refuses a request priced above it before any credit is held.
+
+## What to watch
+
+- `stop`, `seed`, `logprobs` and `n` above 1 are refused with an error rather than ignored.
+- `usage.cost_micro_usdc` is the amount charged. Read it rather than multiplying tokens by a price, because input is billed too.
+- A model that is not loaded anywhere has to be downloaded first; stream so the wait is visible.
+
+The full list of what is refused, what is charged and what a retry costs is on [the API reference](https://autarcho.com/docs/api/).
+
+[What a request costs](https://autarcho.com/pricing/) [Other clients](https://autarcho.com/works-with/)
+
+---
+
+Source: https://autarcho.com/works-with/langchain/
+
+[Works with](https://autarcho.com/works-with/)
+
+# Use LangChain with Autarcho
+
+The OpenAI chat model in `langchain-openai` accepts a base URL, so every chain, tool and callback built on it works against this endpoint.
+
+[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+
+## The change
+
+Pass `base_url` to the chat model and use a model id from the catalogue.
+
+```
+# pip install langchain-openai
+from langchain_openai import ChatOpenAI
+
+model = ChatOpenAI(
+    model="lfm2-1.2b-extract@1.0",
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+    temperature=0.7,
+)
+
+for chunk in model.stream("Name three uses for a small model."):
+    print(chunk.content, end="")
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine; the [start page](https://autarcho.com/start/) covers making one and adding credit. Model ids come from [the catalogue](https://autarcho.com/models/).
+
+## What works
+
+- Chains, prompt templates, structured output and callbacks: they sit above the client and never see the address.
+- Tool calling works, including on models that were not trained for it, because the call is constrained by a grammar built from your tool schema.
+- `stream` returns token by token, so the first token arrives before the answer is finished.
+
+## What to watch
+
+- A model id is an alias or a 64-hex hash. A model nobody has loaded has to be fetched on the first request, which can take minutes for a multi-gigabyte file.
+- LangChain retries some errors by default. Send `Idempotency-Key` if a retry being charged twice would matter.
+- Unverified models need `allow_unverified` in the request; the listing shows which ones those are.
+
+The full list of what is refused, what is charged and what a retry costs is on [the API reference](https://autarcho.com/docs/api/).
+
+[What a request costs](https://autarcho.com/pricing/) [Other clients](https://autarcho.com/works-with/)
+
+---
+
+Source: https://autarcho.com/works-with/litellm/
+
+[Works with](https://autarcho.com/works-with/)
+
+# Use LiteLLM with Autarcho
+
+LiteLLM routes to any endpoint that speaks the OpenAI shape. Adding this one is a base URL and a model id, in the config or in the call.
+
+[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+
+## The change
+
+Register the model with `api_base` and the `openai/` prefix.
+
+```
+# config.yaml, then: litellm --config config.yaml
+model_list:
+  - model_name: small
+    litellm_params:
+      model: openai/lfm2-1.2b-extract@1.0
+      api_base: https://api.autarcho.com/v1
+      api_key: os.environ/AUTARCHO_API_KEY
+
+  - model_name: medium
+    litellm_params:
+      model: openai/lfm2-2.6b-transcript@1.0
+      api_base: https://api.autarcho.com/v1
+      api_key: os.environ/AUTARCHO_API_KEY
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine; the [start page](https://autarcho.com/start/) covers making one and adding credit. Model ids come from [the catalogue](https://autarcho.com/models/).
+
+## What works
+
+- One proxy in front of several clients, each holding only its own key.
+- Fallbacks between models: LiteLLM retries with the next entry, and a request that never produced text is not charged here.
+- Spend tracking, because `usage.cost_micro_usdc` is in every response for a cost callback to read.
+
+## What to watch
+
+- The `openai/` prefix is what tells LiteLLM to use the OpenAI shape rather than a vendor driver.
+- A retry after a stream cut is charged for the tokens that arrived; that is what makes it not free inference.
+- Check the model id against `GET /v1/models` rather than copying one from a page that has aged.
+
+The full list of what is refused, what is charged and what a retry costs is on [the API reference](https://autarcho.com/docs/api/).
+
+[What a request costs](https://autarcho.com/pricing/) [Other clients](https://autarcho.com/works-with/)
+
+---
+
+Source: https://autarcho.com/works-with/mcp/
+
+[Works with](https://autarcho.com/works-with/)
+
+# Use Autarcho from an MCP client
+
+For clients that speak the Model Context Protocol, the published server wraps this API: no HTTP code, one environment variable.
+
+[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+
+## The change
+
+Add the server to your MCP client and set `AUTARCHO_API_KEY`.
+
+```
+{
+  "mcpServers": {
+    "autarcho": {
+      "command": "npx",
+      "args": ["-y", "autarcho-mcp"],
+      "env": {
+        "AUTARCHO_API_KEY": "ak_..."
+      }
+    }
+  }
+}
+```
+
+A key is `ak_` followed by 64 hex characters, made on your own machine; the [start page](https://autarcho.com/start/) covers making one and adding credit. Model ids come from [the catalogue](https://autarcho.com/models/).
+
+## What works
+
+- `list_models`, `get_price`, `chat_completion` and `get_balance`, over stdio.
+- A price is read without the key, because the price lookup is public.
+- `AUTARCHO_BASE_URL` points it somewhere else, which is useful against a local gateway.
+
+## What to watch
+
+- `max_tokens` defaults to 256 and is capped at 2048, because an MCP client is often a model passing whatever number it saw in a schema, and this bills per token.
+- The server has no state: every call is one request, and a conversation is the client resending its messages.
+- A tool call that is refused costs nothing, so a client may retry with a different model.
+
+The full list of what is refused, what is charged and what a retry costs is on [the API reference](https://autarcho.com/docs/api/).
+
+[What a request costs](https://autarcho.com/pricing/) [Other clients](https://autarcho.com/works-with/)
+
+---
+
+Source: https://autarcho.com/vs/openrouter/
+
+[Comparisons](https://autarcho.com/vs/)
+
+# Autarcho vs OpenRouter: an account, or a key
+
+Pick OpenRouter if you need hundreds of models, a card payment, or a provider-backed SLA. Pick Autarcho if you want open models only, a key instead of an account, and USDC instead of a card.
+
+[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+
+## OpenRouter, in one paragraph
+
+OpenRouter is a single API in front of many providers, so one key reaches models from several vendors. It is the closest thing to this endpoint in shape: the request format is the same, and switching is one address.
+
+### OpenRouter and Autarcho, side by side
+
+|  | OpenRouter | Autarcho |
+| --- | --- | --- |
+| What you must have | An account with an email address | A key you make yourself |
+| What the bill is counted in | Credit bought with a card or crypto, plus a fee on the purchase | USDC on Solana, spent per token |
+| Model format | Whatever each provider serves | GGUF files only |
+| How many models | 600+, from 80+ providers | The open models operators have published |
+| Where the model runs | At the providers they route to | On a machine an independent operator owns |
+| Uptime promise | Contractual SLAs on the Enterprise plan | None. Availability depends on who is online |
+| A failed request | Not charged for its tokens | Not charged, and the balance is released |
+
+## When OpenRouter is the better choice
+
+This section is not a formality. If one of these is your situation, the other side of
+this page is the wrong tool.
+
+- You need a model this network does not serve, or you need hundreds of them behind one key.
+- You want to pay by card, or you need an invoice and a signed data-processing agreement.
+- You need a contractual uptime promise, in-region routing, or a named support team.
+
+## What OpenRouter says about itself
+
+Read from their own pages on 2026-12-01. The link on each line is the page it came from.
+
+| What they publish | Source |
+| --- | --- |
+| The platform fee is 5.5% on credit purchases, and 8% on the Business plan. Inference is billed at each provider's list price, and the fee is charged when you buy credit rather than per request. | [openrouter.ai](https://openrouter.ai/pricing) |
+| It advertises 600+ models across 80+ providers, and 25+ free models. | [openrouter.ai](https://openrouter.ai/pricing) |
+| Payment is by card or crypto, and USDC is among the accepted methods, so a buyer does not need a bank card. | [openrouter.ai](https://openrouter.ai/pricing) |
+| A model that errors is not charged for its tokens, and a response with no content is not charged under their zero-completion policy. | [openrouter.ai](https://openrouter.ai/pricing) |
+| The API is OpenAI-compatible: migrating means changing the base address and the model names. | [openrouter.ai](https://openrouter.ai/pricing) |
+
+What this page cannot compare: Throughput and latency. Nothing on either side publishes a number that can be compared fairly across different hardware, and a promise about speed would be a claim about machines neither side controls.
+
+## Moving over
+
+1. Change the base address from `https://openrouter.ai/api/v1` to `https://api.autarcho.com/v1`.
+1. Change the key to an `ak_` key you generated. Only its hash is stored, so the key is the only copy.
+1. Change the model id to one from `GET /v1/models`. An OpenAI-shaped client needs nothing else.
+
+## Questions
+
+#### Is this cheaper than OpenRouter?
+
+Not comparable. OpenRouter charges each provider's list price plus a fee on credit; this network charges a per-model rate set by whoever published the model. Compare the two rates for the one model you actually use, at /pricing/ and on OpenRouter's model page.
+
+#### Can I use the same code?
+
+Yes, if it speaks the OpenAI chat-completions format. Streaming, tool calls and JSON output work. This endpoint refuses stop, seed, logprobs and n greater than 1 rather than ignoring them.
+
+#### What happens if the model I want is not available?
+
+You get a 503 naming the model, nothing is charged, and the answer is to retry. There is no router behind this endpoint to fall back to another vendor.
+
+## Other comparisons
+
+1. [Autarcho and Runpod](https://autarcho.com/vs/runpod/)
+1. [Autarcho and Akash](https://autarcho.com/vs/akash/)
+1. [Autarcho and io.net](https://autarcho.com/vs/io-net/)
+1. [Autarcho and Bittensor](https://autarcho.com/vs/bittensor/)
+
+Or see [several services side by side](https://autarcho.com/alternatives/), and [the models served here](https://autarcho.com/models/).
+
+---
+
+Source: https://autarcho.com/vs/runpod/
+
+[Comparisons](https://autarcho.com/vs/)
+
+# Autarcho vs Runpod: per token, or per hour
+
+Pick Runpod if you need a whole machine: a model too large to publish here, fine-tuning, or a workload that is not a chat request. Pick Autarcho if you want an answer, not a server: no container, no driver, no idle GPU between requests.
+
+[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+
+## Runpod, in one paragraph
+
+Runpod rents GPUs by the second, as dedicated instances, as serverless workers, or as multi-GPU clusters. You deploy a container and own everything that runs inside it, which is more control than an API gives and more to operate.
+
+### Runpod and Autarcho, side by side
+
+|  | Runpod | Autarcho |
+| --- | --- | --- |
+| What you are buying | A machine, by the second, whether or not it is busy | The tokens in the answer |
+| What you must operate | A container, a model server, drivers, and a queue | A key and a request |
+| What it costs when idle | The hourly rate, unless the pod is stopped | Nothing |
+| Model format | Anything you can serve yourself | GGUF files published to this network |
+| Fine-tuning | Yes, on your own instance | No |
+| Scaling | More pods, or more serverless workers | Whatever operators are online have capacity for |
+| Kill switch | Stop the pod | A price ceiling per request, refused before it is charged |
+
+## When Runpod is the better choice
+
+This section is not a formality. If one of these is your situation, the other side of
+this page is the wrong tool.
+
+- You need to fine-tune, or run a model too large or too new for this catalogue.
+- You need a persistent process, a database beside the model, or a workload that is not a chat request.
+- You need a known machine with a known GPU, and a guarantee about when it is available.
+
+## What Runpod says about itself
+
+Read from their own pages on 2026-12-01. The link on each line is the page it came from.
+
+| What they publish | Source |
+| --- | --- |
+| An H100 PCIe is $2.89 an hour on Secure Cloud and from $1.99 on Community Cloud, billed per second with no commitment. An A100 PCIe is $2.09 and from $1.19. | [www.runpod.io](https://www.runpod.io/pricing) |
+| Serverless workers are priced per hour by GPU: $2.99 an hour for an A100, $0.75 for an L4 or RTX 3090. | [www.runpod.io](https://www.runpod.io/pricing) |
+| Attached storage is charged separately: container disk $0.10 per GB per month, network storage from $0.05, with idle volume disk at $0.20. | [www.runpod.io](https://www.runpod.io/pricing) |
+| Its public endpoints price per request or per character rather than per token, for example $0.027 per image request. | [www.runpod.io](https://www.runpod.io/pricing) |
+| Those rates are what the page showed on 2026-11-26, the last update it carried. | [www.runpod.io](https://www.runpod.io/pricing) |
+
+What this page cannot compare: A monthly total. A rented GPU costs the hourly rate times the hours it runs, and this endpoint costs the tokens you use. The two only meet once you know your own utilisation, which is why the page gives both shapes rather than a single verdict on price.
+
+## Moving over
+
+1. If a client already talks to a model server on a pod, point it at `https://api.autarcho.com/v1` instead and drop the server.
+1. Replace the pod's address with that base address, and the model name with one from `GET /v1/models`.
+1. Stop the pod. That is the saving: an API that bills per token costs nothing between requests.
+
+## Questions
+
+#### Which is cheaper?
+
+It depends on utilisation, and the honest arithmetic is on /pricing/. A GPU at $2.89 an hour costs the same whether it serves one request or a thousand, so renting wins only when it is busy. Per-token billing wins when it is not, which is most of the time for most projects.
+
+#### Can I run a model here that is not in the catalogue?
+
+You can publish one if you hold an upload key: a GGUF file, checked before it is listed. That is a different act from renting a machine, and the model then serves every client that picks it.
+
+#### Do I get a dedicated GPU?
+
+No. A request goes to whichever operator is online with that model. If you need the same machine every time, rent one.
+
+## Other comparisons
+
+1. [Autarcho and OpenRouter](https://autarcho.com/vs/openrouter/)
+1. [Autarcho and Akash](https://autarcho.com/vs/akash/)
+1. [Autarcho and io.net](https://autarcho.com/vs/io-net/)
+1. [Autarcho and Bittensor](https://autarcho.com/vs/bittensor/)
+
+Or see [several services side by side](https://autarcho.com/alternatives/), and [the models served here](https://autarcho.com/models/).
+
+---
+
+Source: https://autarcho.com/vs/akash/
+
+[Comparisons](https://autarcho.com/vs/)
+
+# Autarcho vs Akash: rent a GPU, or bill a request
+
+Pick Akash if you want a GPU you control, a container you deploy, or a reserved cluster with an uptime promise. Pick Autarcho if you want the answer and none of the deployment: no container, no bid, no machine running between requests.
+
+[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+
+## Akash, in one paragraph
+
+Akash is a marketplace where independent providers bid to run your container on their hardware. Prices come from those bids, billing runs while the deployment runs, and you choose a provider before anything starts.
+
+### Akash and Autarcho, side by side
+
+|  | Akash | Autarcho |
+| --- | --- | --- |
+| The unit you buy | A GPU-hour, from a provider who bid for it | The tokens in the answer |
+| What you deploy | A container you build and run | A request |
+| Idle cost | The hourly rate while the deployment is open | Nothing between requests |
+| Where the model runs | On the provider you accepted | On whichever operator is online with the model |
+| Who sets the price | Providers, by bidding | Whoever published the model, per token |
+| Uptime promise | SLA-backed on reserved clusters | None |
+| Data transfer | No egress or bandwidth fee | The request and the answer, which is all the traffic there is |
+
+## When Akash is the better choice
+
+This section is not a formality. If one of these is your situation, the other side of
+this page is the wrong tool.
+
+- You need a machine you control, with your own runtime, files and persistent storage.
+- You want providers bidding against each other, or a reserved cluster with an uptime promise.
+- You need a GPU for something that is not inference, such as training or rendering.
+
+## What Akash says about itself
+
+Read from their own pages on 2026-12-01. The link on each line is the page it came from.
+
+| What they publish | Source |
+| --- | --- |
+| Prices are live provider bids. On 2026-11-30 the table showed an average of $2.78 an hour for an H100, $1.67 for an 80 GB A100, $0.34 for an RTX 4090 and $0.16 for an RTX 3090. | [akash.network](https://akash.network/pricing/gpus/) |
+| Each provider's bid shows its region and uptime, and you can limit a deployment to audited providers. | [akash.network](https://akash.network/pricing/gpus/) |
+| There are no egress or bandwidth fees. | [akash.network](https://akash.network/pricing/gpus/) |
+| The Console is a managed service paid by card in USD, with no wallet needed, so a buyer does not have to hold a token. | [akash.network](https://akash.network/pricing/gpus/) |
+| Billing runs while the deployment runs and stops when it is closed. A workload that sits idle still costs its hourly rate. | [akash.network](https://akash.network/pricing/gpus/) |
+
+What this page cannot compare: A cost per answer. A GPU-hour and a per-token rate only meet once you know how busy the machine is, and an inference endpoint's utilisation is not something either side publishes.
+
+## Moving over
+
+1. Keep the model on Akash if it is too large for this catalogue; otherwise publish it here with an upload key and let it serve every client.
+1. For a client, change the address to `https://api.autarcho.com/v1` and the model to one from `GET /v1/models`.
+1. Close the deployment. Billing here stops with the request, so there is nothing left running.
+
+## Questions
+
+#### Is this a cheaper way to run the same GPU?
+
+Not the same thing. Akash sells a GPU-hour and this sells a token. An idle deployment on Akash costs its rate; an idle key here costs nothing. A busy one flips the arithmetic, which is why /pricing/ shows a month of use at a stated rate rather than a claim to be cheaper.
+
+#### Can I publish the model I run there?
+
+Yes, if it is a GGUF file and you hold an upload key. It is checked before it is listed, and then any client that picks it can be served by any operator who has it.
+
+#### Do I need a wallet?
+
+Here, yes: credit is USDC on Solana. On Akash's Console you can pay by card in USD, so if holding a wallet is the obstacle, that side is easier.
+
+## Other comparisons
+
+1. [Autarcho and OpenRouter](https://autarcho.com/vs/openrouter/)
+1. [Autarcho and Runpod](https://autarcho.com/vs/runpod/)
+1. [Autarcho and io.net](https://autarcho.com/vs/io-net/)
+1. [Autarcho and Bittensor](https://autarcho.com/vs/bittensor/)
+
+Or see [several services side by side](https://autarcho.com/alternatives/), and [the models served here](https://autarcho.com/models/).
+
+---
+
+Source: https://autarcho.com/vs/io-net/
+
+[Comparisons](https://autarcho.com/vs/)
+
+# Autarcho vs io.net: a cluster, or an answer
+
+Pick io.net if you need distributed training, a multi-GPU cluster, or a machine that stays yours for the duration of a job. Pick Autarcho if the job is a chat request: no cluster, no orchestration, and nothing billed between requests.
+
+[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+
+## io.net, in one paragraph
+
+io.net gathers GPUs from independent data centres, mining operations and other hardware networks, and offers them as on-demand computing, aimed at machine learning engineers who need clusters rather than single servers.
+
+### io.net and Autarcho, side by side
+
+|  | io.net | Autarcho |
+| --- | --- | --- |
+| What you get | A cluster of GPUs to orchestrate | An answer to one request |
+| What you bring | A workload, a container, and the orchestration around it | A key and an HTTP client |
+| The bill is counted in | Compute time on the GPUs you hold | Tokens in and tokens out |
+| Idle cost | The compute you are holding | Nothing |
+| Built for | Training, tuning, batch serving, reinforcement learning | Chat, completions and embeddings |
+| Overlap | Model serving at scale | One request at a time, on someone else's machine |
+
+## When io.net is the better choice
+
+This section is not a formality. If one of these is your situation, the other side of
+this page is the wrong tool.
+
+- You are training or fine-tuning, which this network does not do at all.
+- You need several GPUs working on one job, with a schedule and fault tolerance around them.
+- You want a model served at volume from machines you hold, rather than per request from machines you do not.
+
+## What io.net says about itself
+
+Read from their own pages on 2026-12-01. The link on each line is the page it came from.
+
+| What they publish | Source |
+| --- | --- |
+| It aggregates GPUs from underused sources including independent data centres, crypto miners and other hardware networks. | [docs.io.net](https://docs.io.net/docs/io-net-overview) |
+| It names four core uses: batch inference and model serving, parallel training, hyperparameter tuning, and reinforcement learning. | [docs.io.net](https://docs.io.net/docs/io-net-overview) |
+| It handles orchestration, scheduling, fault tolerance and scaling across the GPUs, so you get a cluster rather than a machine. | [docs.io.net](https://docs.io.net/docs/io-net-overview) |
+| It is built on Solana, and its token is presented as the currency of the compute it sells. | [docs.io.net](https://docs.io.net/docs/io-net-overview) |
+| Work is done by exporting a trained model and its weights to a shared store, which is a different shape from calling an endpoint. | [docs.io.net](https://docs.io.net/docs/io-net-overview) |
+
+What this page cannot compare: Price. One side sells compute time on machines it assembles and the other sells tokens, and their published rate could not be read on the day this page was written. The comparison is therefore about shape, not cost.
+
+## Moving over
+
+1. If the workload is a chat or completion request, point the client at `https://api.autarcho.com/v1` and use a model from `GET /v1/models`.
+1. If it is a training job, this network is not the tool and nothing here replaces it.
+1. Nothing to tear down: there is no deployment to close, because there was no deployment.
+
+## Questions
+
+#### Does this replace a GPU cluster?
+
+No. It answers chat requests. It does not train, fine-tune, or give you a machine to log into.
+
+#### Can I see io.net's current prices here?
+
+No. Their pricing page did not return a readable document when this page was written, so the comparison is about what each service is for rather than a figure that would be a guess.
+
+#### Why compare at all, if the products differ?
+
+Because buyers searching for one find the other. If you need a cluster, this page should send you away, and it says so above.
+
+## Other comparisons
+
+1. [Autarcho and OpenRouter](https://autarcho.com/vs/openrouter/)
+1. [Autarcho and Runpod](https://autarcho.com/vs/runpod/)
+1. [Autarcho and Akash](https://autarcho.com/vs/akash/)
+1. [Autarcho and Bittensor](https://autarcho.com/vs/bittensor/)
+
+Or see [several services side by side](https://autarcho.com/alternatives/), and [the models served here](https://autarcho.com/models/).
+
+---
+
+Source: https://autarcho.com/vs/bittensor/
+
+[Comparisons](https://autarcho.com/vs/)
+
+# Autarcho vs Bittensor: paid by a customer, or by an emission
+
+Pick Bittensor if you want to compete for token emissions, and you are willing to hold and stake a volatile asset. Pick Autarcho if you want to be paid in USDC by the customer whose request you served, with no token to buy or stake.
+
+[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+
+## Bittensor, in one paragraph
+
+Bittensor is a network of subnets, each a competition around one kind of machine learning work. Miners produce the work, validators score it, and the chain pays out its token according to those scores.
+
+### Bittensor and Autarcho, side by side
+
+|  | Bittensor | Autarcho |
+| --- | --- | --- |
+| Who pays the operator | The network, from newly issued tokens | The customer, from what the request was charged |
+| What the operator is paid in | TAO, and subnet tokens under the dynamic model | USDC on Solana |
+| What taking part requires | Registration and stake, so the token must be held | A machine and a Solana address |
+| How work is found | Compete inside a subnet against other miners | Any request routed to the model you serve |
+| How quality is decided | Validators score the work | The customer keeps the answer or does not come back |
+| The unit priced | A subnet's own task | A token of generated text |
+
+## When Bittensor is the better choice
+
+This section is not a formality. If one of these is your situation, the other side of
+this page is the wrong tool.
+
+- You want exposure to a token, and you are comfortable with its price moving.
+- You can compete on a scored task where being the best miner is the whole job.
+- You are building a subnet or a model of your own rather than serving requests for a model somebody published.
+
+## What Bittensor says about itself
+
+Read from their own pages on 2026-12-01. The link on each line is the page it came from.
+
+| What they publish | Source |
+| --- | --- |
+| Work is organised into subnets, each a market for one task, with miners producing and validators scoring. | [bittensor.com](https://bittensor.com/) |
+| Miners are paid from network emissions in TAO, in proportion to the scores validators give them, rather than by the person who asked for the work. | [bittensor.com](https://bittensor.com/) |
+| Registering a miner or a validator, and staking, require the token, so taking part means holding it. | [bittensor.com](https://bittensor.com/) |
+| The chain records stake, registration and scores. It does not run the models, which run on participants' hardware. | [bittensor.com](https://bittensor.com/) |
+| Each subnet sets its own task and scoring rules, so what a miner must do differs from one subnet to the next. | [bittensor.com](https://bittensor.com/) |
+
+What this page cannot compare: Earnings. One side's income is a token priced by a market and the other's is a share of a charge in USDC. A monthly figure for either would be a forecast, and this page does not make forecasts.
+
+## Moving over
+
+1. Serving here needs no registration and no stake: install the worker, set a Solana address, and it takes work for the models it holds.
+1. You are paid 80% of each job's value in USDC, batched on Solana, with no token to convert.
+1. If you already run miners on a subnet, the hardware is the same. What changes is who pays you and in what.
+
+## Questions
+
+#### Do I need to buy anything to earn here?
+
+No. There is no token, no stake and no registration fee. The machine is the only thing you bring, and the payout address is the only detail it needs.
+
+#### Is an emission more valuable than a payout?
+
+Unknown, and anyone who tells you otherwise is guessing. An emission is a claim on a token whose price moves; a payout is 80% of a charge already collected in USDC. The second is smaller and easier to predict.
+
+#### Can I do both?
+
+Yes. One machine can run a worker for this network and a miner for a subnet, if it has the memory for both.
+
+## Other comparisons
+
+1. [Autarcho and OpenRouter](https://autarcho.com/vs/openrouter/)
+1. [Autarcho and Runpod](https://autarcho.com/vs/runpod/)
+1. [Autarcho and Akash](https://autarcho.com/vs/akash/)
+1. [Autarcho and io.net](https://autarcho.com/vs/io-net/)
+
+Or see [several services side by side](https://autarcho.com/alternatives/), and [the models served here](https://autarcho.com/models/).

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="透過相容 OpenAI 的 API 使用 GGUF 模型，只為生成的 token 付費。位址、金鑰、價格，以及這個端點停止的地方。"/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/zh-Hant/gguf-inference-api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/gguf-inference-api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/gguf-inference-api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/gguf-inference-api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/gguf-inference-api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/gguf-inference-api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/gguf-inference-api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/gguf-inference-api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/gguf-inference-api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/gguf-inference-api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/gguf-inference-api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/gguf-inference-api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/gguf-inference-api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/gguf-inference-api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/gguf-inference-api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/gguf-inference-api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/gguf-inference-api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="zh_TW"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="GGUF 推論 API，相容 OpenAI | Autarcho"/> <meta property="og:description" content="透過相容 OpenAI 的 API 使用 GGUF 模型，只為生成的 token 付費。位址、金鑰、價格，以及這個端點停止的地方。"/> <meta property="og:url" content="https://autarcho.com/zh-Hant/gguf-inference-api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="GGUF 推論 API，相容 OpenAI | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="GGUF 推論 API，相容 OpenAI | Autarcho"/> <meta name="twitter:description" content="透過相容 OpenAI 的 API 使用 GGUF 模型，只為生成的 token 付費。位址、金鑰、價格，以及這個端點停止的地方。"/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="GGUF 推論 API，相容 OpenAI | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "GGUF 推論 API。",
+      "description": "透過相容 OpenAI 的 API 使用 GGUF 模型，只為生成的 token 付費。位址、金鑰、價格，以及這個端點停止的地方。",
+      "url": "https://autarcho.com/zh-Hant/gguf-inference-api/",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "zh-Hant",
+      "url": "https://autarcho.com/zh-Hant/gguf-inference-api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "我需要 GPU 嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。模型跑在別人的硬體上。你需要的是金鑰與額度；GPU 屬於回答那個請求的人。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "我可以加入自己的 GGUF 模型嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。用金鑰上傳檔案。檔案在列入清單前會先檢查，並取得一個可呼叫的 id。未經檢查的模型不會列出，也不會提供服務。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "這和 OpenAI 的 API 完全相同嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "是它的子集。子集以外的東西都會被拒絕，錯誤訊息指出問題在哪，這就是能用的用戶端與悄悄拿到另一個答案的用戶端之間的差別。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一次請求要多少錢？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "送出的 token 和模型寫出的 token 都要付費，請求本身不收費。每個模型有自己的價格，送出前就看得到，預設價格等於每寫出一百萬個 token 收一美元，輸入是這個價格的四分之一。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以直接用我現有的 OpenAI 用戶端嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。把位址改成 https://api.autarcho.com/v1，金鑰換成 ak_ 金鑰。對話、串流、工具呼叫與 JSON 輸出都接受同一種請求格式。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以呼叫哪些模型，id 從哪裡拿？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GET /v1/models 會列出模型，附上價格與檔案大小。把拿到的 id 放進 model 欄位。id 永遠代表同一個模型，暱稱則未必。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "如果沒有任何機器載入該模型會怎樣？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "會收到 503，值得重試：模型存在，只是那一秒沒有人在跑。已從清單移除的模型會回 404，而且不會回來。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以限制一次請求最多花多少嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。送出 max_price_per_token_micro_usdc。價格超過它，請求會在扣款前被拒絕，自動迴圈就不會失控。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "你們會保存我的提示嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不會。你的對話沒有人保存：網路不留紀錄，應用程式把它存在你自己的裝置上。執行提示的機器在執行期間讀得到內容，任何託管 API 都一樣。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "有訂閱或最低消費嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "兩者都沒有。額度用 USDC 購買，按 token 消耗。不會自動續訂，沒有額度的金鑰會在模型啟動前被拒絕。"
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>GGUF 推論 API，相容 OpenAI | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至內容</a> <header class="site-header"><div class="wrap"><a class="brand" href="/zh-Hant/" aria-label="Autarcho 首頁"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="主要導覽"><a href="/zh-Hant/use/">使用方式</a><a href="/zh-Hant/models/">模型</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/zh-Hant/docs/">文件</a><a href="/zh-Hant/earn/">執行 worker</a><a class="nav-hide" href="/zh-Hant/workers/">worker 指南</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="語言: 繁體中文"><span lang="zh-Hant" dir="ltr">繁體中文</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/gguf-inference-api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/gguf-inference-api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/gguf-inference-api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/gguf-inference-api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/gguf-inference-api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/gguf-inference-api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/gguf-inference-api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/gguf-inference-api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/gguf-inference-api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/gguf-inference-api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/gguf-inference-api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr" aria-current="true">繁體中文</a></li><li><a href="/ar/gguf-inference-api/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/gguf-inference-api/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/gguf-inference-api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/gguf-inference-api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"> <section class="hero"><div class="wrap"><h1>GGUF 推論 API。</h1> <p class="lede">GGUF 是開放模型發布的格式：一個模型一個檔案，小到能在一台機器上執行。你不必擁有它。送出請求，答案就從擁有那個模型的機器回來。</p> <div class="btn-row"><a class="btn" href="/zh-Hant/start/">送出第一個請求 <span class="arrow" aria-hidden="true">→</span></a> <a class="btn btn--ghost" href="/zh-Hant/models/">查看模型</a></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>你會得到什麼</h2> <p>只要改兩行，現有的 OpenAI 用戶端就會指向這裡：位址換成 https://api.autarcho.com/v1，金鑰換成你自己建立的 ak_ 金鑰。請求其他部分都不用動，不必安裝，也不必買方案。</p> <p>模型是開放的。每個模型在送出前就顯示價格，而送出的內容和回來的內容都要付費。</p></div></div></section> <section class="section section--wash"><div class="wrap"><div class="section-head"><h2>怎麼呼叫</h2> <p class="lede">三個值：位址、金鑰，以及你要的模型。</p></div> <div class="code-wrap"><pre class="code"><span class="c"># 位址、金鑰與模型：要改的就這些</span>
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+)
+
+stream = client.chat.completions.create(
+    model="&lt;model id>",
+    messages=[{"role": "user", "content": "Hello"}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")</pre></div> <div class="prose mt-24"><p>金鑰是你自己編的字串，<code>ak_</code> 後面接 64 個字元。沒有人核發它，也沒有任何地方註冊它；第一筆付款會綁在上面。沒有額度的金鑰在模型啟動前就被拒絕，而那次拒絕不收費。</p> <p>同一個請求，改用官方 Python 用戶端：</p></div> <div class="code-wrap"><pre class="code">curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "&lt;model id>",
+    "messages": [{"role": "user", "content": "Hello"}],
+    "max_tokens": 64
+  }'</pre></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>費用</h2> <p>送出的 token 和模型寫出的 token 都計費。長文件配短答案，兩邊都算。價格按模型設定，預設是每百萬個寫出的 token 一美元，輸入是這個價格的四分之一。</p> <p>請求可以帶上限 <code>max_price_per_token_micro_usdc</code>。模型比它貴時，請求在計費前就被拒絕，這是框住自動迴圈花費最簡單的方法。</p> <p>現行價格不需要金鑰就能讀：<code>GET /model/&lt;model id&gt;/price?for_client=true</code>。</p></div></div></section> <section class="section section--wash"><div class="wrap"><div class="prose"><h2>找一個模型</h2> <p><code>GET /v1/models</code> 列出你的金鑰可用的模型，附價格與檔案大小。若請求下個月還要指同一個模型，請用模型的 id 而不是暱稱：暱稱只是方便，擁有者可以把它指到別處。</p> <p>離開清單的模型回 <code>404</code>，不會再回來。目前沒有人執行的模型回 <code>503</code>，值得重試：它存在，只是這一秒沒人供應。</p></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>到哪裡為止</h2> <ul><li>只有文字。沒有圖片、音訊或檔案。</li><li>有幾個 OpenAI 參數會被拒絕，而不是安靜忽略：<code>stop</code>、<code>seed</code>、<code>logprobs</code>，以及要求一次多個答案。錯誤訊息會指出是哪個參數。</li><li>串流、工具呼叫、JSON 模式與 JSON Schema 都能用。</li><li>執行模型的人讀得到你送出的一切，任何託管 API 都一樣。執行完之後什麼都不留：機器不寫下對話紀錄，網路也不保留副本。把提示詞當成陌生人讀得到的東西，不要把憑證放進去。</li><li>模型在清單上，不代表它現在可用。可用性取決於當下是誰在執行它。</li><li>提示詞會計數，並依輸入價格計費；模型未設定輸入價格時，以輸出價格的四分之一計算。無法計數時，回應會說明，且輸入部分不收費。</li></ul></div></div></section> <section class="section section--wash"><div class="wrap"><div class="section-head"><h2>問題</h2></div> <div class="faq"><details><summary>我需要 GPU 嗎？</summary> <div class="answer">不需要。模型跑在別人的硬體上。你需要的是金鑰與額度；GPU 屬於回答那個請求的人。</div></details><details><summary>我可以加入自己的 GGUF 模型嗎？</summary> <div class="answer">可以。用金鑰上傳檔案。檔案在列入清單前會先檢查，並取得一個可呼叫的 id。未經檢查的模型不會列出，也不會提供服務。</div></details><details><summary>這和 OpenAI 的 API 完全相同嗎？</summary> <div class="answer">是它的子集。子集以外的東西都會被拒絕，錯誤訊息指出問題在哪，這就是能用的用戶端與悄悄拿到另一個答案的用戶端之間的差別。</div></details><details><summary>一次請求要多少錢？</summary> <div class="answer">送出的 token 和模型寫出的 token 都要付費，請求本身不收費。每個模型有自己的價格，送出前就看得到，預設價格等於每寫出一百萬個 token 收一美元，輸入是這個價格的四分之一。</div></details><details><summary>可以直接用我現有的 OpenAI 用戶端嗎？</summary> <div class="answer">可以。把位址改成 <code>https://api.autarcho.com/v1</code>，金鑰換成 <code>ak_</code> 金鑰。對話、串流、工具呼叫與 JSON 輸出都接受同一種請求格式。</div></details><details><summary>可以呼叫哪些模型，id 從哪裡拿？</summary> <div class="answer"><code>GET /v1/models</code> 會列出模型，附上價格與檔案大小。把拿到的 id 放進 <code>model</code> 欄位。id 永遠代表同一個模型，暱稱則未必。</div></details><details><summary>如果沒有任何機器載入該模型會怎樣？</summary> <div class="answer">會收到 <code>503</code>，值得重試：模型存在，只是那一秒沒有人在跑。已從清單移除的模型會回 <code>404</code>，而且不會回來。</div></details><details><summary>可以限制一次請求最多花多少嗎？</summary> <div class="answer">可以。送出 <code>max_price_per_token_micro_usdc</code>。價格超過它，請求會在扣款前被拒絕，自動迴圈就不會失控。</div></details><details><summary>你們會保存我的提示嗎？</summary> <div class="answer">不會。你的對話沒有人保存：網路不留紀錄，應用程式把它存在你自己的裝置上。執行提示的機器在執行期間讀得到內容，任何託管 API 都一樣。</div></details><details><summary>有訂閱或最低消費嗎？</summary> <div class="answer">兩者都沒有。額度用 USDC 購買，按 token 消耗。不會自動續訂，沒有額度的金鑰會在模型啟動前被拒絕。</div></details></div></div></section> <section class="section--tight section--cta"><div class="wrap"><div class="cta-band"><h2>送出請求。</h2> <div class="btn-row"><a class="btn" href="/zh-Hant/start/">從一把金鑰開始</a> <a class="btn btn--ghost" href="/zh-Hant/models/">查看模型</a></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/zh-Hant/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">為開放 GGUF 模型打造的去中心化推論網路。</p></div> <nav class="footer-links" aria-label="頁尾導覽"><a href="/go/chat?src=footer">聊天</a> <a href="/zh-Hant/use/">使用方式</a> <a href="/zh-Hant/use/#openai">API</a> <a href="/zh-Hant/models/">模型</a> <a href="/zh-Hant/docs/">文件</a> <a href="/zh-Hant/earn/">執行 worker</a> <a href="/zh-Hant/workers/">worker 指南</a> <a href="/zh-Hant/eula/">worker 授權條款</a> <a href="/zh-Hant/terms/">服務條款</a> <a href="/zh-Hant/privacy/">隱私權</a> <a href="/zh-Hant/contact/">聯絡我們</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>以 Solana 主網上的 USDC 支付</span></div> <p class="footer-note">文件、worker 指南與法律頁面為英文。</p></div></footer> 
+  </body>
+</html>

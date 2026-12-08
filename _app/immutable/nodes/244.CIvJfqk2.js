@@ -1,0 +1,1 @@
+import"../chunks/DKVnSdR8.js";import"../chunks/2j-B5i3C.js";import{p as a,a as o}from"../chunks/CbG4zxxS.js";import{i as t}from"../chunks/YWR9YeVV.js";import{L as i,p as m}from"../chunks/C-E97sh1.js";function f(p,r){a(r,!1),t(),i(p,{get copy(){return m.ru},path:"/ru/privacy/",lang:"ru"}),o()}export{f as component};

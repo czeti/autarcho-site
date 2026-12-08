@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="השתמשו במודלי GGUF דרך API תואם OpenAI ושלמו רק על הטוקנים שנכתבו. הכתובת, המפתח, המחירים, והמקום שבו הקצה הזה עוצר."/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/he/gguf-inference-api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/gguf-inference-api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/gguf-inference-api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/gguf-inference-api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/gguf-inference-api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/gguf-inference-api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/gguf-inference-api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/gguf-inference-api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/gguf-inference-api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/gguf-inference-api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/gguf-inference-api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/gguf-inference-api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/gguf-inference-api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/gguf-inference-api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/gguf-inference-api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/gguf-inference-api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/gguf-inference-api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="he_IL"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="API להסקת GGUF, תואם OpenAI | Autarcho"/> <meta property="og:description" content="השתמשו במודלי GGUF דרך API תואם OpenAI ושלמו רק על הטוקנים שנכתבו. הכתובת, המפתח, המחירים, והמקום שבו הקצה הזה עוצר."/> <meta property="og:url" content="https://autarcho.com/he/gguf-inference-api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="API להסקת GGUF, תואם OpenAI | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="API להסקת GGUF, תואם OpenAI | Autarcho"/> <meta name="twitter:description" content="השתמשו במודלי GGUF דרך API תואם OpenAI ושלמו רק על הטוקנים שנכתבו. הכתובת, המפתח, המחירים, והמקום שבו הקצה הזה עוצר."/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="API להסקת GGUF, תואם OpenAI | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "API להסקת GGUF.",
+      "description": "השתמשו במודלי GGUF דרך API תואם OpenAI ושלמו רק על הטוקנים שנכתבו. הכתובת, המפתח, המחירים, והמקום שבו הקצה הזה עוצר.",
+      "url": "https://autarcho.com/he/gguf-inference-api/",
+      "inLanguage": "he",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "he",
+      "url": "https://autarcho.com/he/gguf-inference-api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "אני צריך כרטיס גרפי?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "לא. המודלים רצים על חומרה של אנשים אחרים. אתם צריכים מפתח ויתרה; הכרטיס שייך למי שעונה לבקשה."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "אפשר להוסיף מודל GGUF משלי?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כן. העלו את הקובץ עם מפתח. הוא נבדק לפני שהוא מופיע ברשימה ומקבל מזהה שאפשר לקרוא לו. מודל שלא נבדק לא מופיע ולא מוגש."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "זה בדיוק ה-API של OpenAI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "תת-קבוצה שלו. כל מה שמחוץ לתת-הקבוצה נדחה עם שגיאה שמציינת מה לא בסדר, וזה ההבדל בין לקוח שעובד ללקוח שמקבל בשקט תשובה אחרת."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "כמה עולה בקשה?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "אתם משלמים על הטוקנים שאתם שולחים ועל הטוקנים שהמודל כותב, ולא על הבקשה עצמה. לכל מודל מחירים משלו, הם מוצגים לפני השליחה, וברירת המחדל יוצאת דולר למיליון טוקנים שנכתבו, כשהקלט הוא רבע מהמחיר הזה."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "אפשר להשתמש בלקוח OpenAI שכבר יש לי?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כן. החליפו את הכתובת ל-https://api.autarcho.com/v1 והשתמשו במפתח ak_. צ׳אט, זרימה, קריאה לכלים ופלט JSON מקבלים את אותה צורת בקשה."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "אילו מודלים אפשר לקרוא, ומאיפה מגיע המזהה?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GET /v1/models מפרט אותם עם מחיר וגודל קובץ. שלחו בשדה model את המזהה שמתקבל משם. מזהה מציין תמיד את אותו מודל, כינוי לא."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "מה קורה אם אין מכונה עם המודל טעון?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "מתקבל 503, וכדאי לנסות שוב: המודל קיים, פשוט אין מי שמריץ אותו באותה שנייה. מודל שיצא מהרשימה מחזיר 404 ולא חוזר."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "אפשר להגביל כמה בקשה רשאית לעלות?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "כן. שלחו max_price_per_token_micro_usdc. מעל המחיר הזה הבקשה נדחית לפני כל חיוב, כך שללולאה אוטומטית אין לאן להתפרע."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "אתם שומרים את הבקשות שלי?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "לא. את השיחה לא שומר אף אחד: הרשת לא שומרת היסטוריה, והאפליקציה שומרת אותה במכשיר שלכם. המכונה שמריצה פרומפט רואה אותו בזמן שהוא רץ, כמו בכל API מתארח."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "יש מנוי או סכום מינימום?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "לא זה ולא זה. קרדיט נקנה ב-USDC ומתכלה לפי טוקנים. שום דבר לא מתחדש, ומפתח בלי קרדיט נדחה לפני שהמודל רץ."
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>API להסקת GGUF, תואם OpenAI | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">דלג לתוכן</a> <header class="site-header"><div class="wrap"><a class="brand" href="/he/" aria-label="Autarcho — דף הבית"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="ניווט ראשי"><a href="/he/use/">איך להשתמש</a><a href="/he/models/">מודלים</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/he/docs/">תיעוד</a><a href="/he/earn/">הפעלת וורקר</a><a class="nav-hide" href="/he/workers/">מדריך לוורקרים</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="שפה: עברית"><span lang="he" dir="rtl">עברית</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/gguf-inference-api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/gguf-inference-api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/gguf-inference-api/" hreflang="he" lang="he" dir="rtl" aria-current="true">עברית</a></li><li><a href="/ja/gguf-inference-api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/gguf-inference-api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/gguf-inference-api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/gguf-inference-api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/gguf-inference-api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/gguf-inference-api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/gguf-inference-api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/gguf-inference-api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/gguf-inference-api/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/gguf-inference-api/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/gguf-inference-api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/gguf-inference-api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"> <section class="hero"><div class="wrap"><h1>API להסקת GGUF.</h1> <p class="lede">GGUF הוא הפורמט שבו מפרסמים מודלים פתוחים: קובץ אחד למודל, קטן מספיק כדי לרוץ על מכונה אחת. אתם לא צריכים אחת. שלחו בקשה והתשובה תחזור ממכונה שיש בה את המודל.</p> <div class="btn-row"><a class="btn" href="/he/start/">לשלוח את הבקשה הראשונה <span class="arrow" aria-hidden="true">→</span></a> <a class="btn btn--ghost" href="/he/models/">לראות את המודלים</a></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>מה אתם מקבלים</h2> <p>שתי שורות, ולקוח OpenAI קיים פונה לכאן: הכתובת הופכת ל-https://api.autarcho.com/v1, והמפתח הוא מפתח ak_ שאתם יצרתם. שום דבר אחר בבקשה לא משתנה, אין מה להתקין ואין תוכנית לקנות.</p> <p>המודלים פתוחים. לכל אחד יש מחיר שמוצג לפני השליחה, ואתם משלמים על המילים ששלחתם ועל המילים שחזרו.</p></div></div></section> <section class="section section--wash"><div class="wrap"><div class="section-head"><h2>איך קוראים לזה</h2> <p class="lede">שלושה ערכים: הכתובת, מפתח והמודל שאתם רוצים.</p></div> <div class="code-wrap"><pre class="code"><span class="c"># הכתובת, המפתח והמודל: זה כל השינוי</span>
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+)
+
+stream = client.chat.completions.create(
+    model="&lt;model id>",
+    messages=[{"role": "user", "content": "Hello"}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")</pre></div> <div class="prose mt-24"><p>מפתח הוא מחרוזת שאתם ממציאים, <code>ak_</code> ואחריו 64 תווים. אף אחד לא מנפיק אותו ושום דבר לא רושם אותו; התשלום הראשון נקשר אליו. מפתח בלי יתרה נדחה עוד לפני שמודל רץ, והדחייה הזו לא עולה דבר.</p> <p>אותה בקשה דרך לקוח ה-Python הרשמי:</p></div> <div class="code-wrap"><pre class="code">curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "&lt;model id>",
+    "messages": [{"role": "user", "content": "Hello"}],
+    "max_tokens": 64
+  }'</pre></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>מה זה עולה</h2> <p>אתם משלמים על הטוקנים שאתם שולחים ועל אלה שהמודל כותב. מסמך ארוך עם תשובה קצרה מחויב משני הצדדים. המחיר נקבע לכל מודל, וברירת המחדל היא דולר למיליון טוקנים שנכתבו, כשהקלט הוא רבע מהמחיר הזה.</p> <p>בבקשה אפשר לקבוע תקרה, <code>max_price_per_token_micro_usdc</code>. אם המודל יקר ממנה, הבקשה נדחית לפני חיוב, וזו הדרך הפשוטה להגביל מה לולאה אוטומטית יכולה להוציא.</p> <p>את המחיר בתוקף אפשר לקרוא בלי מפתח: <code>GET /model/&lt;model id&gt;/price?for_client=true</code>.</p></div></div></section> <section class="section section--wash"><div class="wrap"><div class="prose"><h2>איך מוצאים מודל</h2> <p><code>GET /v1/models</code> מציג את המודלים הזמינים למפתח שלכם, עם מחיר וגודל קובץ לכל אחד. השתמשו במזהה המודל ולא בכינוי כשהבקשה צריכה להיות אותו מודל גם בעוד חודש: כינוי הוא נוחות, ובעליו יכול להפנות אותו למקום אחר.</p> <p>מודל שיצא מהרשימה מחזיר <code>404</code> ולא יחזור. מודל שאיש אינו מריץ כרגע מחזיר <code>503</code>, וכדאי לנסות שוב: הוא קיים, הוא רק לא זמין בשנייה הזו.</p></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>איפה זה נגמר</h2> <ul><li>טקסט בלבד. בלי תמונות, אודיו או קבצים.</li><li>כמה פרמטרים של OpenAI נדחים ולא נבלעים בשקט: <code>stop</code>, <code>seed</code>, <code>logprobs</code>, ובקשה ליותר מתשובה אחת. השגיאה מציינת את הפרמטר.</li><li>סטרימינג, קריאות לכלים, מצב JSON ו-JSON Schema עובדים.</li><li>מי שמריץ את המודל יכול לקרוא את כל מה שאתם שולחים, כמו בכל API מתארח. אחר כך לא נשאר דבר: המכונה אינה כותבת תמלול, והרשת אינה מחזיקה עותק. התייחסו לפרומפט כאל משהו שזר יכול לקרוא, ואל תשלחו בו פרטי התחברות.</li><li>מודל ברשימה אינו הבטחה שהוא זמין. הזמינות תלויה במי שמריץ אותו באותה דקה.</li><li>פרומפטים אינם מחויבים ואינם נמדדים, ולכן נתון השימוש שלהם תמיד אפס.</li></ul></div></div></section> <section class="section section--wash"><div class="wrap"><div class="section-head"><h2>שאלות</h2></div> <div class="faq"><details><summary>אני צריך כרטיס גרפי?</summary> <div class="answer">לא. המודלים רצים על חומרה של אנשים אחרים. אתם צריכים מפתח ויתרה; הכרטיס שייך למי שעונה לבקשה.</div></details><details><summary>אפשר להוסיף מודל GGUF משלי?</summary> <div class="answer">כן. העלו את הקובץ עם מפתח. הוא נבדק לפני שהוא מופיע ברשימה ומקבל מזהה שאפשר לקרוא לו. מודל שלא נבדק לא מופיע ולא מוגש.</div></details><details><summary>זה בדיוק ה-API של OpenAI?</summary> <div class="answer">תת-קבוצה שלו. כל מה שמחוץ לתת-הקבוצה נדחה עם שגיאה שמציינת מה לא בסדר, וזה ההבדל בין לקוח שעובד ללקוח שמקבל בשקט תשובה אחרת.</div></details><details><summary>כמה עולה בקשה?</summary> <div class="answer">אתם משלמים על הטוקנים שאתם שולחים ועל הטוקנים שהמודל כותב, ולא על הבקשה עצמה. לכל מודל מחירים משלו, הם מוצגים לפני השליחה, וברירת המחדל יוצאת דולר למיליון טוקנים שנכתבו, כשהקלט הוא רבע מהמחיר הזה.</div></details><details><summary>אפשר להשתמש בלקוח OpenAI שכבר יש לי?</summary> <div class="answer">כן. החליפו את הכתובת ל-<code>https://api.autarcho.com/v1</code> והשתמשו במפתח <code>ak_</code>. צ׳אט, זרימה, קריאה לכלים ופלט JSON מקבלים את אותה צורת בקשה.</div></details><details><summary>אילו מודלים אפשר לקרוא, ומאיפה מגיע המזהה?</summary> <div class="answer"><code>GET /v1/models</code> מפרט אותם עם מחיר וגודל קובץ. שלחו בשדה <code>model</code> את המזהה שמתקבל משם. מזהה מציין תמיד את אותו מודל, כינוי לא.</div></details><details><summary>מה קורה אם אין מכונה עם המודל טעון?</summary> <div class="answer">מתקבל <code>503</code>, וכדאי לנסות שוב: המודל קיים, פשוט אין מי שמריץ אותו באותה שנייה. מודל שיצא מהרשימה מחזיר <code>404</code> ולא חוזר.</div></details><details><summary>אפשר להגביל כמה בקשה רשאית לעלות?</summary> <div class="answer">כן. שלחו <code>max_price_per_token_micro_usdc</code>. מעל המחיר הזה הבקשה נדחית לפני כל חיוב, כך שללולאה אוטומטית אין לאן להתפרע.</div></details><details><summary>אתם שומרים את הבקשות שלי?</summary> <div class="answer">לא. את השיחה לא שומר אף אחד: הרשת לא שומרת היסטוריה, והאפליקציה שומרת אותה במכשיר שלכם. המכונה שמריצה פרומפט רואה אותו בזמן שהוא רץ, כמו בכל API מתארח.</div></details><details><summary>יש מנוי או סכום מינימום?</summary> <div class="answer">לא זה ולא זה. קרדיט נקנה ב-USDC ומתכלה לפי טוקנים. שום דבר לא מתחדש, ומפתח בלי קרדיט נדחה לפני שהמודל רץ.</div></details></div></div></section> <section class="section--tight section--cta"><div class="wrap"><div class="cta-band"><h2>שלחו בקשה.</h2> <div class="btn-row"><a class="btn" href="/he/start/">להתחיל עם מפתח</a> <a class="btn btn--ghost" href="/he/models/">לראות את המודלים</a></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/he/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">רשת הסקה מבוזרת למודלים פתוחים בפורמט GGUF.</p></div> <nav class="footer-links" aria-label="ניווט בתחתית העמוד"><a href="/go/chat?src=footer">צ'אט</a> <a href="/he/use/">איך להשתמש</a> <a href="/he/use/#openai">API</a> <a href="/he/models/">מודלים</a> <a href="/he/docs/">תיעוד</a> <a href="/he/earn/">הפעלת וורקר</a> <a href="/he/workers/">מדריך לוורקרים</a> <a href="/he/eula/">רישיון וורקר</a> <a href="/he/terms/">תנאים</a> <a href="/he/privacy/">פרטיות</a> <a href="/he/contact/">יצירת קשר</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>תשלומים ב-USDC ברשת Solana</span></div> <p class="footer-note">התיעוד, מדריך הוורקר והעמודים המשפטיים באנגלית.</p></div></footer> 
+  </body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="استخدم نماذج GGUF عبر واجهة متوافقة مع OpenAI وادفع فقط مقابل الرموز التي تُكتب. العنوان والمفتاح والأسعار والحد الذي تتوقف عنده هذه النقطة."/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/ar/gguf-inference-api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/gguf-inference-api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/gguf-inference-api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/gguf-inference-api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/gguf-inference-api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/gguf-inference-api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/gguf-inference-api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/gguf-inference-api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/gguf-inference-api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/gguf-inference-api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/gguf-inference-api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/gguf-inference-api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/gguf-inference-api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/gguf-inference-api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/gguf-inference-api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/gguf-inference-api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/gguf-inference-api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="ar_AE"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="واجهة استدلال GGUF متوافقة مع OpenAI | Autarcho"/> <meta property="og:description" content="استخدم نماذج GGUF عبر واجهة متوافقة مع OpenAI وادفع فقط مقابل الرموز التي تُكتب. العنوان والمفتاح والأسعار والحد الذي تتوقف عنده هذه النقطة."/> <meta property="og:url" content="https://autarcho.com/ar/gguf-inference-api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="واجهة استدلال GGUF متوافقة مع OpenAI | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="واجهة استدلال GGUF متوافقة مع OpenAI | Autarcho"/> <meta name="twitter:description" content="استخدم نماذج GGUF عبر واجهة متوافقة مع OpenAI وادفع فقط مقابل الرموز التي تُكتب. العنوان والمفتاح والأسعار والحد الذي تتوقف عنده هذه النقطة."/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="واجهة استدلال GGUF متوافقة مع OpenAI | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "واجهة استدلال GGUF.",
+      "description": "استخدم نماذج GGUF عبر واجهة متوافقة مع OpenAI وادفع فقط مقابل الرموز التي تُكتب. العنوان والمفتاح والأسعار والحد الذي تتوقف عنده هذه النقطة.",
+      "url": "https://autarcho.com/ar/gguf-inference-api/",
+      "inLanguage": "ar",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ar",
+      "url": "https://autarcho.com/ar/gguf-inference-api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "هل أحتاج إلى كرت رسوميات؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا. النماذج تعمل على عتاد يملكه آخرون. تحتاج مفتاحًا ورصيدًا؛ والكرت ملك من يجيب على الطلب."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكنني إضافة نموذج GGUF خاص بي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. ارفع الملف بمفتاح. يُفحص قبل إدراجه في القائمة ويحصل على معرّف يمكنك استدعاؤه. النموذج الذي لم يُفحص لا يُدرج ولا يُقدَّم."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل هذه واجهة OpenAI نفسها بالضبط؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "جزء منها. وما يخرج عنه يُرفض بخطأ يسمّي المشكلة، وهذا الفرق بين عميل يعمل وعميل يتلقى بهدوء جوابًا آخر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كم تكلّف الطلب الواحد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تدفع مقابل الرموز التي ترسلها والرموز التي يكتبها النموذج، لا مقابل الطلب نفسه. لكل نموذج أسعاره، وتظهر قبل الإرسال، والسعر الافتراضي يساوي دولارًا واحدًا لكل مليون رمز مكتوب، والإدخال بربع هذا السعر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكنني استخدام عميل OpenAI الذي لديّ؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. غيّر العنوان إلى https://api.autarcho.com/v1 واستخدم مفتاح ak_. المحادثة والبث واستدعاء الأدوات وإخراج JSON كلها تقبل الشكل نفسه للطلب."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "أي النماذج يمكنني استدعاؤها، ومن أين آتي بالمعرّف؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تُدرجها GET /v1/models مع السعر وحجم الملف. أرسل في حقل model المعرّف الذي تحصل عليه. المعرّف يعني دائمًا النموذج نفسه، أما اللقب فلا."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ماذا يحدث إذا لم يكن النموذج محمّلًا على أي جهاز؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تصلك 503، ويستحق الأمر إعادة المحاولة: النموذج موجود، لكن لا أحد يشغّله في تلك اللحظة. النموذج الذي خرج من القائمة يردّ 404 ولا يعود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يمكنني تحديد سقف لما قد يكلّفه الطلب؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "نعم. أرسل max_price_per_token_micro_usdc. فإن تجاوز السعر ذلك يُرفض الطلب قبل أي خصم، فلا تنفلت حلقة آلية."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل تحفظون مطالباتي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا. محادثتك لا يحفظها أحد: الشبكة لا تحتفظ بسجل، والتطبيق يحفظها على جهازك. والجهاز الذي ينفّذ الطلب يستطيع قراءته أثناء التنفيذ، كما في أي واجهة مستضافة."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل هناك اشتراك أو حد أدنى؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا هذا ولا ذاك. يُشترى الرصيد بعملة USDC ويُستهلك حسب الرموز. لا شيء يتجدّد، والمفتاح بلا رصيد يُرفض قبل أن يعمل أي نموذج."
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>واجهة استدلال GGUF متوافقة مع OpenAI | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">تخطَّ إلى المحتوى</a> <header class="site-header"><div class="wrap"><a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لـ Autarcho"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="التنقل الرئيسي"><a href="/ar/use/">كيفية الاستخدام</a><a href="/ar/models/">النماذج</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/ar/docs/">الوثائق</a><a href="/ar/earn/">تشغيل وركر</a><a class="nav-hide" href="/ar/workers/">دليل الوركر</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="اللغة: العربية"><span lang="ar" dir="rtl">العربية</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/gguf-inference-api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/gguf-inference-api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/gguf-inference-api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/gguf-inference-api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/gguf-inference-api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/gguf-inference-api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/gguf-inference-api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/gguf-inference-api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/gguf-inference-api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/gguf-inference-api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/gguf-inference-api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/gguf-inference-api/" hreflang="ar" lang="ar" dir="rtl" aria-current="true">العربية</a></li><li><a href="/hu/gguf-inference-api/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/gguf-inference-api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/gguf-inference-api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"> <section class="hero"><div class="wrap"><h1>واجهة استدلال GGUF.</h1> <p class="lede">GGUF هو الصيغة التي تُنشر بها النماذج المفتوحة: ملف واحد لكل نموذج، صغير بما يكفي ليعمل على آلة واحدة. لا تحتاج إلى واحدة. أرسل طلبًا، ويعود الجواب من آلة لديها ذلك النموذج.</p> <div class="btn-row"><a class="btn" href="/ar/start/">أرسل طلبك الأول <span class="arrow" aria-hidden="true">→</span></a> <a class="btn btn--ghost" href="/ar/models/">اطّلع على النماذج</a></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>ما تحصل عليه</h2> <p>سطران فقط، فيتوجّه عميل OpenAI الموجود إلى هنا: يصبح العنوان https://api.autarcho.com/v1، ويصبح المفتاح مفتاح ak_ أنشأته بنفسك. لا يتغيّر شيء آخر في الطلب، ولا شيء يُثبَّت، ولا خطة تُشترى.</p> <p>النماذج مفتوحة. كل نموذج يعرض سعره قبل الإرسال، وتدفع مقابل ما ترسله وما يعود.</p></div></div></section> <section class="section section--wash"><div class="wrap"><div class="section-head"><h2>كيف تستدعيها</h2> <p class="lede">ثلاث قيم: العنوان، والمفتاح، والنموذج الذي تريده.</p></div> <div class="code-wrap"><pre class="code"><span class="c"># العنوان والمفتاح والنموذج: هذا كل ما يتغيّر</span>
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+)
+
+stream = client.chat.completions.create(
+    model="&lt;model id>",
+    messages=[{"role": "user", "content": "Hello"}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")</pre></div> <div class="prose mt-24"><p>المفتاح نصّ تصنعه أنت: <code>ak_</code> يتبعه 64 خانة. لا أحد يصدره ولا شيء يسجّله؛ وأول دفعة ترتبط به. المفتاح بلا رصيد يُرفض قبل أن يعمل أي نموذج، وهذا الرفض لا يكلّف شيئًا.</p> <p>الطلب نفسه عبر عميل Python الرسمي:</p></div> <div class="code-wrap"><pre class="code">curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "&lt;model id>",
+    "messages": [{"role": "user", "content": "Hello"}],
+    "max_tokens": 64
+  }'</pre></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>كم يكلّف</h2> <p>تدفع مقابل الرموز التي ترسلها والرموز التي يكتبها النموذج. مستند طويل بجواب قصير يُحتسب من الجانبين. السعر لكل نموذج، والافتراضي دولار واحد لكل مليون رمز مكتوب، والإدخال بربع هذا السعر.</p> <p>يمكن للطلب أن يحمل سقفًا، <code>max_price_per_token_micro_usdc</code>. إن كان النموذج أغلى منه رُفض الطلب قبل أي احتساب، وهذه أبسط طريقة لتقييد ما تنفقه حلقة تلقائية.</p> <p>السعر الساري لا يحتاج مفتاحًا: <code>GET /model/&lt;model id&gt;/price?for_client=true</code>.</p></div></div></section> <section class="section section--wash"><div class="wrap"><div class="prose"><h2>العثور على نموذج</h2> <p><code>GET /v1/models</code> يسرد النماذج المتاحة لمفتاحك، مع السعر وحجم الملف. استخدم معرّف النموذج لا الاسم المستعار إن كان الطلب يجب أن يعني النموذج نفسه الشهر المقبل: الاسم المستعار تسهيل، ويمكن لمالكه توجيهه إلى مكان آخر.</p> <p>النموذج الذي خرج من القائمة يعيد <code>404</code> ولن يعود. والنموذج الذي لا يشغّله أحد الآن يعيد <code>503</code>، ويستحق إعادة المحاولة: إنه موجود، لكنه غير متاح في تلك الثانية.</p></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>أين تتوقف</h2> <ul><li>نص فقط. لا صور ولا صوت ولا ملفات.</li><li>بعض معاملات OpenAI تُرفض بدل أن تُتجاهل بصمت: <code>stop</code> و<code>seed</code> و<code>logprobs</code> وطلب أكثر من جواب واحد. والخطأ يسمّي المعامل.</li><li>البث واستدعاء الأدوات ووضع JSON وJSON Schema تعمل.</li><li>من يشغّل النموذج يستطيع قراءة كل ما ترسله، كما في أي واجهة مستضافة. وبعد ذلك لا يبقى شيء: الآلة لا تكتب نصًا للمحادثة، والشبكة لا تحتفظ بنسخة. تعامل مع الطلب كشيء يستطيع غريب قراءته، ولا تضع فيه بيانات دخول.</li><li>وجود النموذج في القائمة ليس وعدًا بأنه متاح. التوافر يتبع من يشغّله في تلك اللحظة.</li><li>تُحتسب الطلبات وتُفوتر بسعر الإدخال، أو بربع سعر الإخراج إن لم يحدده النموذج. وإذا تعذّر العدّ، يذكر الرد ذلك ولا يُحتسب الإدخال.</li></ul></div></div></section> <section class="section section--wash"><div class="wrap"><div class="section-head"><h2>أسئلة</h2></div> <div class="faq"><details><summary>هل أحتاج إلى كرت رسوميات؟</summary> <div class="answer">لا. النماذج تعمل على عتاد يملكه آخرون. تحتاج مفتاحًا ورصيدًا؛ والكرت ملك من يجيب على الطلب.</div></details><details><summary>هل يمكنني إضافة نموذج GGUF خاص بي؟</summary> <div class="answer">نعم. ارفع الملف بمفتاح. يُفحص قبل إدراجه في القائمة ويحصل على معرّف يمكنك استدعاؤه. النموذج الذي لم يُفحص لا يُدرج ولا يُقدَّم.</div></details><details><summary>هل هذه واجهة OpenAI نفسها بالضبط؟</summary> <div class="answer">جزء منها. وما يخرج عنه يُرفض بخطأ يسمّي المشكلة، وهذا الفرق بين عميل يعمل وعميل يتلقى بهدوء جوابًا آخر.</div></details><details><summary>كم تكلّف الطلب الواحد؟</summary> <div class="answer">تدفع مقابل الرموز التي ترسلها والرموز التي يكتبها النموذج، لا مقابل الطلب نفسه. لكل نموذج أسعاره، وتظهر قبل الإرسال، والسعر الافتراضي يساوي دولارًا واحدًا لكل مليون رمز مكتوب، والإدخال بربع هذا السعر.</div></details><details><summary>هل يمكنني استخدام عميل OpenAI الذي لديّ؟</summary> <div class="answer">نعم. غيّر العنوان إلى <code>https://api.autarcho.com/v1</code> واستخدم مفتاح <code>ak_</code>. المحادثة والبث واستدعاء الأدوات وإخراج JSON كلها تقبل الشكل نفسه للطلب.</div></details><details><summary>أي النماذج يمكنني استدعاؤها، ومن أين آتي بالمعرّف؟</summary> <div class="answer">تُدرجها <code>GET /v1/models</code> مع السعر وحجم الملف. أرسل في حقل <code>model</code> المعرّف الذي تحصل عليه. المعرّف يعني دائمًا النموذج نفسه، أما اللقب فلا.</div></details><details><summary>ماذا يحدث إذا لم يكن النموذج محمّلًا على أي جهاز؟</summary> <div class="answer">تصلك <code>503</code>، ويستحق الأمر إعادة المحاولة: النموذج موجود، لكن لا أحد يشغّله في تلك اللحظة. النموذج الذي خرج من القائمة يردّ <code>404</code> ولا يعود.</div></details><details><summary>هل يمكنني تحديد سقف لما قد يكلّفه الطلب؟</summary> <div class="answer">نعم. أرسل <code>max_price_per_token_micro_usdc</code>. فإن تجاوز السعر ذلك يُرفض الطلب قبل أي خصم، فلا تنفلت حلقة آلية.</div></details><details><summary>هل تحفظون مطالباتي؟</summary> <div class="answer">لا. محادثتك لا يحفظها أحد: الشبكة لا تحتفظ بسجل، والتطبيق يحفظها على جهازك. والجهاز الذي ينفّذ الطلب يستطيع قراءته أثناء التنفيذ، كما في أي واجهة مستضافة.</div></details><details><summary>هل هناك اشتراك أو حد أدنى؟</summary> <div class="answer">لا هذا ولا ذاك. يُشترى الرصيد بعملة USDC ويُستهلك حسب الرموز. لا شيء يتجدّد، والمفتاح بلا رصيد يُرفض قبل أن يعمل أي نموذج.</div></details></div></div></section> <section class="section--tight section--cta"><div class="wrap"><div class="cta-band"><h2>أرسل طلبًا.</h2> <div class="btn-row"><a class="btn" href="/ar/start/">ابدأ بمفتاح</a> <a class="btn btn--ghost" href="/ar/models/">اطّلع على النماذج</a></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/ar/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">شبكة استدلال لامركزية لنماذج GGUF المفتوحة.</p></div> <nav class="footer-links" aria-label="التنقل في التذييل"><a href="/go/chat?src=footer">المحادثة</a> <a href="/ar/use/">كيفية الاستخدام</a> <a href="/ar/use/#openai">API</a> <a href="/ar/models/">النماذج</a> <a href="/ar/docs/">الوثائق</a> <a href="/ar/earn/">تشغيل وركر</a> <a href="/ar/workers/">دليل الوركر</a> <a href="/ar/eula/">رخصة الوركر</a> <a href="/ar/terms/">الشروط</a> <a href="/ar/privacy/">الخصوصية</a> <a href="/ar/contact/">اتصل بنا</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>المدفوعات بعملة USDC على شبكة Solana الرئيسية</span></div> <p class="footer-note">الوثائق ودليل الوركر والصفحات القانونية بالإنجليزية.</p></div></footer> 
+  </body>
+</html>

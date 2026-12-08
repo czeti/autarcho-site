@@ -1,0 +1,1 @@
+import"../chunks/DKVnSdR8.js";import"../chunks/2j-B5i3C.js";import{p,a as t}from"../chunks/CbG4zxxS.js";import{i as a}from"../chunks/YWR9YeVV.js";import{B as n}from"../chunks/BvjnGMT0.js";import{b as r}from"../chunks/DdK3br8F.js";function h(o,i){p(i,!1),a(),n(o,{get copy(){return r["zh-Hant"]},path:"/zh-Hant/docs/billing/",lang:"zh-Hant"}),t()}export{h as component};

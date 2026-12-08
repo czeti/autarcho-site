@@ -1,0 +1,83 @@
+# Autarcho
+
+> An OpenAI-compatible API for open models, billed per token in USDC on Solana.
+> There is no sign-up, no card and no subscription.
+
+Independent operators run open models on machines they own. You send a request in the
+OpenAI shape, one of those machines answers it, and you pay for the tokens. Each model
+sets two rates, one for input and one for output. A model that sets no input rate charges
+a quarter of its output rate. Both rates are readable before you send anything.
+
+Every page on this site is also served as Markdown: take its path and add `.md`
+(`/use/` becomes `/use.md`). This file lists the pages worth reading first.
+
+## Five things people get wrong
+
+1. **A token is not a credit.** A token is the unit a request is billed in. Credit is the
+   USDC balance under your key, and a price is quoted per million tokens.
+2. **There are two kinds of key.** `ak_` followed by 64 hex characters is your account and
+   the only one you will ever hold. `uk_` keys exist for uploading a model and are issued
+   by the operator of this deployment, not by the app.
+3. **A chat request is not a batch.** A chat request waits for its answer and is billed per
+   token at the model rate. A batch is a list submitted to a queue, answered out of order,
+   and billed at half the model rate.
+4. **Plain and sealed are different promises.** By default the machine answering a request
+   can read the prompt. A sealed request, sent through the local proxy, keeps the prompt
+   from the service that routes it. It does not hide it from the machine that runs it.
+5. **You never connect to the machine that answers.** There is no address to reach and
+   nothing to configure. That has a cost: whoever runs the machine can read what it was
+   asked.
+
+## What a request costs
+
+A model has an output rate per generated token and an optional input rate per million
+prompt tokens. Input is billed at the model input rate when one is set, and at a quarter
+of the output rate when it is not. A refused request is not billed: the balance is held
+while a request runs and released if it produces nothing.
+
+The arithmetic for a real workload is in <https://autarcho.com/pricing.md>.
+
+## Pages
+
+- https://autarcho.com/ - What this is, and the four things that make it different (plain text: https://autarcho.com/index.md)
+- https://autarcho.com/use/ - How a request is paid for, and how to send one (plain text: https://autarcho.com/use.md)
+- https://autarcho.com/models/ - The models served and the rate for each (plain text: https://autarcho.com/models.md)
+- https://autarcho.com/start/ - Make a key, add credit, send one request (plain text: https://autarcho.com/start.md)
+- https://autarcho.com/migrate/ - Move an OpenAI client over, and what this endpoint refuses (plain text: https://autarcho.com/migrate.md)
+- https://autarcho.com/docs/ - The API reference, billing rules and batch requests (plain text: https://autarcho.com/docs.md)
+- https://autarcho.com/earn/ - Serve a model on a machine you already have (plain text: https://autarcho.com/earn.md)
+- https://autarcho.com/workers/ - Installing one, on Linux or on Windows through WSL2 (plain text: https://autarcho.com/workers.md)
+- https://autarcho.com/decentralized-inference/ - What decentralised inference means here (plain text: https://autarcho.com/decentralized-inference.md)
+- https://autarcho.com/gguf-inference-api/ - GGUF files, and why the format matters for serving (plain text: https://autarcho.com/gguf-inference-api.md)
+
+## Documentation, all in one file
+
+- https://autarcho.com/llms-full.txt - every English page above as one text file.
+- https://autarcho.com/sitemap.md - the URL families, which of them are canonical, and the public
+  machine-readable documents.
+- https://autarcho.com/agents.md - what to call, in what order, and what each refusal costs.
+
+## API
+
+- Base URL: https://api.autarcho.com/v1
+- `POST /v1/chat/completions`, `GET /v1/models`, `POST /v1/embeddings`
+- Authentication: `Authorization: Bearer ak_<64 hex>`
+- OpenAPI 3.1: https://api.autarcho.com/openapi.yaml
+- MCP server: `npx autarcho-mcp`
+
+## Limits
+
+- Not confidential. A prompt runs on a machine an independent operator owns, and that
+  operator can read it. Do not send secrets or credentials.
+- Not uniform. Models differ in size, context and speed, and a model needs an operator
+  online to serve it.
+- Not a capacity guarantee. What is available changes as operators come and go.
+
+## Links
+
+- Site: https://autarcho.com/
+- Chat: https://chat.autarcho.com
+- Models: https://autarcho.com/models/
+- Start: https://autarcho.com/start/
+- Serve a model: https://autarcho.com/earn/
+- Source and issue tracker: https://github.com/autarcho/autarcho

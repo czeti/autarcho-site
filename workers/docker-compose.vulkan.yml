@@ -1,0 +1,33 @@
+# docker-compose.worker.vulkan.yml: Vulkan override for the worker bundle.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.vulkan.yml pull
+#   docker compose -f docker-compose.yml -f docker-compose.vulkan.yml up -d
+#
+# One image serves AMD, Intel and NVIDIA cards without a matching CUDA tag: the
+# loader is in the image and the driver (ICD) belongs to the host.
+#
+# Host prerequisites: a working Vulkan driver (mesa-vulkan-drivers for AMD and
+# Intel, or the NVIDIA driver) and the render nodes under /dev/dri. No `--gpus`
+# flag and no nvidia-container-toolkit: those are CUDA mechanisms.
+#
+# A GPU is not automatically faster than a CPU, and ggml's device index is not
+# vulkaninfo's. Check before pinning a device:
+#
+#   docker compose exec node /usr/local/bin/autarcho-node probe \
+#       --model /models/<name>.gguf --tokens 64 | grep '^device'
+services:
+  node:
+    image: ${REGISTRY:-ghcr.io/czeti}/node:${TAG}-vulkan
+    devices:
+      - /dev/dri:/dev/dri
+    environment:
+      # Only meaningful when the host exposes several Vulkan devices; leave unset
+      # so ggml picks its own default, then pin the index the probe printed.
+      GGML_VK_VISIBLE_DEVICES: ${GGML_VK_VISIBLE_DEVICES:-}
+      # Speculative decoding is off unless asked for. `ngram-mod` needs no draft
+      # model, so it is the only strategy that works against this catalogue.
+      AUTARCHO_SPECULATIVE: ${AUTARCHO_SPECULATIVE:-}
+      AUTARCHO_SPECULATIVE_STRATEGY: ${AUTARCHO_SPECULATIVE_STRATEGY:-ngram-mod}
+      # Vulkan reports a different total than NVML, so this is not
+      # interchangeable with the CUDA override's value.
+      AUTARCHO_MAX_GPU_CACHE_BYTES: ${WORKER_MAX_GPU_CACHE_BYTES:-2000000000}

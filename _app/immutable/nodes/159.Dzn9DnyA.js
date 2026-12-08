@@ -1,0 +1,1 @@
+import"../chunks/DKVnSdR8.js";import"../chunks/2j-B5i3C.js";import{p,a as t}from"../chunks/CbG4zxxS.js";import{i as s}from"../chunks/YWR9YeVV.js";import{B as r,b as e}from"../chunks/B86uwRhC.js";function h(a,o){p(o,!1),s(),r(a,{get copy(){return e.ja},path:"/ja/docs/batches/",lang:"ja"}),t()}export{h as component};

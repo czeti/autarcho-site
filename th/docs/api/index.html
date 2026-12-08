@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="เอกสารอ้างอิง API ของ Autarcho: เอนด์พอยต์ ฟิลด์คำขอและคำตอบ การสตรีม การเรียกเครื่องมือ เอาต์พุต JSON และพารามิเตอร์ที่ถูกปฏิเสธ"/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/th/docs/api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/docs/api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/docs/api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/docs/api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/docs/api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/docs/api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/docs/api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/docs/api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/docs/api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/docs/api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/docs/api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/docs/api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/docs/api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/docs/api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/docs/api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/docs/api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/docs/api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="th_TH"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="เอกสารอ้างอิง API | Autarcho"/> <meta property="og:description" content="เอกสารอ้างอิง API ของ Autarcho: เอนด์พอยต์ ฟิลด์คำขอและคำตอบ การสตรีม การเรียกเครื่องมือ เอาต์พุต JSON และพารามิเตอร์ที่ถูกปฏิเสธ"/> <meta property="og:url" content="https://autarcho.com/th/docs/api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="เอกสารอ้างอิง API | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="เอกสารอ้างอิง API | Autarcho"/> <meta name="twitter:description" content="เอกสารอ้างอิง API ของ Autarcho: เอนด์พอยต์ ฟิลด์คำขอและคำตอบ การสตรีม การเรียกเครื่องมือ เอาต์พุต JSON และพารามิเตอร์ที่ถูกปฏิเสธ"/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="เอกสารอ้างอิง API | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "เอกสารอ้างอิง API",
+      "description": "เอกสารอ้างอิง API ของ Autarcho: เอนด์พอยต์ ฟิลด์คำขอและคำตอบ การสตรีม การเรียกเครื่องมือ เอาต์พุต JSON และพารามิเตอร์ที่ถูกปฏิเสธ",
+      "url": "https://autarcho.com/th/docs/api/",
+      "inLanguage": "th",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "th",
+      "url": "https://autarcho.com/th/docs/api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "URL หลักคืออะไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "https://api.autarcho.com/v1 รูปแบบเดียวกับ chat-completions ของ OpenAI ไคลเอนต์ที่ใช้ OpenAI อยู่แล้วจึงเปลี่ยนแค่ที่อยู่กับคีย์"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "พารามิเตอร์ OpenAI ตัวไหนใช้ได้ และตัวไหนถูกปฏิเสธ",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "สตรีมมิง max_tokens พารามิเตอร์การสุ่ม ค่าปรับ logit_bias response_format tools และ tool_choice ใช้ได้ ส่วน stop seed logprobs และการขอหลายคำตอบพร้อมกันจะถูกปฏิเสธ และข้อผิดพลาดระบุชื่อพารามิเตอร์"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "เปิดสตรีมมิงอย่างไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ส่ง \"stream\": true คำตอบมาเป็น server-sent events บรรทัด data: ต่อหนึ่งส่วน จบด้วย data: [DONE]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "การเรียกเครื่องมือกลับมาอย่างไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "มาเป็น tool_calls พร้อม content: null และ finish_reason: \"tool_calls\" ในสตรีมจะพักไว้แล้วส่งตอนจบ เพราะชื่อกับอาร์กิวเมนต์แยกกันไม่ได้จนกว่าจะมีทั้งคู่"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "รหัสข้อผิดพลาดหมายถึงอะไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "400 พารามิเตอร์ไม่รองรับ 401 คีย์ไม่ถูกต้อง 402 คีย์ไม่มีเครดิต 404 ไม่มีโมเดลในแคตาล็อก 409 คำขอแบบ idempotent ยังทำงานอยู่ 429 คำขอมากเกินไป 503 โมเดลมีอยู่แต่ในวินาทีนั้นยังไม่มีใครให้บริการ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ความล้มเหลวแบบไหนไม่คิดเงิน",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ทุกอย่างที่ถูกปฏิเสธก่อนโมเดลเริ่มทำงาน เช่น พารามิเตอร์ไม่รองรับ คีย์ผิด ยอดเงินว่าง โมเดลไม่รู้จัก หรือติดลิมิต คำตอบเหล่านี้ไม่คิดเงิน"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ลองใหม่ปลอดภัยไหม",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ถ้าส่งส่วนหัว Idempotency-Key การลองใหม่จะไม่ถูกคิดเงินสองครั้ง คำขอแบบไม่สตรีมที่จบแล้วจะคืนคำตอบที่เก็บไว้ ส่วนแบบสตรีมจะตอบ 409 เพราะเครือข่ายไม่เก็บคำตอบที่เสร็จแล้ว"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "รู้ได้อย่างไรว่าคำขอหนึ่งคิดเท่าไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "คำตอบมี usage.cost_micro_usdc ซึ่งคือจำนวนที่คิดสำหรับคำขอนั้น GET /model/{hash}/price อ่านราคาทั้งสองได้โดยไม่ต้องใช้คีย์ โทเคนอินพุตนับและคิดเงินตามราคาอินพุต หรือหนึ่งในสี่ของราคาเอาต์พุตถ้าโมเดลไม่ได้ตั้งไว้"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ลิมิตความถี่เป็นอย่างไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "คำขอถูกจำกัดตามที่อยู่ของไคลเอนต์ 429 rate_limited หมายถึงให้รอแล้วส่งใหม่ ไม่ใช่ความผิดของคำขอ"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "แบตช์ทำงานอย่างไร",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "POST /v1/batches รับคำขอแชทหลายรายการ เข้าคิว แล้วคืน id คำตอบมาเป็น JSONL ที่ GET /v1/batches/{id}/results การยกเลิกคืนเงินเฉพาะรายการที่ยังไม่เริ่ม"
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>เอกสารอ้างอิง API | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">ข้ามไปที่เนื้อหา</a> <header class="site-header"><div class="wrap"><a class="brand" href="/th/" aria-label="หน้าแรก Autarcho"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="การนำทางหลัก"><a href="/th/use/">วิธีใช้งาน</a><a href="/th/models/">โมเดล</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/th/docs/" aria-current="page">เอกสาร</a><a href="/th/earn/">รันเวิร์กเกอร์</a><a class="nav-hide" href="/th/workers/">คู่มือเวิร์กเกอร์</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="ภาษา: ไทย"><span lang="th" dir="ltr">ไทย</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/docs/api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/docs/api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/docs/api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/docs/api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/docs/api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/docs/api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/docs/api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/docs/api/" hreflang="th" lang="th" dir="ltr" aria-current="true">ไทย</a></li><li><a href="/es/docs/api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/docs/api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/docs/api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/docs/api/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/docs/api/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/docs/api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/docs/api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"><section class="wrap"><div class="docs"><nav class="docs-nav" aria-label="เอกสาร"><div class="group"><p>เอกสาร</p> <a href="/th/docs/">ภาพรวม</a><a href="/th/docs/api/" aria-current="page">เอกสารอ้างอิง API</a><a href="/th/docs/billing/">การเรียกเก็บเงิน</a><a href="/th/docs/batches/">คำขอแบบชุด</a></div> <div class="group"><p>อื่น ๆ</p> <a href="/th/use/">ค่าใช้จ่าย</a> <a href="/th/models/">โมเดล</a> <a href="/th/start/">ขั้นตอนการชำระเงิน</a></div></nav> <div class="docs-body prose"> <h1>เอกสารอ้างอิง API</h1> <p>API ใช้รูปแบบ chat-completions ของ OpenAI เป็นชุดย่อย สิ่งที่อยู่นอกชุดจะถูกปฏิเสธด้วยข้อผิดพลาดที่ระบุชื่อพารามิเตอร์ ไม่ใช่รับไว้แล้วเปลี่ยนโดยไม่บอก</p> <p>เวอร์ชันที่เครื่องอ่านได้ของหน้านี้คือ <a href="https://api.autarcho.com/openapi.yaml">api.autarcho.com/openapi.yaml</a> เอกสาร OpenAPI 3.1 ไม่ต้องใช้คีย์ เครื่องมือสร้างไคลเอนต์ ปลั๊กอินเอดิเตอร์ หรือเครื่องมือเอเจนต์จึงชี้มาที่นี่ได้ก่อนมีอะไรอยู่จริง</p> <h2>จากสแตกของคุณ</h2> <p>อะไรก็ตามที่พูดรูปแบบแชทของ OpenAI ชี้มาที่ URL ฐานนี้ สองตัวที่คนถามถึงบ่อย ในรูปแบบที่ใช้ได้วันนี้:</p> <pre class="code">curl https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer $AUTARCHO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "lfm2.5-350m", "messages": [{"role": "user", "content": "hello"}]}'</pre> <pre class="code">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(client.chat.completions.create(
+    model="lfm2.5-350m",
+    messages=[{"role": "user", "content": "hello"}],
+).choices[0].message.content)</pre> <pre class="code">from litellm import completion
+
+<span class="c"># LiteLLM ส่งเอนด์พอยต์ที่รองรับ OpenAI ผ่านคำนำหน้า openai/</span>
+response = completion(
+    model="openai/&lt;model>",
+    api_base="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+    messages=[{"role": "user", "content": "hello"}],
+)
+print(response.choices[0].message.content)</pre> <pre class="code">from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    model="&lt;model>",
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(llm.invoke("hello").content)</pre> <p>ใช้แฮชเมื่อการเรียกต้องหมายถึงโมเดลเดิมในเดือนหน้า นามแฝงคือความสะดวก และเจ้าของโมเดลชี้ไปที่อื่นได้ ส่วนแฮชคือไฟล์ โมเดลที่ออกจากแคตตาล็อกที่ตรวจสอบแล้วจะตอบ <code>404 model_not_found</code> ซึ่งเป็นข้อยุติ ขณะที่โมเดลที่ไม่มีผู้ให้บริการออนไลน์จะตอบ <code>503</code> ซึ่งควรลองใหม่ ราคาต่อโทเคนที่สร้างคือ <code>GET /model/{hash}/price</code> การติดตามต้นทุนจึงอ่านได้แทนที่จะฝังในโค้ด</p> <h2>สำหรับเอเจนต์</h2> <p>มีเซิร์ฟเวอร์ MCP สำหรับไคลเอนต์เอเจนต์: <code>npx autarcho-mcp</code> เปิดให้ใช้ <code>list_models</code>, <code>get_price</code>, <code>chat_completion</code> และ <code>get_balance</code> ต้องการเพียง <code>AUTARCHO_API_KEY</code> และจำกัดหนึ่งคอมพลีชันไว้ที่ 2048 โทเคน ซอร์สและคอนฟิก: <a href="https://www.npmjs.com/package/autarcho-mcp">npmjs.com/package/autarcho-mcp</a></p> <h2>เอนด์พอยต์</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">เมธอดและพาธ</th><th scope="col">ทำอะไร</th></tr></thead><tbody><tr><td><code>POST /v1/chat/completions</code></td><td>หนึ่งคอมพลีชันสำหรับหนึ่งบทสนทนา</td></tr><tr><td><code>GET /v1/models</code></td><td>โมเดลที่คีย์ของคุณใช้ได้</td></tr><tr><td><code>GET /v1/models/{model}</code></td><td>หนึ่งโมเดลตาม id หรือนามแฝง</td></tr><tr><td><code>GET /model/{hash}/price</code></td><td>ราคา เพิ่ม <code>?for_client=true</code> แล้วไม่ต้องใช้คีย์</td></tr><tr><td><code>POST /v1/batches</code></td><td>รายการคำขอ ดู<a href="/th/docs/batches/">คำขอแบบชุด</a></td></tr></tbody></table></div> <h2>การยืนยันตัวตน</h2> <p>ส่ง <code>Authorization: Bearer ak_&lt;64 hex&gt;</code> ในทุกการเรียกยกเว้นการถามราคา คีย์สร้างโดยไคลเอนต์ของคุณ ไม่ได้ออกผ่านแบบฟอร์มสมัคร: ไม่มีการยืนยันอีเมลและไม่มีการตรวจสอบตัวตน คีย์รูปแบบนั้นที่ยังไม่มีเครดิตคือ <code>402</code> เหมือนคีย์ที่ใช้ยอดจนหมด คีย์ที่ไม่มีหรือค่าที่เป็นคีย์ไม่ได้คือ <code>401</code></p> <h2>Chat completions</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">ฟิลด์</th><th scope="col">ชนิด</th><th scope="col">หมายเหตุ</th></tr></thead><tbody><tr><td><code>model</code></td><td>string</td><td>จำเป็น ID ของโมเดลหรือนามแฝง</td></tr><tr><td><code>messages</code></td><td>array</td><td>จำเป็น บทบาท <code>system</code> <code>user</code> และ <code>assistant</code> พร้อมเนื้อหาเป็นสตริง</td></tr><tr><td><code>stream</code></td><td>boolean</td><td>server-sent events แทนคำตอบเดียว ค่าเริ่มต้น <code>false</code></td></tr><tr><td><code>max_tokens</code></td><td>integer</td><td>ขอบเขตบนของโทเคนที่สร้าง</td></tr><tr><td><code>temperature, top_p, top_k, min_p</code></td><td>number</td><td>การสุ่ม แต่ละค่าถูกตรวจและปฏิเสธหากอยู่นอกช่วง</td></tr><tr><td><code>presence_penalty, frequency_penalty</code></td><td>number</td><td>ระหว่าง -2 ถึง 2</td></tr><tr><td><code>logit_bias</code></td><td>object</td><td>ID ของโทเคนไปยังไบแอสระหว่าง -100 ถึง 100 สูงสุด 1024 รายการ</td></tr><tr><td><code>dry_multiplier, dry_*</code></td><td>number</td><td>ลงโทษลำดับที่ซ้ำ ซึ่งตัดลูปที่บทลงโทษต่อโทเคนมองไม่เห็น</td></tr><tr><td><code>response_format</code></td><td>object</td><td><code>text</code> <code>json_object</code> หรือ <code>json_schema</code></td></tr><tr><td><code>tools, tool_choice</code></td><td>array, value</td><td>การเรียกฟังก์ชัน ดูด้านล่าง</td></tr><tr><td><code>max_price_per_token_micro_usdc</code></td><td>integer</td><td>ปฏิเสธคำขอหากราคาสูงกว่านี้ ก่อนคิดเงินใด ๆ</td></tr></tbody></table></div> <p>คำตอบมีข้อความ เหตุผลที่การสร้างหยุด และค่าใช้จ่าย</p> <pre class="code">{
+  "choices": [
+    {
+      "message": { "role": "assistant", "content": "Hello." },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 6,
+    "cost_micro_usdc": 6
+  }
+}</pre> <p><code>finish_reason</code> เป็น <code>stop</code> เมื่อโมเดลจบ <code>length</code> เมื่อถึง <code>max_tokens</code> และ <code>tool_calls</code> เมื่อขอฟังก์ชัน <code>prompt_tokens</code> คือจำนวนโทเคนอินพุตที่นับได้สำหรับคำขอนั้น และ <code>prompt_tokens_measured</code> เป็น <code>false</code> เมื่อนับไม่ได้</p> <h2>การสตรีม</h2> <p>ด้วย <code>stream: true</code> คำตอบเป็น server-sent events หนึ่งชิ้นข้อความต่อเหตุการณ์ จบด้วย <code>data: [DONE]</code></p> <pre class="code">data: {"choices":[{"delta":{"content":"Hel"}}]}
+
+data: {"choices":[{"delta":{"content":"lo"}}]}
+
+data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]</pre> <p>เหตุการณ์แรกอาจใช้เวลากับโมเดลที่ยังไม่โหลด และนั่นคือเหตุผลที่สตรีม: เห็นความคืบหน้าแทนการรอคำตอบเดียว อย่าตั้งไทม์เอาต์ไม่กี่วินาทีกับเหตุการณ์แรก</p> <h2>การเรียกเครื่องมือ</h2> <p>ส่ง <code>tools</code> ในรูปแบบ OpenAI แล้วโมเดลตอบด้วยการเรียกแทนข้อความได้ <code>tool_choice</code> รับ <code>auto</code> <code>required</code> <code>none</code> หรือชื่อฟังก์ชัน</p> <pre class="code">{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": { "name": "get_weather", "arguments": "{\"city\":\"Oslo\"}" }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ]
+}</pre> <p>ส่งผลลัพธ์กลับเป็นข้อความผู้ใช้แล้วถามอีกครั้ง การเรียกแบบสตรีมมาครบที่ท้ายสตรีม เพราะชื่อและอาร์กิวเมนต์แยกกันไม่ได้จนกว่าจะมีทั้งสองอย่าง</p> <h2>เอาต์พุตแบบมีโครงสร้าง</h2> <p><code>response_format</code> กับ <code>json_object</code> คืนออบเจกต์ JSON ด้วย <code>json_schema</code> เอาต์พุตเป็นไปตามสคีมาของคุณ และเมื่อสคีมาอนุญาตเอกสารเพียงชุดจำกัด การสร้างจะหยุดเอง: ข้อความแยกวิเคราะห์ได้และ <code>finish_reason</code> เป็น <code>stop</code> ออบเจกต์เปิดอาจโตไปจนถึง <code>max_tokens</code> จึงควรให้งบที่สมจริง</p> <h2>โมเดลที่คิดก่อนตอบ</h2> <p>โมเดลที่คิดก่อนตอบจะคืนความคิดใน <code>reasoning_content</code> แยกจาก <code>content</code> ทั้งสองนับอยู่ในจำนวนโทเคนที่สร้าง</p> <h2>พารามิเตอร์ที่ถูกปฏิเสธ</h2> <p>ค่าเหล่านี้คืน <code>400</code> พร้อม <code>unsupported_parameter</code> แทนที่จะถูกละเลย: <code>stop</code> <code>seed</code> <code>logprobs</code> ผลลัพธ์มากกว่าหนึ่ง สื่อมากกว่าหนึ่งชิ้นในคำขอเดียว และอะไรก็ตามที่อยู่นอกตารางข้างบน</p> <h2>ข้อผิดพลาด</h2> <p>เนื้อหาข้อผิดพลาดมี <code>code</code> ข้อความ และแฟล็ก <code>retryable</code> ไคลเอนต์จึงตัดสินใจได้โดยไม่ต้องเทียบข้อความ</p> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">สถานะ</th><th scope="col">รหัส</th><th scope="col">สิ่งที่ต้องทำ</th></tr></thead><tbody><tr><td>400</td><td><code>unsupported_parameter</code></td><td>เปลี่ยนหรือลบพารามิเตอร์ที่ระบุในข้อความ</td></tr><tr><td>401</td><td><code>invalid_api_key</code></td><td>คีย์หาย ถูกยกเลิก หรือไม่อยู่ในรูปแบบคีย์ การเติมเครดิตให้คีย์ที่ถูกยกเลิกไม่ช่วย ใช้คีย์แทน</td></tr><tr><td>402</td><td><code>insufficient_quota</code></td><td>ราคาสูงกว่าขีดจำกัด หรือคีย์ยังไม่มีเครดิต ไม่มีอะไรถูกคิดเงิน</td></tr><tr><td>404</td><td><code>model_not_found</code></td><td>ไม่มีโมเดลนั้น รายการอยู่ใน <code>GET /v1/models</code></td></tr><tr><td>409</td><td><code>idempotency_in_progress</code></td><td>รอ <code>Retry-After</code> แล้วถามใหม่</td></tr><tr><td>429</td><td><code>rate_limited</code></td><td>ลดความถี่ แล้วลองใหม่แบบ backoff</td></tr><tr><td>503</td><td><code>unavailable</code></td><td>ครั้งนี้ให้บริการคำขอไม่ได้ ลองใหม่แบบ backoff</td></tr></tbody></table></div> <p><a href="/th/docs/billing/">การเรียกเก็บเงิน</a>อธิบายว่าความล้มเหลวใดฟรี และวิธีลองใหม่โดยไม่ถูกคิดเงินซ้ำ</p> <h2>คำถาม</h2> <div class="faq"><details><summary>URL หลักคืออะไร</summary> <div class="answer"><code>https://api.autarcho.com/v1</code> รูปแบบเดียวกับ chat-completions ของ OpenAI ไคลเอนต์ที่ใช้ OpenAI อยู่แล้วจึงเปลี่ยนแค่ที่อยู่กับคีย์</div></details><details><summary>พารามิเตอร์ OpenAI ตัวไหนใช้ได้ และตัวไหนถูกปฏิเสธ</summary> <div class="answer">สตรีมมิง <code>max_tokens</code> พารามิเตอร์การสุ่ม ค่าปรับ <code>logit_bias</code> <code>response_format</code> <code>tools</code> และ <code>tool_choice</code> ใช้ได้ ส่วน <code>stop</code> <code>seed</code> <code>logprobs</code> และการขอหลายคำตอบพร้อมกันจะถูกปฏิเสธ และข้อผิดพลาดระบุชื่อพารามิเตอร์</div></details><details><summary>เปิดสตรีมมิงอย่างไร</summary> <div class="answer">ส่ง <code>"stream": true</code> คำตอบมาเป็น server-sent events บรรทัด <code>data:</code> ต่อหนึ่งส่วน จบด้วย <code>data: [DONE]</code></div></details><details><summary>การเรียกเครื่องมือกลับมาอย่างไร</summary> <div class="answer">มาเป็น <code>tool_calls</code> พร้อม <code>content: null</code> และ <code>finish_reason: "tool_calls"</code> ในสตรีมจะพักไว้แล้วส่งตอนจบ เพราะชื่อกับอาร์กิวเมนต์แยกกันไม่ได้จนกว่าจะมีทั้งคู่</div></details><details><summary>รหัสข้อผิดพลาดหมายถึงอะไร</summary> <div class="answer"><code>400</code> พารามิเตอร์ไม่รองรับ <code>401</code> คีย์ไม่ถูกต้อง <code>402</code> คีย์ไม่มีเครดิต <code>404</code> ไม่มีโมเดลในแคตาล็อก <code>409</code> คำขอแบบ idempotent ยังทำงานอยู่ <code>429</code> คำขอมากเกินไป <code>503</code> โมเดลมีอยู่แต่ในวินาทีนั้นยังไม่มีใครให้บริการ</div></details><details><summary>ความล้มเหลวแบบไหนไม่คิดเงิน</summary> <div class="answer">ทุกอย่างที่ถูกปฏิเสธก่อนโมเดลเริ่มทำงาน เช่น พารามิเตอร์ไม่รองรับ คีย์ผิด ยอดเงินว่าง โมเดลไม่รู้จัก หรือติดลิมิต คำตอบเหล่านี้ไม่คิดเงิน</div></details><details><summary>ลองใหม่ปลอดภัยไหม</summary> <div class="answer">ถ้าส่งส่วนหัว <code>Idempotency-Key</code> การลองใหม่จะไม่ถูกคิดเงินสองครั้ง คำขอแบบไม่สตรีมที่จบแล้วจะคืนคำตอบที่เก็บไว้ ส่วนแบบสตรีมจะตอบ <code>409</code> เพราะเครือข่ายไม่เก็บคำตอบที่เสร็จแล้ว</div></details><details><summary>รู้ได้อย่างไรว่าคำขอหนึ่งคิดเท่าไร</summary> <div class="answer">คำตอบมี <code>usage.cost_micro_usdc</code> ซึ่งคือจำนวนที่คิดสำหรับคำขอนั้น <code>GET /model/{hash}/price</code> อ่านราคาทั้งสองได้โดยไม่ต้องใช้คีย์ โทเคนอินพุตนับและคิดเงินตามราคาอินพุต หรือหนึ่งในสี่ของราคาเอาต์พุตถ้าโมเดลไม่ได้ตั้งไว้</div></details><details><summary>ลิมิตความถี่เป็นอย่างไร</summary> <div class="answer">คำขอถูกจำกัดตามที่อยู่ของไคลเอนต์ <code>429 rate_limited</code> หมายถึงให้รอแล้วส่งใหม่ ไม่ใช่ความผิดของคำขอ</div></details><details><summary>แบตช์ทำงานอย่างไร</summary> <div class="answer"><code>POST /v1/batches</code> รับคำขอแชทหลายรายการ เข้าคิว แล้วคืน id คำตอบมาเป็น JSONL ที่ <code>GET /v1/batches/{id}/results</code> การยกเลิกคืนเงินเฉพาะรายการที่ยังไม่เริ่ม</div></details></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/th/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">เครือข่ายการประมวลผลแบบกระจายศูนย์สำหรับโมเดล GGUF แบบเปิด</p></div> <nav class="footer-links" aria-label="การนำทางส่วนท้าย"><a href="/go/chat?src=footer">แชท</a> <a href="/th/use/">วิธีใช้งาน</a> <a href="/th/use/#openai">API</a> <a href="/th/models/">โมเดล</a> <a href="/th/docs/">เอกสาร</a> <a href="/th/earn/">รันเวิร์กเกอร์</a> <a href="/th/workers/">คู่มือเวิร์กเกอร์</a> <a href="/th/eula/">สัญญาอนุญาตเวิร์กเกอร์</a> <a href="/th/terms/">ข้อกำหนด</a> <a href="/th/privacy/">ความเป็นส่วนตัว</a> <a href="/th/contact/">ติดต่อ</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>ชำระเงินเป็น USDC บน Solana mainnet</span></div> <p class="footer-note">เอกสาร คู่มือเวิร์กเกอร์ และหน้าข้อกฎหมายเป็นภาษาอังกฤษ</p></div></footer> 
+  </body>
+</html>

@@ -1,0 +1,1 @@
+import"../chunks/DKVnSdR8.js";import"../chunks/2j-B5i3C.js";import{p as o,a as p}from"../chunks/CbG4zxxS.js";import{i as r}from"../chunks/YWR9YeVV.js";import{L as m,t as e}from"../chunks/C-E97sh1.js";function h(t,a){o(a,!1),r(),m(t,{get copy(){return e["zh-Hant"]},path:"/zh-Hant/terms/",lang:"zh-Hant"}),p()}export{h as component};

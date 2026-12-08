@@ -1,0 +1,1 @@
+import"../chunks/DKVnSdR8.js";import"../chunks/2j-B5i3C.js";import{p as r,a as t}from"../chunks/CbG4zxxS.js";import{i as a}from"../chunks/YWR9YeVV.js";import{E as m}from"../chunks/BQtw9LuU.js";import{e}from"../chunks/DLCK2Jwy.js";function c(o,p){r(p,!1),a(),m(o,{get copy(){return e.th},path:"/th/earn/",lang:"th"}),t()}export{c as component};

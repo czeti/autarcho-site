@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="The autarcho-mcp server gives a model four tools: list models, read a price, send a completion, read a balance. One environment variable configures it."/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/works-with/mcp/"/> <link rel="alternate" type="text/markdown" href="https://autarcho.com/works-with/mcp.md"/>      <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="en_US"/>  <meta property="og:title" content="Use Autarcho from an MCP client"/> <meta property="og:description" content="The autarcho-mcp server gives a model four tools: list models, read a price, send a completion, read a balance. One environment variable configures it."/> <meta property="og:url" content="https://autarcho.com/works-with/mcp/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="Use Autarcho from an MCP client"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="Use Autarcho from an MCP client"/> <meta name="twitter:description" content="The autarcho-mcp server gives a model four tools: list models, read a price, send a completion, read a balance. One environment variable configures it."/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="Use Autarcho from an MCP client"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Autarcho",
+          "item": "https://autarcho.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Works with",
+          "item": "https://autarcho.com/works-with/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "an MCP client",
+          "item": "https://autarcho.com/works-with/mcp/"
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "name": "Use Autarcho from an MCP client",
+      "description": "The autarcho-mcp server gives a model four tools: list models, read a price, send a completion, read a balance. One environment variable configures it.",
+      "totalTime": "PT5M",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Make a key",
+          "text": "Generate ak_ followed by 32 random bytes in hex, on your own machine."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Add credit",
+          "text": "Request a payment address and send USDC on Solana."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Point the client at the endpoint",
+          "text": "Add the server to your MCP client and set `AUTARCHO_API_KEY`."
+        }
+      ]
+    }
+  ]
+}</script><title>Use Autarcho from an MCP client</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a> <header class="site-header"><div class="wrap"><a class="brand" href="/" aria-label="Autarcho home"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="Primary"><a href="/use/">Use the network</a><a href="/models/">Models</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/docs/">Docs</a><a href="/earn/">Run a worker</a><a class="nav-hide" href="/workers/">Worker guide</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="Language: English"><span lang="en" dir="ltr">English</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/works-with/mcp/" hreflang="en" lang="en" dir="ltr" aria-current="true">English</a></li><li><a href="/ru/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"> <section class="hero"><div class="wrap"><p class="small"><a href="/works-with/">Works with</a></p> <h1>Use Autarcho from an MCP client</h1> <p class="lede">For clients that speak the Model Context Protocol, the published server wraps this API: no HTTP code, one environment variable.</p> <div class="btn-row"><a class="btn" href="/go/chat?src=works-with-mcp">Open the chat <span class="arrow" aria-hidden="true">→</span></a> <a class="btn btn--ghost" href="/start/">Make a key first</a></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>The change</h2> <p>Add the server to your MCP client and set <code>AUTARCHO_API_KEY</code>.</p></div> <pre class="code">{
+  "mcpServers": {
+    "autarcho": {
+      "command": "npx",
+      "args": ["-y", "autarcho-mcp"],
+      "env": {
+        "AUTARCHO_API_KEY": "ak_..."
+      }
+    }
+  }
+}</pre> <p class="small">A key is <code>ak_</code> followed by 64 hex characters, made on your own machine; the <a href="/start/">start page</a> covers making one and adding credit. Model ids come from <a href="/models/">the catalogue</a>.</p></div></section> <section class="section section--wash"><div class="wrap"><div class="prose"><h2>What works</h2> <ul><li><code>list_models</code>, <code>get_price</code>, <code>chat_completion</code> and <code>get_balance</code>, over stdio.</li><li>A price is read without the key, because the price lookup is public.</li><li><code>AUTARCHO_BASE_URL</code> points it somewhere else, which is useful against a local gateway.</li></ul></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>What to watch</h2> <ul><li><code>max_tokens</code> defaults to 256 and is capped at 2048, because an MCP client is often a model passing whatever number it saw in a schema, and this bills per token.</li><li>The server has no state: every call is one request, and a conversation is the client resending its messages.</li><li>A tool call that is refused costs nothing, so a client may retry with a different model.</li></ul> <p>The full list of what is refused, what is charged and what a retry costs is on <a href="/docs/api/">the API reference</a>.</p></div> <div class="btn-row mt-24"><a class="btn" href="/pricing/">What a request costs</a> <a class="btn btn--ghost" href="/works-with/">Other clients</a></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">A decentralised inference network for open GGUF models.</p></div> <nav class="footer-links" aria-label="Footer"><a href="/go/chat?src=footer">Chat</a> <a href="/use/">Use the network</a> <a href="/use/#openai">API</a> <a href="/models/">Models</a> <a href="/docs/">Documentation</a> <a href="/earn/">Run a worker</a> <a href="https://autarcho.com/workers/">Worker guide</a> <a href="/eula/">Worker EULA</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>Payouts in USDC on Solana mainnet</span></div> </div></footer> 
+  </body>
+</html>

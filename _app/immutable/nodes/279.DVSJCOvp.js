@@ -1,0 +1,1 @@
+import"../chunks/DKVnSdR8.js";import"../chunks/2j-B5i3C.js";import{p as t,a as n}from"../chunks/CbG4zxxS.js";import{i as o}from"../chunks/YWR9YeVV.js";import{D as p,d as r}from"../chunks/CEkpMD7b.js";function f(e,a){t(a,!1),o(),p(e,{get copy(){return r["zh-Hant"]},path:"/zh-Hant/decentralized-inference/",lang:"zh-Hant"}),n()}export{f as component};

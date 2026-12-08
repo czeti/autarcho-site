@@ -1,0 +1,31 @@
+# docker-compose.worker.gpu.yml: NVIDIA CUDA override for the worker.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+#
+# Host prerequisites: NVIDIA driver + nvidia-container-toolkit. The driver must
+# be new enough for the CUDA 12.8 runtime baked into the image: >= 570.
+#
+# Check the GPU's compute capability before choosing the tag:
+#   nvidia-smi --query-gpu=compute_cap --format=csv,noheader
+#
+# Published public tags: 0.1.0-cuda61 (Pascal), -cuda70 (Volta), -cuda75
+# (Turing), -cuda80 (A100), -cuda86 (RTX 30xx), -cuda89 (Ada/RTX 40xx),
+# -cuda90 (Hopper), -cuda100 (B100/B200) and -cuda120 (RTX 50xx). Every tag
+# points at the same multi-architecture image, so the tag names the card it is
+# meant for; it does not select a smaller download. A card with no matching tag
+# uses the Vulkan override, or the CPU image.
+services:
+  node:
+    image: ${REGISTRY:-ghcr.io/czeti}/node:${TAG}-cuda${WORKER_CUDA_COMPUTE_CAP:?set WORKER_CUDA_COMPUTE_CAP in .env (61, 70, 75, 80, 86, 89, 90, 100 or 120)}
+    environment:
+      AUTARCHO_GPU_DEVICE: cuda
+      AUTARCHO_MAX_GPU_CACHE_BYTES: ${WORKER_MAX_GPU_CACHE_BYTES:-2000000000}
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

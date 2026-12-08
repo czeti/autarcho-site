@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="The Autarcho API reference: endpoints, request and response fields, streaming, tool calls, JSON output, and the parameters that are refused."/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/docs/api/"/> <link rel="alternate" type="text/markdown" href="https://autarcho.com/docs/api.md"/>     <link rel="alternate" hreflang="en" href="https://autarcho.com/docs/api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/docs/api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/docs/api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/docs/api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/docs/api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/docs/api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/docs/api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/docs/api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/docs/api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/docs/api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/docs/api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/docs/api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/docs/api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/docs/api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/docs/api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/docs/api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="en_US"/> <meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="API reference | Autarcho"/> <meta property="og:description" content="The Autarcho API reference: endpoints, request and response fields, streaming, tool calls, JSON output, and the parameters that are refused."/> <meta property="og:url" content="https://autarcho.com/docs/api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="API reference | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="API reference | Autarcho"/> <meta name="twitter:description" content="The Autarcho API reference: endpoints, request and response fields, streaming, tool calls, JSON output, and the parameters that are refused."/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="API reference | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "API reference",
+      "description": "The Autarcho API reference: endpoints, request and response fields, streaming, tool calls, JSON output, and the parameters that are refused.",
+      "url": "https://autarcho.com/docs/api/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "en",
+      "url": "https://autarcho.com/docs/api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the base URL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "https://api.autarcho.com/v1. The shape is OpenAI's chat-completions, so a client that already speaks OpenAI changes the address and the key and nothing else."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which OpenAI parameters work, and which are refused?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Streaming, max_tokens, the sampling parameters, the penalties, logit_bias, response_format, tools and tool_choice work. stop, seed, logprobs and more than one answer at a time are refused, and the error names the parameter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I turn on streaming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send \"stream\": true. The answer arrives as server-sent events, one data: line per chunk, ending with data: [DONE]."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do tool calls come back?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "As tool_calls with content: null and finish_reason: \"tool_calls\". On a streamed call the call is buffered and sent at the end, because the name and the arguments cannot be split before both exist."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do the error codes mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "400 a parameter is not supported, 401 the key is not valid, 402 the key has no credit, 404 the model is not in the catalogue, 409 an idempotent request is still running, 429 too many requests, 503 the model exists but nobody is serving it this second."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which failures are free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Anything refused before a model runs: an unsupported parameter, a bad key, an empty balance, an unknown model, a rate limit. Those answer with an error and charge nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to retry?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Send an Idempotency-Key header and a retry cannot be charged twice. A completed non-streaming request replays the stored answer; a streamed one answers 409, because the network does not keep completions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I know what a request cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The response carries usage.cost_micro_usdc, which is the amount charged for that request. GET /model/{hash}/price reads both rates with no key. Input tokens are counted and billed at the model’s input rate, or at a quarter of the output rate when it sets none."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the rate limits?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Requests are limited per client address. A 429 rate_limited means wait and send it again; it is not a fault in the request."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do batches work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "POST /v1/batches takes many chat requests, queues them and returns an id. Answers arrive as JSONL from GET /v1/batches/{id}/results. Cancelling refunds only the items that never started."
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>API reference | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a> <header class="site-header"><div class="wrap"><a class="brand" href="/" aria-label="Autarcho home"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="Primary"><a href="/use/">Use the network</a><a href="/models/">Models</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/docs/" aria-current="page">Docs</a><a href="/earn/">Run a worker</a><a class="nav-hide" href="/workers/">Worker guide</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="Language: English"><span lang="en" dir="ltr">English</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/docs/api/" hreflang="en" lang="en" dir="ltr" aria-current="true">English</a></li><li><a href="/ru/docs/api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/docs/api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/docs/api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/docs/api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/docs/api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/docs/api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/docs/api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/docs/api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/docs/api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/docs/api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/docs/api/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/docs/api/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/docs/api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/docs/api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"><section class="wrap"><div class="docs"><nav class="docs-nav" aria-label="Documentation"><div class="group"><p>Documentation</p> <a href="/docs/">Overview</a><a href="/docs/api/" aria-current="page">API reference</a><a href="/docs/billing/">Billing</a><a href="/docs/batches/">Batch requests</a></div> <div class="group"><p>Elsewhere</p> <a href="/use/">What it costs</a> <a href="/models/">Models</a> <a href="/start/">Payment walkthrough</a></div></nav> <div class="docs-body prose"> <h1>API reference</h1> <p>The API follows the OpenAI chat-completions shape. It is a subset: anything outside it is refused with an error that names the parameter, rather than accepted and changed without saying so.</p> <p>The machine-readable version of this page is <a href="https://api.autarcho.com/openapi.yaml">api.autarcho.com/openapi.yaml</a>, an OpenAPI 3.1 document. It needs no key, so a client generator, an editor plugin or an agent tool can be pointed at it before anything exists.</p> <h2>From your stack</h2> <p>Anything that speaks the OpenAI chat shape points at this base URL. Two that people ask about, with the form that works today:</p> <pre class="code">curl https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer $AUTARCHO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "lfm2.5-350m", "messages": [{"role": "user", "content": "hello"}]}'</pre> <pre class="code">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(client.chat.completions.create(
+    model="lfm2.5-350m",
+    messages=[{"role": "user", "content": "hello"}],
+).choices[0].message.content)</pre> <pre class="code">from litellm import completion
+
+<span class="c"># LiteLLM routes any OpenAI-compatible endpoint through its openai/ prefix.</span>
+response = completion(
+    model="openai/&lt;model>",
+    api_base="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+    messages=[{"role": "user", "content": "hello"}],
+)
+print(response.choices[0].message.content)</pre> <pre class="code">from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    model="&lt;model>",
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(llm.invoke("hello").content)</pre> <p>Use the hash when the call has to mean the same model next month. An alias is a convenience and a model owner can point it somewhere else; the hash is the file. A model that has left the verified catalogue answers <code>404 model_not_found</code>, which is final, while a model with no operator online answers <code>503</code>, which is worth retrying. The price per generated token is <code>GET /model/{hash}/price</code>, so cost tracking can read it rather than hard-code it.</p> <h2>For agents</h2> <p>There is an MCP server for agent clients: <code>npx autarcho-mcp</code>. It exposes <code>list_models</code>, <code>get_price</code>, <code>chat_completion</code> and <code>get_balance</code>, needs only <code>AUTARCHO_API_KEY</code>, and caps one completion at 2048 generated tokens. Source and configuration: <a href="https://www.npmjs.com/package/autarcho-mcp">npmjs.com/package/autarcho-mcp</a>.</p> <h2>Endpoints</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Method and path</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>POST /v1/chat/completions</code></td><td>One completion for one conversation.</td></tr><tr><td><code>GET /v1/models</code></td><td>The models available to your key.</td></tr><tr><td><code>GET /v1/models/{model}</code></td><td>One model by id or alias.</td></tr><tr><td><code>GET /model/{hash}/price</code></td><td>A price. Add <code>?for_client=true</code>, and no key is needed.</td></tr><tr><td><code>POST /v1/batches</code></td><td>A list of requests. See <a href="/docs/batches/">Batch requests</a>.</td></tr></tbody></table></div> <h2>Authentication</h2> <p>Send <code>Authorization: Bearer ak_&lt;64 hex&gt;</code> on every call except the price lookup. Keys are generated by your client, not issued through a sign-up form: there is no email verification and no identity check. A key in that format that has no credit yet is a <code>402</code>, the same as a key whose balance is spent. A missing key, or a value that could not be a key at all, is a <code>401</code>.</p> <h2>Chat completions</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>model</code></td><td>string</td><td>Required. A model id or an alias.</td></tr><tr><td><code>messages</code></td><td>array</td><td>Required. Roles <code>system</code>, <code>user</code> and <code>assistant</code>, with string content.</td></tr><tr><td><code>stream</code></td><td>boolean</td><td>Server-sent events instead of one response. Default <code>false</code>.</td></tr><tr><td><code>max_tokens</code></td><td>integer</td><td>Upper bound on the tokens generated.</td></tr><tr><td><code>temperature, top_p, top_k, min_p</code></td><td>number</td><td>Sampling. Each is validated and refused if out of range.</td></tr><tr><td><code>presence_penalty, frequency_penalty</code></td><td>number</td><td>Between -2 and 2.</td></tr><tr><td><code>logit_bias</code></td><td>object</td><td>Token id to a bias between -100 and 100. Up to 1024 entries.</td></tr><tr><td><code>dry_multiplier, dry_*</code></td><td>number</td><td>Penalises repeated sequences, which breaks loops a token penalty cannot see.</td></tr><tr><td><code>response_format</code></td><td>object</td><td><code>text</code>, <code>json_object</code> or <code>json_schema</code>.</td></tr><tr><td><code>tools, tool_choice</code></td><td>array, value</td><td>Function calling. See below.</td></tr><tr><td><code>max_price_per_token_micro_usdc</code></td><td>integer</td><td>Refuse the request if the price is above this, before anything is charged.</td></tr></tbody></table></div> <p>The response carries the text, why generation stopped, and what it cost.</p> <pre class="code">{
+  "choices": [
+    {
+      "message": { "role": "assistant", "content": "Hello." },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 6,
+    "cost_micro_usdc": 6
+  }
+}</pre> <p><code>finish_reason</code> is <code>stop</code> when the model finished, <code>length</code> when it reached <code>max_tokens</code>, and <code>tool_calls</code> when it asked for a function. <code>prompt_tokens</code> is the number of input tokens counted for the request, and <code>prompt_tokens_measured</code> is <code>false</code> when they could not be counted.</p> <h2>Streaming</h2> <p>With <code>stream: true</code> the response is server-sent events, one piece of text per event, ending with <code>data: [DONE]</code>.</p> <pre class="code">data: {"choices":[{"delta":{"content":"Hel"}}]}
+
+data: {"choices":[{"delta":{"content":"lo"}}]}
+
+data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]</pre> <p>The first event can take a while on a model that is not loaded yet, which is the reason to stream: you see progress instead of waiting on one response. Do not set a timeout of a few seconds on the first event.</p> <h2>Tool calls</h2> <p>Pass <code>tools</code> in the OpenAI shape and the model can answer with a call instead of text. <code>tool_choice</code> takes <code>auto</code>, <code>required</code>, <code>none</code>, or a named function.</p> <pre class="code">{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": { "name": "get_weather", "arguments": "{\"city\":\"Oslo\"}" }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ]
+}</pre> <p>Send the result back as a user message and ask again. A streamed call arrives complete at the end of the stream, because a name and its arguments cannot be split before both exist.</p> <h2>Structured output</h2> <p><code>response_format</code> with <code>json_object</code> returns a JSON object. With <code>json_schema</code> the output follows your schema, and when the schema admits only a finite set of documents generation stops on its own: the text parses and <code>finish_reason</code> is <code>stop</code>. An open object can keep growing until <code>max_tokens</code>, so give it a realistic budget.</p> <h2>Reasoning models</h2> <p>A model that thinks before it answers returns the thinking in <code>reasoning_content</code>, separate from <code>content</code>. Both are part of the generated token count.</p> <h2>Parameters that are refused</h2> <p>These return <code>400</code> with <code>unsupported_parameter</code> rather than being ignored: <code>stop</code>, <code>seed</code>, <code>logprobs</code>, more than one result, more than one media part in a request, and anything outside the table above.</p> <h2>Errors</h2> <p>An error body carries a <code>code</code>, a message, and a <code>retryable</code> flag, so a client can decide without matching on prose.</p> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Status</th><th scope="col">Code</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>400</td><td><code>unsupported_parameter</code></td><td>Change or remove the parameter named in the message.</td></tr><tr><td>401</td><td><code>invalid_api_key</code></td><td>The key is missing, retired, or not in the key format. Adding credit to a retired key does not help: use its replacement.</td></tr><tr><td>402</td><td><code>insufficient_quota</code></td><td>The price is above your limit, or the key has no credit yet. Nothing was charged.</td></tr><tr><td>404</td><td><code>model_not_found</code></td><td>No such model. <code>GET /v1/models</code> has the list.</td></tr><tr><td>409</td><td><code>idempotency_in_progress</code></td><td>Wait for <code>Retry-After</code> and ask again.</td></tr><tr><td>429</td><td><code>rate_limited</code></td><td>Slow down, then retry with backoff.</td></tr><tr><td>503</td><td><code>unavailable</code></td><td>The request could not be served this time. Retry with backoff.</td></tr></tbody></table></div> <p><a href="/docs/billing/">Billing</a> explains which failures are free and how to retry a request without being charged twice.</p> <h2>Questions</h2> <div class="faq"><details><summary>What is the base URL?</summary> <div class="answer"><code>https://api.autarcho.com/v1</code>. The shape is OpenAI's chat-completions, so a client that already speaks OpenAI changes the address and the key and nothing else.</div></details><details><summary>Which OpenAI parameters work, and which are refused?</summary> <div class="answer">Streaming, <code>max_tokens</code>, the sampling parameters, the penalties, <code>logit_bias</code>, <code>response_format</code>, <code>tools</code> and <code>tool_choice</code> work. <code>stop</code>, <code>seed</code>, <code>logprobs</code> and more than one answer at a time are refused, and the error names the parameter.</div></details><details><summary>How do I turn on streaming?</summary> <div class="answer">Send <code>"stream": true</code>. The answer arrives as server-sent events, one <code>data:</code> line per chunk, ending with <code>data: [DONE]</code>.</div></details><details><summary>How do tool calls come back?</summary> <div class="answer">As <code>tool_calls</code> with <code>content: null</code> and <code>finish_reason: "tool_calls"</code>. On a streamed call the call is buffered and sent at the end, because the name and the arguments cannot be split before both exist.</div></details><details><summary>What do the error codes mean?</summary> <div class="answer"><code>400</code> a parameter is not supported, <code>401</code> the key is not valid, <code>402</code> the key has no credit, <code>404</code> the model is not in the catalogue, <code>409</code> an idempotent request is still running, <code>429</code> too many requests, <code>503</code> the model exists but nobody is serving it this second.</div></details><details><summary>Which failures are free?</summary> <div class="answer">Anything refused before a model runs: an unsupported parameter, a bad key, an empty balance, an unknown model, a rate limit. Those answer with an error and charge nothing.</div></details><details><summary>Is it safe to retry?</summary> <div class="answer">Send an <code>Idempotency-Key</code> header and a retry cannot be charged twice. A completed non-streaming request replays the stored answer; a streamed one answers <code>409</code>, because the network does not keep completions.</div></details><details><summary>How do I know what a request cost?</summary> <div class="answer">The response carries <code>usage.cost_micro_usdc</code>, which is the amount charged for that request. <code>GET /model/{hash}/price</code> reads both rates with no key. Input tokens are counted and billed at the model’s input rate, or at a quarter of the output rate when it sets none.</div></details><details><summary>What are the rate limits?</summary> <div class="answer">Requests are limited per client address. A <code>429 rate_limited</code> means wait and send it again; it is not a fault in the request.</div></details><details><summary>How do batches work?</summary> <div class="answer"><code>POST /v1/batches</code> takes many chat requests, queues them and returns an id. Answers arrive as JSONL from <code>GET /v1/batches/{id}/results</code>. Cancelling refunds only the items that never started.</div></details></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">A decentralised inference network for open GGUF models.</p></div> <nav class="footer-links" aria-label="Footer"><a href="/go/chat?src=footer">Chat</a> <a href="/use/">Use the network</a> <a href="/use/#openai">API</a> <a href="/models/">Models</a> <a href="/docs/">Documentation</a> <a href="/earn/">Run a worker</a> <a href="https://autarcho.com/workers/">Worker guide</a> <a href="/eula/">Worker EULA</a> <a href="/terms/">Terms</a> <a href="/privacy/">Privacy</a> <a href="/contact/">Contact</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>Payouts in USDC on Solana mainnet</span></div> </div></footer> 
+  </body>
+</html>

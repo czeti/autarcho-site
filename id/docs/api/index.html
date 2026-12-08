@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="Referensi API Autarcho: endpoint, field permintaan dan respons, streaming, pemanggilan tool, keluaran JSON, dan parameter yang ditolak."/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/id/docs/api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/docs/api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/docs/api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/docs/api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/docs/api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/docs/api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/docs/api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/docs/api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/docs/api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/docs/api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/docs/api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/docs/api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/docs/api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/docs/api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/docs/api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/docs/api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/docs/api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="id_ID"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="Referensi API | Autarcho"/> <meta property="og:description" content="Referensi API Autarcho: endpoint, field permintaan dan respons, streaming, pemanggilan tool, keluaran JSON, dan parameter yang ditolak."/> <meta property="og:url" content="https://autarcho.com/id/docs/api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="Referensi API | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="Referensi API | Autarcho"/> <meta name="twitter:description" content="Referensi API Autarcho: endpoint, field permintaan dan respons, streaming, pemanggilan tool, keluaran JSON, dan parameter yang ditolak."/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="Referensi API | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Referensi API",
+      "description": "Referensi API Autarcho: endpoint, field permintaan dan respons, streaming, pemanggilan tool, keluaran JSON, dan parameter yang ditolak.",
+      "url": "https://autarcho.com/id/docs/api/",
+      "inLanguage": "id",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "id",
+      "url": "https://autarcho.com/id/docs/api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apa URL dasarnya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "https://api.autarcho.com/v1. Bentuknya sama dengan chat-completions OpenAI, jadi klien yang sudah memakai OpenAI hanya mengganti alamat dan kunci."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Parameter OpenAI mana yang berfungsi, dan mana yang ditolak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Streaming, max_tokens, parameter sampling, penalti, logit_bias, response_format, tools, dan tool_choice berfungsi. stop, seed, logprobs, dan lebih dari satu jawaban sekaligus ditolak, dan erornya menyebut parameter itu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana mengaktifkan streaming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kirim \"stream\": true. Jawabannya berupa server-sent events, satu baris data: per potongan, diakhiri data: [DONE]."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana pemanggilan alat kembali?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sebagai tool_calls dengan content: null dan finish_reason: \"tool_calls\". Pada streaming, panggilan ditampung dan dikirim di akhir, karena nama dan argumen tidak bisa dipisah sebelum keduanya ada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa arti kode erornya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "400 parameter tidak didukung, 401 kunci tidak valid, 402 kunci tanpa kredit, 404 model tidak ada di katalog, 409 permintaan idempoten masih berjalan, 429 terlalu banyak permintaan, 503 model ada tetapi detik itu belum ada yang melayaninya."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Kegagalan mana yang gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apa pun yang ditolak sebelum model berjalan: parameter tidak didukung, kunci salah, saldo kosong, model tak dikenal, batas laju. Jawaban itu tidak menagih apa pun."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah aman mencoba ulang?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dengan header Idempotency-Key, percobaan ulang tidak bisa ditagih dua kali. Permintaan non-streaming yang selesai mengembalikan jawaban tersimpan; yang streaming menjawab 409, karena jaringan tidak menyimpan jawaban jadi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana saya tahu biaya satu permintaan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jawabannya memuat usage.cost_micro_usdc, yaitu jumlah yang ditagih untuk permintaan itu. GET /model/{hash}/price membaca kedua tarif tanpa kunci. Token masukan dihitung dan ditagih dengan tarif masukan, atau seperempat tarif keluaran jika model tidak menetapkannya."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa batas lajunya?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Permintaan dibatasi per alamat klien. 429 rate_limited berarti tunggu lalu kirim lagi; itu bukan kesalahan pada permintaannya."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana batch bekerja?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "POST /v1/batches menerima banyak permintaan chat, mengantrekannya, dan mengembalikan id. Jawaban datang sebagai JSONL di GET /v1/batches/{id}/results. Pembatalan hanya mengembalikan item yang belum pernah mulai."
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>Referensi API | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">Lompat ke konten</a> <header class="site-header"><div class="wrap"><a class="brand" href="/id/" aria-label="Beranda Autarcho"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="Navigasi utama"><a href="/id/use/">Cara pakai</a><a href="/id/models/">Model</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/id/docs/" aria-current="page">Dokumentasi</a><a href="/id/earn/">Jalankan worker</a><a class="nav-hide" href="/id/workers/">Panduan worker</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="Bahasa: Bahasa Indonesia"><span lang="id" dir="ltr">Bahasa Indonesia</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/docs/api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/docs/api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/docs/api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/docs/api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/docs/api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/docs/api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/docs/api/" hreflang="id" lang="id" dir="ltr" aria-current="true">Bahasa Indonesia</a></li><li><a href="/th/docs/api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/docs/api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/docs/api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/docs/api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/docs/api/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/docs/api/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/docs/api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/docs/api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"><section class="wrap"><div class="docs"><nav class="docs-nav" aria-label="Dokumentasi"><div class="group"><p>Dokumentasi</p> <a href="/id/docs/">Ringkasan</a><a href="/id/docs/api/" aria-current="page">Referensi API</a><a href="/id/docs/billing/">Penagihan</a><a href="/id/docs/batches/">Permintaan batch</a></div> <div class="group"><p>Lainnya</p> <a href="/id/use/">Berapa biayanya</a> <a href="/id/models/">Model</a> <a href="/id/start/">Panduan pembayaran</a></div></nav> <div class="docs-body prose"> <h1>Referensi API</h1> <p>API mengikuti bentuk chat-completions OpenAI. Ini himpunan bagian: apa pun di luarnya ditolak dengan error yang menyebut parameternya, bukan diterima lalu diubah diam-diam.</p> <p>Versi mesin-terbaca dari halaman ini adalah <a href="https://api.autarcho.com/openapi.yaml">api.autarcho.com/openapi.yaml</a>, dokumen OpenAPI 3.1. Tidak perlu kunci, jadi generator klien, plugin editor, atau alat agen bisa diarahkan ke sana sebelum apa pun ada.</p> <h2>Dari stack Anda</h2> <p>Apa pun yang berbicara bentuk chat OpenAI diarahkan ke URL dasar ini. Dua yang sering ditanyakan, dalam bentuk yang bekerja sekarang:</p> <pre class="code">curl https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer $AUTARCHO_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "lfm2.5-350m", "messages": [{"role": "user", "content": "hello"}]}'</pre> <pre class="code">from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(client.chat.completions.create(
+    model="lfm2.5-350m",
+    messages=[{"role": "user", "content": "hello"}],
+).choices[0].message.content)</pre> <pre class="code">from litellm import completion
+
+<span class="c"># LiteLLM merutekan endpoint yang kompatibel dengan OpenAI lewat prefiks openai/.</span>
+response = completion(
+    model="openai/&lt;model>",
+    api_base="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+    messages=[{"role": "user", "content": "hello"}],
+)
+print(response.choices[0].message.content)</pre> <pre class="code">from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    model="&lt;model>",
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_&lt;64 hex>",
+)
+print(llm.invoke("hello").content)</pre> <p>Gunakan hash bila panggilan harus berarti model yang sama bulan depan. Alias itu kemudahan, dan pemilik model bisa mengarahkannya ke tempat lain; hash adalah berkasnya. Model yang keluar dari katalog terverifikasi menjawab <code>404 model_not_found</code>, dan itu final, sedangkan model tanpa operator online menjawab <code>503</code>, yang layak diulang. Harga per token yang dihasilkan adalah <code>GET /model/{hash}/price</code>, jadi pelacakan biaya bisa membacanya alih-alih menuliskannya di kode.</p> <h2>Untuk agen</h2> <p>Ada server MCP untuk klien agen: <code>npx autarcho-mcp</code>. Ia menyediakan <code>list_models</code>, <code>get_price</code>, <code>chat_completion</code>, dan <code>get_balance</code>, hanya butuh <code>AUTARCHO_API_KEY</code>, dan membatasi satu completion pada 2048 token yang dihasilkan. Sumber dan konfigurasi: <a href="https://www.npmjs.com/package/autarcho-mcp">npmjs.com/package/autarcho-mcp</a>.</p> <h2>Endpoint</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Metode dan jalur</th><th scope="col">Apa yang dilakukan</th></tr></thead><tbody><tr><td><code>POST /v1/chat/completions</code></td><td>Satu completion untuk satu percakapan.</td></tr><tr><td><code>GET /v1/models</code></td><td>Model yang tersedia untuk kunci Anda.</td></tr><tr><td><code>GET /v1/models/{model}</code></td><td>Satu model berdasarkan id atau alias.</td></tr><tr><td><code>GET /model/{hash}/price</code></td><td>Harga. Tambahkan <code>?for_client=true</code>, dan kunci tidak diperlukan.</td></tr><tr><td><code>POST /v1/batches</code></td><td>Daftar permintaan. Lihat <a href="/id/docs/batches/">permintaan batch</a>.</td></tr></tbody></table></div> <h2>Autentikasi</h2> <p>Kirim <code>Authorization: Bearer ak_&lt;64 hex&gt;</code> pada setiap panggilan kecuali pencarian harga. Kunci dibuat oleh klien Anda, bukan diterbitkan lewat formulir: tanpa verifikasi email dan tanpa pemeriksaan identitas. Kunci dengan format itu yang belum punya kredit adalah <code>402</code>, sama seperti kunci yang saldonya habis. Kunci yang tidak ada, atau nilai yang tidak mungkin kunci, adalah <code>401</code>.</p> <h2>Chat completions</h2> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Field</th><th scope="col">Tipe</th><th scope="col">Catatan</th></tr></thead><tbody><tr><td><code>model</code></td><td>string</td><td>Wajib. ID model atau alias.</td></tr><tr><td><code>messages</code></td><td>array</td><td>Wajib. Peran <code>system</code>, <code>user</code>, dan <code>assistant</code> dengan isi berupa string.</td></tr><tr><td><code>stream</code></td><td>boolean</td><td>Server-sent events alih-alih satu respons. Bawaan <code>false</code>.</td></tr><tr><td><code>max_tokens</code></td><td>integer</td><td>Batas atas token yang dihasilkan.</td></tr><tr><td><code>temperature, top_p, top_k, min_p</code></td><td>number</td><td>Sampling. Tiap nilai divalidasi dan ditolak bila di luar rentang.</td></tr><tr><td><code>presence_penalty, frequency_penalty</code></td><td>number</td><td>Antara -2 dan 2.</td></tr><tr><td><code>logit_bias</code></td><td>object</td><td>ID token ke bias antara -100 dan 100. Sampai 1024 entri.</td></tr><tr><td><code>dry_multiplier, dry_*</code></td><td>number</td><td>Menghukum urutan berulang, yang memutus loop yang tidak terlihat oleh penalti per token.</td></tr><tr><td><code>response_format</code></td><td>object</td><td><code>text</code>, <code>json_object</code>, atau <code>json_schema</code>.</td></tr><tr><td><code>tools, tool_choice</code></td><td>array, value</td><td>Pemanggilan fungsi. Lihat di bawah.</td></tr><tr><td><code>max_price_per_token_micro_usdc</code></td><td>integer</td><td>Menolak permintaan bila harganya di atas ini, sebelum ada tagihan.</td></tr></tbody></table></div> <p>Respons berisi teks, alasan generasi berhenti, dan biayanya.</p> <pre class="code">{
+  "choices": [
+    {
+      "message": { "role": "assistant", "content": "Hello." },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 0,
+    "completion_tokens": 6,
+    "cost_micro_usdc": 6
+  }
+}</pre> <p><code>finish_reason</code> bernilai <code>stop</code> saat model selesai, <code>length</code> saat mencapai <code>max_tokens</code>, dan <code>tool_calls</code> saat meminta fungsi. <code>prompt_tokens</code> adalah jumlah token masukan yang dihitung untuk permintaan itu, dan <code>prompt_tokens_measured</code> bernilai <code>false</code> jika tidak bisa dihitung.</p> <h2>Streaming</h2> <p>Dengan <code>stream: true</code> responsnya server-sent events, satu potong teks per peristiwa, diakhiri <code>data: [DONE]</code>.</p> <pre class="code">data: {"choices":[{"delta":{"content":"Hel"}}]}
+
+data: {"choices":[{"delta":{"content":"lo"}}]}
+
+data: {"choices":[{"delta":{},"finish_reason":"stop"}]}
+
+data: [DONE]</pre> <p>Peristiwa pertama bisa lama pada model yang belum dimuat, dan itulah alasan melakukan streaming: Anda melihat kemajuan alih-alih menunggu satu respons. Jangan pasang timeout beberapa detik pada peristiwa pertama.</p> <h2>Pemanggilan tool</h2> <p>Kirim <code>tools</code> dalam bentuk OpenAI dan model dapat menjawab dengan panggilan alih-alih teks. <code>tool_choice</code> menerima <code>auto</code>, <code>required</code>, <code>none</code>, atau nama fungsi.</p> <pre class="code">{
+  "choices": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "tool_calls": [
+          {
+            "id": "call_1",
+            "type": "function",
+            "function": { "name": "get_weather", "arguments": "{\"city\":\"Oslo\"}" }
+          }
+        ]
+      },
+      "finish_reason": "tool_calls"
+    }
+  ]
+}</pre> <p>Kirim hasilnya kembali sebagai pesan pengguna dan tanyakan lagi. Panggilan yang di-stream datang utuh di akhir aliran, karena nama dan argumennya tidak bisa dipisah sebelum keduanya ada.</p> <h2>Keluaran terstruktur</h2> <p><code>response_format</code> dengan <code>json_object</code> mengembalikan objek JSON. Dengan <code>json_schema</code> keluarannya mengikuti skema Anda, dan bila skema hanya mengizinkan sejumlah dokumen terbatas, generasi berhenti sendiri: teksnya bisa diparse dan <code>finish_reason</code> bernilai <code>stop</code>. Objek terbuka bisa tumbuh sampai <code>max_tokens</code>, jadi beri anggaran yang realistis.</p> <h2>Model penalaran</h2> <p>Model yang berpikir sebelum menjawab mengembalikan pemikirannya di <code>reasoning_content</code>, terpisah dari <code>content</code>. Keduanya termasuk jumlah token yang dihasilkan.</p> <h2>Parameter yang ditolak</h2> <p>Ini mengembalikan <code>400</code> dengan <code>unsupported_parameter</code> alih-alih diabaikan: <code>stop</code>, <code>seed</code>, <code>logprobs</code>, lebih dari satu hasil, lebih dari satu bagian media dalam satu permintaan, dan apa pun di luar tabel di atas.</p> <h2>Error</h2> <p>Badan error membawa <code>code</code>, pesan, dan penanda <code>retryable</code>, sehingga klien bisa memutuskan tanpa mencocokkan prosa.</p> <div class="table-wrap"><table class="table"><thead><tr><th scope="col">Status</th><th scope="col">Kode</th><th scope="col">Yang harus dilakukan</th></tr></thead><tbody><tr><td>400</td><td><code>unsupported_parameter</code></td><td>Ubah atau hapus parameter yang disebut dalam pesan.</td></tr><tr><td>401</td><td><code>invalid_api_key</code></td><td>Kunci tidak ada, sudah dipensiunkan, atau bukan format kunci. Menambah kredit ke kunci pensiunan tidak menolong: gunakan penggantinya.</td></tr><tr><td>402</td><td><code>insufficient_quota</code></td><td>Harganya di atas batas Anda, atau kunci belum punya kredit. Tidak ada tagihan.</td></tr><tr><td>404</td><td><code>model_not_found</code></td><td>Model tidak ada. Daftarnya di <code>GET /v1/models</code>.</td></tr><tr><td>409</td><td><code>idempotency_in_progress</code></td><td>Tunggu <code>Retry-After</code> lalu tanyakan lagi.</td></tr><tr><td>429</td><td><code>rate_limited</code></td><td>Perlambat, lalu ulangi dengan backoff.</td></tr><tr><td>503</td><td><code>unavailable</code></td><td>Permintaan tidak bisa dilayani kali ini. Ulangi dengan backoff.</td></tr></tbody></table></div> <p><a href="/id/docs/billing/">Penagihan</a> menjelaskan kegagalan mana yang gratis dan cara mengulang tanpa ditagih dua kali.</p> <h2>Pertanyaan</h2> <div class="faq"><details><summary>Apa URL dasarnya?</summary> <div class="answer"><code>https://api.autarcho.com/v1</code>. Bentuknya sama dengan chat-completions OpenAI, jadi klien yang sudah memakai OpenAI hanya mengganti alamat dan kunci.</div></details><details><summary>Parameter OpenAI mana yang berfungsi, dan mana yang ditolak?</summary> <div class="answer">Streaming, <code>max_tokens</code>, parameter sampling, penalti, <code>logit_bias</code>, <code>response_format</code>, <code>tools</code>, dan <code>tool_choice</code> berfungsi. <code>stop</code>, <code>seed</code>, <code>logprobs</code>, dan lebih dari satu jawaban sekaligus ditolak, dan erornya menyebut parameter itu.</div></details><details><summary>Bagaimana mengaktifkan streaming?</summary> <div class="answer">Kirim <code>"stream": true</code>. Jawabannya berupa server-sent events, satu baris <code>data:</code> per potongan, diakhiri <code>data: [DONE]</code>.</div></details><details><summary>Bagaimana pemanggilan alat kembali?</summary> <div class="answer">Sebagai <code>tool_calls</code> dengan <code>content: null</code> dan <code>finish_reason: "tool_calls"</code>. Pada streaming, panggilan ditampung dan dikirim di akhir, karena nama dan argumen tidak bisa dipisah sebelum keduanya ada.</div></details><details><summary>Apa arti kode erornya?</summary> <div class="answer"><code>400</code> parameter tidak didukung, <code>401</code> kunci tidak valid, <code>402</code> kunci tanpa kredit, <code>404</code> model tidak ada di katalog, <code>409</code> permintaan idempoten masih berjalan, <code>429</code> terlalu banyak permintaan, <code>503</code> model ada tetapi detik itu belum ada yang melayaninya.</div></details><details><summary>Kegagalan mana yang gratis?</summary> <div class="answer">Apa pun yang ditolak sebelum model berjalan: parameter tidak didukung, kunci salah, saldo kosong, model tak dikenal, batas laju. Jawaban itu tidak menagih apa pun.</div></details><details><summary>Apakah aman mencoba ulang?</summary> <div class="answer">Dengan header <code>Idempotency-Key</code>, percobaan ulang tidak bisa ditagih dua kali. Permintaan non-streaming yang selesai mengembalikan jawaban tersimpan; yang streaming menjawab <code>409</code>, karena jaringan tidak menyimpan jawaban jadi.</div></details><details><summary>Bagaimana saya tahu biaya satu permintaan?</summary> <div class="answer">Jawabannya memuat <code>usage.cost_micro_usdc</code>, yaitu jumlah yang ditagih untuk permintaan itu. <code>GET /model/{hash}/price</code> membaca kedua tarif tanpa kunci. Token masukan dihitung dan ditagih dengan tarif masukan, atau seperempat tarif keluaran jika model tidak menetapkannya.</div></details><details><summary>Apa batas lajunya?</summary> <div class="answer">Permintaan dibatasi per alamat klien. <code>429 rate_limited</code> berarti tunggu lalu kirim lagi; itu bukan kesalahan pada permintaannya.</div></details><details><summary>Bagaimana batch bekerja?</summary> <div class="answer"><code>POST /v1/batches</code> menerima banyak permintaan chat, mengantrekannya, dan mengembalikan id. Jawaban datang sebagai JSONL di <code>GET /v1/batches/{id}/results</code>. Pembatalan hanya mengembalikan item yang belum pernah mulai.</div></details></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/id/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">Jaringan inferensi terdesentralisasi untuk model GGUF terbuka.</p></div> <nav class="footer-links" aria-label="Navigasi kaki halaman"><a href="/go/chat?src=footer">Chat</a> <a href="/id/use/">Cara pakai</a> <a href="/id/use/#openai">API</a> <a href="/id/models/">Model</a> <a href="/id/docs/">Dokumentasi</a> <a href="/id/earn/">Jalankan worker</a> <a href="/id/workers/">Panduan worker</a> <a href="/id/eula/">Lisensi worker</a> <a href="/id/terms/">Ketentuan</a> <a href="/id/privacy/">Privasi</a> <a href="/id/contact/">Kontak</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>Pembayaran dalam USDC di Solana mainnet</span></div> <p class="footer-note">Dokumentasi, panduan worker, dan halaman hukum dalam bahasa Inggris.</p></div></footer> 
+  </body>
+</html>

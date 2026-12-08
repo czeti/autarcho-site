@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="如何呼叫 Autarcho API：建立金鑰、加值、送出第一個請求、找到模型。相容 OpenAI，依生成的 token 計費。"/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/zh-Hant/docs/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/docs/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/docs/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/docs/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/docs/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/docs/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/docs/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/docs/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/docs/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/docs/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/docs/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/docs/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/docs/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/docs/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/docs/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/docs/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/docs/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="zh_TW"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="hu_HU"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="文件 | Autarcho"/> <meta property="og:description" content="如何呼叫 Autarcho API：建立金鑰、加值、送出第一個請求、找到模型。相容 OpenAI，依生成的 token 計費。"/> <meta property="og:url" content="https://autarcho.com/zh-Hant/docs/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="文件 | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="文件 | Autarcho"/> <meta name="twitter:description" content="如何呼叫 Autarcho API：建立金鑰、加值、送出第一個請求、找到模型。相容 OpenAI，依生成的 token 計費。"/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="文件 | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "文件",
+  "description": "如何呼叫 Autarcho API：建立金鑰、加值、送出第一個請求、找到模型。相容 OpenAI，依生成的 token 計費。",
+  "url": "https://autarcho.com/zh-Hant/docs/",
+  "inLanguage": "zh-Hant",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Autarcho",
+    "url": "https://autarcho.com/"
+  }
+}</script><title>文件 | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">跳至內容</a> <header class="site-header"><div class="wrap"><a class="brand" href="/zh-Hant/" aria-label="Autarcho 首頁"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="主要導覽"><a href="/zh-Hant/use/">使用方式</a><a href="/zh-Hant/models/">模型</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/zh-Hant/docs/" aria-current="page">文件</a><a href="/zh-Hant/earn/">執行 worker</a><a class="nav-hide" href="/zh-Hant/workers/">worker 指南</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="語言: 繁體中文"><span lang="zh-Hant" dir="ltr">繁體中文</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/docs/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/docs/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/docs/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/docs/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/docs/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/docs/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/docs/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/docs/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/docs/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/docs/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/docs/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr" aria-current="true">繁體中文</a></li><li><a href="/ar/docs/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/docs/" hreflang="hu" lang="hu" dir="ltr">Magyar</a></li><li><a href="/ro/docs/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/docs/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"><section class="wrap"><div class="docs"><nav class="docs-nav" aria-label="文件"><div class="group"><p>文件</p> <a href="/zh-Hant/docs/" aria-current="page">總覽</a><a href="/zh-Hant/docs/api/">API 參考</a><a href="/zh-Hant/docs/billing/">計費</a><a href="/zh-Hant/docs/batches/">批次請求</a></div> <div class="group"><p>其他</p> <a href="/zh-Hant/use/">費用</a> <a href="/zh-Hant/models/">模型</a> <a href="/zh-Hant/start/">付款流程</a></div></nav> <div class="docs-body prose"> <h1>文件</h1> <p>Autarcho 透過相容 OpenAI 的 API 提供開放模型。你支付模型生成的 token，提示詞不收費，因此長文件的成本等於答案的成本。</p> <h2>開始使用</h2> <p>基底 URL 是 <code>https://api.autarcho.com/v1</code>。每個請求都在 <code>Authorization</code> 標頭帶上金鑰。金鑰是 <code>ak_</code> 加上 64 個十六進位字元，由你自己產生，而不是註冊取得。</p> <pre class="code">printf 'ak_%s\n' "$(openssl rand -hex 32)"</pre> <p>只儲存金鑰的雜湊，因此金鑰是唯一的副本。關閉終端機前請先保存。</p> <h2>加值</h2> <p>額度以 Solana 上的 USDC 購買。要求一筆付款，支付回傳的地址，轉帳確認後餘額就會出現在該金鑰下。</p> <pre class="code">curl -s -X POST "https://api.autarcho.com/deposits/intent?amount=10" \
+  -H "Authorization: Bearer ak_..."</pre> <p>回應包含可在任何 Solana 錢包開啟的 <code>solana_pay_url</code>。<a href="/zh-Hant/start/">付款流程</a>涵蓋整個步驟，包括額度沒進來時該怎麼辦。</p> <h2>送出請求</h2> <pre class="code">curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "&lt;model id>",
+    "messages": [{ "role": "user", "content": "Hello" }],
+    "stream": true
+  }'</pre> <p>同一個請求改用 OpenAI SDK：只需要新的基底 URL 與金鑰。</p> <pre class="code">from openai import OpenAI
+
+client = OpenAI(base_url="https://api.autarcho.com/v1", api_key="ak_...")
+
+stream = client.chat.completions.create(
+    model="&lt;model id>",
+    messages=[{"role": "user", "content": "Hello"}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")</pre> <h2>尋找模型</h2> <p><code>GET /v1/models</code> 列出你的金鑰可用的模型。模型 ID 是檔案的雜湊或它的別名，兩者在請求中都能用。</p> <pre class="code">curl -s https://api.autarcho.com/v1/models \
+  -H "Authorization: Bearer ak_..."</pre> <p>價格依模型設定且可能變動。若要不用金鑰讀取，直接詢問：</p> <pre class="code">curl -s "https://api.autarcho.com/model/&lt;hash>/price?for_client=true"</pre> <p><a href="/zh-Hant/models/">模型頁面</a>列出每個模型的價格與檔案大小。</p> <h2>接下來</h2> <ul><li><a href="/zh-Hant/docs/api/">API 參考</a>: 每個參數，以及串流時會發生什麼</li> <li><a href="/zh-Hant/docs/billing/">計費</a>: 一次請求的費用，以及如何重試而不付兩次</li> <li><a href="/zh-Hant/docs/batches/">批次請求</a>: 送出請求清單，之後再取回答案</li></ul> <p>程式只需要一個檔案：<a href="/llms-full.txt">llms-full.txt</a> 就是這份文件的純文字版。</p></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/zh-Hant/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">為開放 GGUF 模型打造的去中心化推論網路。</p></div> <nav class="footer-links" aria-label="頁尾導覽"><a href="/go/chat?src=footer">聊天</a> <a href="/zh-Hant/use/">使用方式</a> <a href="/zh-Hant/use/#openai">API</a> <a href="/zh-Hant/models/">模型</a> <a href="/zh-Hant/docs/">文件</a> <a href="/zh-Hant/earn/">執行 worker</a> <a href="/zh-Hant/workers/">worker 指南</a> <a href="/zh-Hant/eula/">worker 授權條款</a> <a href="/zh-Hant/terms/">服務條款</a> <a href="/zh-Hant/privacy/">隱私權</a> <a href="/zh-Hant/contact/">聯絡我們</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>以 Solana 主網上的 USDC 支付</span></div> <p class="footer-note">文件、worker 指南與法律頁面為英文。</p></div></footer> 
+  </body>
+</html>

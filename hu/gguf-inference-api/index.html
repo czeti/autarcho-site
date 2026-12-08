@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      The SVG is what a browser tab uses. Google Search does not support SVG
+      favicons (its documented formats are BMP, GIF, ICO, PNG, JPEG, PPM and
+      TIFF, as of 28 August 2026), so the raster renders below are what the
+      search result can actually use. Same artwork: four panes with a cross of
+      surface between them. The manifest's sizes are on paper because an
+      installed icon cannot follow the operating system's theme.
+    -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
+    <script defer="" src="https://analytics.autarcho.com/script.js" data-website-id="ba7be0d7-892d-40b6-a1c9-d6c74a18d2b4"></script><meta name="description" content="Használj GGUF modelleket OpenAI-kompatibilis API-n, és csak a létrehozott tokenekért fizess. A cím, a kulcs, az árak, és a pont, ahol ez a végpont véget ér."/> <meta name="robots" content="index, follow, max-image-preview:large"/> <link rel="canonical" href="https://autarcho.com/hu/gguf-inference-api/"/>      <link rel="alternate" hreflang="en" href="https://autarcho.com/gguf-inference-api/"/><link rel="alternate" hreflang="ru" href="https://autarcho.com/ru/gguf-inference-api/"/><link rel="alternate" hreflang="he" href="https://autarcho.com/he/gguf-inference-api/"/><link rel="alternate" hreflang="ja" href="https://autarcho.com/ja/gguf-inference-api/"/><link rel="alternate" hreflang="de" href="https://autarcho.com/de/gguf-inference-api/"/><link rel="alternate" hreflang="fr" href="https://autarcho.com/fr/gguf-inference-api/"/><link rel="alternate" hreflang="id" href="https://autarcho.com/id/gguf-inference-api/"/><link rel="alternate" hreflang="th" href="https://autarcho.com/th/gguf-inference-api/"/><link rel="alternate" hreflang="es" href="https://autarcho.com/es/gguf-inference-api/"/><link rel="alternate" hreflang="pl" href="https://autarcho.com/pl/gguf-inference-api/"/><link rel="alternate" hreflang="zh-Hant" href="https://autarcho.com/zh-Hant/gguf-inference-api/"/><link rel="alternate" hreflang="ar" href="https://autarcho.com/ar/gguf-inference-api/"/><link rel="alternate" hreflang="hu" href="https://autarcho.com/hu/gguf-inference-api/"/><link rel="alternate" hreflang="ro" href="https://autarcho.com/ro/gguf-inference-api/"/><link rel="alternate" hreflang="pt-BR" href="https://autarcho.com/pt-BR/gguf-inference-api/"/><link rel="alternate" hreflang="x-default" href="https://autarcho.com/gguf-inference-api/"/> <meta property="og:type" content="website"/> <meta property="og:site_name" content="Autarcho"/> <meta property="og:locale" content="hu_HU"/> <meta property="og:locale:alternate" content="en_US"/><meta property="og:locale:alternate" content="ru_RU"/><meta property="og:locale:alternate" content="he_IL"/><meta property="og:locale:alternate" content="ja_JP"/><meta property="og:locale:alternate" content="de_DE"/><meta property="og:locale:alternate" content="fr_FR"/><meta property="og:locale:alternate" content="id_ID"/><meta property="og:locale:alternate" content="th_TH"/><meta property="og:locale:alternate" content="es_ES"/><meta property="og:locale:alternate" content="pl_PL"/><meta property="og:locale:alternate" content="zh_TW"/><meta property="og:locale:alternate" content="ar_AE"/><meta property="og:locale:alternate" content="ro_RO"/><meta property="og:locale:alternate" content="pt_BR"/> <meta property="og:title" content="GGUF következtetési API, OpenAI-kompatibilis | Autarcho"/> <meta property="og:description" content="Használj GGUF modelleket OpenAI-kompatibilis API-n, és csak a létrehozott tokenekért fizess. A cím, a kulcs, az árak, és a pont, ahol ez a végpont véget ér."/> <meta property="og:url" content="https://autarcho.com/hu/gguf-inference-api/"/> <meta property="og:image" content="https://autarcho.com/og.png"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta property="og:image:alt" content="GGUF következtetési API, OpenAI-kompatibilis | Autarcho"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="@autarcho_"/> <meta name="twitter:title" content="GGUF következtetési API, OpenAI-kompatibilis | Autarcho"/> <meta name="twitter:description" content="Használj GGUF modelleket OpenAI-kompatibilis API-n, és csak a létrehozott tokenekért fizess. A cím, a kulcs, az árak, és a pont, ahol ez a végpont véget ér."/> <meta name="twitter:image" content="https://autarcho.com/og.png"/> <meta name="twitter:image:alt" content="GGUF következtetési API, OpenAI-kompatibilis | Autarcho"/> <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "GGUF következtetési API.",
+      "description": "Használj GGUF modelleket OpenAI-kompatibilis API-n, és csak a létrehozott tokenekért fizess. A cím, a kulcs, az árak, és a pont, ahol ez a végpont véget ér.",
+      "url": "https://autarcho.com/hu/gguf-inference-api/",
+      "inLanguage": "hu",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Autarcho",
+        "url": "https://autarcho.com/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "hu",
+      "url": "https://autarcho.com/hu/gguf-inference-api/",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kell GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nem. A modellek mások hardverén futnak. Kulcs és hitel kell; a GPU azé, aki a kérést kiszolgálja."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hozzáadhatok saját GGUF modellt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Igen. Töltsd fel a fájlt egy kulccsal. A listázás előtt ellenőrizzük, és kap egy id-t, amelyet hívhatsz. Az ellenőrizetlen modell nem kerül listára, és nem szolgáljuk ki."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ez pontosan az OpenAI API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Annak egy részhalmaza. Minden, ami kívül esik rajta, hibával utasíttatik el, amely megnevezi a problémát, és ez a különbség egy működő és egy csendben más választ kapó kliens között."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mennyibe kerül egy kérés?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fizetsz az elküldött tokenekért és a modell által írt tokenekért, magáért a kérésért nem. Minden modellnek saját árai vannak, ezek a küldés előtt látszanak, az alapértelmezett ár pedig egymillió kiírt tokenenként egy dollár, a bemenet ennek a negyede."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Használhatom a meglévő OpenAI klienst?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Igen. A címet állítsd https://api.autarcho.com/v1-re, a kulcsot pedig ak_ kulcsra. A chat, a streamelés, az eszközhívás és a JSON kimenet ugyanazt a kérésformát veszi."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mely modelleket hívhatom, és honnan lesz id?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A GET /v1/models árral és fájlmérettel listázza őket. A model mezőbe az onnan kapott id kerüljön. Az id mindig ugyanazt a modellt jelenti, a becenév nem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mi történik, ha egyik gépen sincs betöltve a modell?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "503-at kapsz, és érdemes újrapróbálni: a modell létezik, csak abban a másodpercben senki nem futtatja. A listáról lekerült modell 404-et ad, és nem tér vissza."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Be lehet határolni, mennyibe kerülhet egy kérés?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Igen. Küldd el a max_price_per_token_micro_usdc értéket. Ez fölött a kérés minden terhelés előtt elutasításra kerül, így egy automatikus ciklus nem futhat el."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Megtartjátok a promptjaimat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nem. A beszélgetést senki nem tárolja: a hálózat nem vezet előzményt, az alkalmazás a saját eszközödön tartja. A kérést futtató gép futás közben olvashatja, ahogy minden hosztolt API esetében."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Van előfizetés vagy minimális összeg?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Egyik sem. A hitelt USDC-ben vásárolod, és tokenenként fogy. Semmi nem újul meg, a hitel nélküli kulcsot pedig elutasítjuk, mielőtt bármely modell elindul."
+          }
+        }
+      ]
+    }
+  ]
+}</script><title>GGUF következtetési API, OpenAI-kompatibilis | Autarcho</title>
+		<link href="/_app/immutable/assets/0.BKRRkltb.css" rel="stylesheet">
+  </head>
+  <body>
+    <a class="skip" href="#main">Ugrás a tartalomra</a> <header class="site-header"><div class="wrap"><a class="brand" href="/hu/" aria-label="Autarcho főoldal"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <nav class="nav" aria-label="Fő navigáció"><a href="/hu/use/">Használat</a><a href="/hu/models/">Modellek</a><a href="/pricing/">Pricing<span class="lang-badge">EN</span></a><a href="/hu/docs/">Dokumentáció</a><a href="/hu/earn/">Worker futtatása</a><a class="nav-hide" href="/hu/workers/">Worker útmutató</a><a href="https://community.autarcho.com">Autarkeia<span class="lang-badge">EN</span></a> <details class="lang-menu"><summary aria-label="Nyelv: Magyar"><span lang="hu" dir="ltr">Magyar</span> <span class="caret" aria-hidden="true">▾</span></summary> <ul><li><a href="/gguf-inference-api/" hreflang="en" lang="en" dir="ltr">English</a></li><li><a href="/ru/gguf-inference-api/" hreflang="ru" lang="ru" dir="ltr">Русский</a></li><li><a href="/he/gguf-inference-api/" hreflang="he" lang="he" dir="rtl">עברית</a></li><li><a href="/ja/gguf-inference-api/" hreflang="ja" lang="ja" dir="ltr">日本語</a></li><li><a href="/de/gguf-inference-api/" hreflang="de" lang="de" dir="ltr">Deutsch</a></li><li><a href="/fr/gguf-inference-api/" hreflang="fr" lang="fr" dir="ltr">Français</a></li><li><a href="/id/gguf-inference-api/" hreflang="id" lang="id" dir="ltr">Bahasa Indonesia</a></li><li><a href="/th/gguf-inference-api/" hreflang="th" lang="th" dir="ltr">ไทย</a></li><li><a href="/es/gguf-inference-api/" hreflang="es" lang="es" dir="ltr">Español</a></li><li><a href="/pl/gguf-inference-api/" hreflang="pl" lang="pl" dir="ltr">Polski</a></li><li><a href="/zh-Hant/gguf-inference-api/" hreflang="zh-Hant" lang="zh-Hant" dir="ltr">繁體中文</a></li><li><a href="/ar/gguf-inference-api/" hreflang="ar" lang="ar" dir="rtl">العربية</a></li><li><a href="/hu/gguf-inference-api/" hreflang="hu" lang="hu" dir="ltr" aria-current="true">Magyar</a></li><li><a href="/ro/gguf-inference-api/" hreflang="ro" lang="ro" dir="ltr">Română</a></li><li><a href="/pt-BR/gguf-inference-api/" hreflang="pt-BR" lang="pt-BR" dir="ltr">Português (Brasil)</a></li></ul></details></nav></div></header> <main id="main"> <section class="hero"><div class="wrap"><h1>GGUF következtetési API.</h1> <p class="lede">A GGUF az a formátum, amelyben a nyílt modellek megjelennek: egy fájl modellenként, elég kicsi ahhoz, hogy egy gépen fusson. Neked nem kell ilyened. Küldj egy kérést, és a válasz arról a gépről jön, amelyiken megvan a modell.</p> <div class="btn-row"><a class="btn" href="/hu/start/">Első kérés elküldése <span class="arrow" aria-hidden="true">→</span></a> <a class="btn btn--ghost" href="/hu/models/">Modellek megtekintése</a></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>Amit kapsz</h2> <p>Két sor, és egy meglévő OpenAI kliens ide mutat: a cím https://api.autarcho.com/v1 lesz, a kulcs pedig az általad létrehozott ak_ kulcs. A kérésben semmi más nem változik, nincs mit telepíteni, és nincs csomag, amit meg kellene venni.</p> <p>A modellek nyíltak. Mindegyik mutatja az árát küldés előtt, és fizetsz azért, amit küldesz, és azért is, ami visszajön.</p></div></div></section> <section class="section section--wash"><div class="wrap"><div class="section-head"><h2>Hogyan hívod</h2> <p class="lede">Három érték: a cím, egy kulcs és a kívánt modell.</p></div> <div class="code-wrap"><pre class="code"><span class="c"># a cím, a kulcs és a modell: ennyi változik</span>
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://api.autarcho.com/v1",
+    api_key="ak_...",
+)
+
+stream = client.chat.completions.create(
+    model="&lt;model id>",
+    messages=[{"role": "user", "content": "Hello"}],
+    stream=True,
+)
+for chunk in stream:
+    print(chunk.choices[0].delta.content or "", end="")</pre></div> <div class="prose mt-24"><p>A kulcs egy általad kitalált szöveg, <code>ak_</code> és utána 64 karakter. Senki nem adja ki, és semmi nem regisztrálja; az első befizetés hozzákapcsolódik. A hitel nélküli kulcsot még azelőtt elutasítjuk, hogy bármelyik modell elindulna, és ez az elutasítás nem kerül semmibe.</p> <p>Ugyanez a kérés a hivatalos Python-klienssel:</p></div> <div class="code-wrap"><pre class="code">curl -s https://api.autarcho.com/v1/chat/completions \
+  -H "Authorization: Bearer ak_..." \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "&lt;model id>",
+    "messages": [{"role": "user", "content": "Hello"}],
+    "max_tokens": 64
+  }'</pre></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>Mennyibe kerül</h2> <p>Fizetsz az elküldött tokenekért és a modell által írt tokenekért is. Egy hosszú dokumentum rövid válasszal mindkét oldalon elszámolásra kerül. Az ár modellenként van megadva; az alapérték egy dollár egymillió írt tokenenként, a bemenet ennek a negyede.</p> <p>A kérés hordozhat plafont, <code>max_price_per_token_micro_usdc</code>. Ha a modell drágább, a kérés elutasításra kerül a terhelés előtt, és ez a legegyszerűbb módja annak, hogy egy automatikus ciklus költését korlátozd.</p> <p>Az érvényes árat kulcs nélkül is olvashatod: <code>GET /model/&lt;model id&gt;/price?for_client=true</code>.</p></div></div></section> <section class="section section--wash"><div class="wrap"><div class="prose"><h2>Modell keresése</h2> <p><code>GET /v1/models</code> felsorolja a kulcsodhoz elérhető modelleket, árral és fájlmérettel. A modell id-jét használd becenév helyett, ha a kérésnek jövő hónapban is ugyanazt a modellt kell jelentenie: a becenév kényelem, és a tulajdonosa máshová irányíthatja.</p> <p>A listáról lekerült modell <code>404</code>-et ad, és nem jön vissza. Az a modell, amelyet éppen senki nem futtat, <code>503</code>-at ad, és érdemes újrapróbálni: létezik, csak abban a másodpercben nem elérhető.</p></div></div></section> <section class="section"><div class="wrap"><div class="prose"><h2>Ahol véget ér</h2> <ul><li>Csak szöveg. Se kép, se hang, se fájl.</li><li>Néhány OpenAI-paramétert elutasítunk ahelyett, hogy csendben figyelmen kívül hagynánk: <code>stop</code>, <code>seed</code>, <code>logprobs</code>, és egynél több válasz kérése. A hiba megnevezi a paramétert.</li><li>A streamelés, az eszközhívások, a JSON mód és a JSON Schema működik.</li><li>Aki a modellt futtatja, mindent el tud olvasni, amit küldesz, ahogy minden hosztolt API esetében. Utána nem marad semmi: a gép nem ír beszélgetésnaplót, a hálózat pedig nem tart fenn másolatot. Kezeld a promptot úgy, mint amit egy idegen is el tud olvasni, és ne tegyél bele belépési adatokat.</li><li>Az, hogy egy modell a listán van, nem ígéret arra, hogy elérhető. Az elérhetőség attól függ, ki futtatja abban a pillanatban.</li><li>A promptokért nem számítunk fel díjat, és nem is mérjük őket, ezért a felhasználási számuk mindig nulla.</li></ul></div></div></section> <section class="section section--wash"><div class="wrap"><div class="section-head"><h2>Kérdések</h2></div> <div class="faq"><details><summary>Kell GPU?</summary> <div class="answer">Nem. A modellek mások hardverén futnak. Kulcs és hitel kell; a GPU azé, aki a kérést kiszolgálja.</div></details><details><summary>Hozzáadhatok saját GGUF modellt?</summary> <div class="answer">Igen. Töltsd fel a fájlt egy kulccsal. A listázás előtt ellenőrizzük, és kap egy id-t, amelyet hívhatsz. Az ellenőrizetlen modell nem kerül listára, és nem szolgáljuk ki.</div></details><details><summary>Ez pontosan az OpenAI API?</summary> <div class="answer">Annak egy részhalmaza. Minden, ami kívül esik rajta, hibával utasíttatik el, amely megnevezi a problémát, és ez a különbség egy működő és egy csendben más választ kapó kliens között.</div></details><details><summary>Mennyibe kerül egy kérés?</summary> <div class="answer">Fizetsz az elküldött tokenekért és a modell által írt tokenekért, magáért a kérésért nem. Minden modellnek saját árai vannak, ezek a küldés előtt látszanak, az alapértelmezett ár pedig egymillió kiírt tokenenként egy dollár, a bemenet ennek a negyede.</div></details><details><summary>Használhatom a meglévő OpenAI klienst?</summary> <div class="answer">Igen. A címet állítsd <code>https://api.autarcho.com/v1</code>-re, a kulcsot pedig <code>ak_</code> kulcsra. A chat, a streamelés, az eszközhívás és a JSON kimenet ugyanazt a kérésformát veszi.</div></details><details><summary>Mely modelleket hívhatom, és honnan lesz id?</summary> <div class="answer">A <code>GET /v1/models</code> árral és fájlmérettel listázza őket. A <code>model</code> mezőbe az onnan kapott id kerüljön. Az id mindig ugyanazt a modellt jelenti, a becenév nem.</div></details><details><summary>Mi történik, ha egyik gépen sincs betöltve a modell?</summary> <div class="answer"><code>503</code>-at kapsz, és érdemes újrapróbálni: a modell létezik, csak abban a másodpercben senki nem futtatja. A listáról lekerült modell <code>404</code>-et ad, és nem tér vissza.</div></details><details><summary>Be lehet határolni, mennyibe kerülhet egy kérés?</summary> <div class="answer">Igen. Küldd el a <code>max_price_per_token_micro_usdc</code> értéket. Ez fölött a kérés minden terhelés előtt elutasításra kerül, így egy automatikus ciklus nem futhat el.</div></details><details><summary>Megtartjátok a promptjaimat?</summary> <div class="answer">Nem. A beszélgetést senki nem tárolja: a hálózat nem vezet előzményt, az alkalmazás a saját eszközödön tartja. A kérést futtató gép futás közben olvashatja, ahogy minden hosztolt API esetében.</div></details><details><summary>Van előfizetés vagy minimális összeg?</summary> <div class="answer">Egyik sem. A hitelt USDC-ben vásárolod, és tokenenként fogy. Semmi nem újul meg, a hitel nélküli kulcsot pedig elutasítjuk, mielőtt bármely modell elindul.</div></details></div></div></section> <section class="section--tight section--cta"><div class="wrap"><div class="cta-band"><h2>Küldj egy kérést.</h2> <div class="btn-row"><a class="btn" href="/hu/start/">Kezdés egy kulccsal</a> <a class="btn btn--ghost" href="/hu/models/">Modellek megtekintése</a></div></div></div></section></main> <footer class="site-footer"><div class="wrap"><div class="footer-top"><div><a class="brand" href="/hu/"><svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="4" width="10" height="10" fill="currentColor"></rect><rect x="18" y="4" width="10" height="10" fill="currentColor"></rect><rect x="4" y="18" width="10" height="10" fill="currentColor"></rect><rect x="18" y="18" width="10" height="10" fill="currentColor"></rect></svg> <span>Autarcho</span></a> <p class="small mt-16 measure-sm">Decentralizált inferenciahálózat nyílt GGUF modellekhez.</p></div> <nav class="footer-links" aria-label="Lábléc navigáció"><a href="/go/chat?src=footer">Csevegés</a> <a href="/hu/use/">Használat</a> <a href="/hu/use/#openai">API</a> <a href="/hu/models/">Modellek</a> <a href="/hu/docs/">Dokumentáció</a> <a href="/hu/earn/">Worker futtatása</a> <a href="/hu/workers/">Worker útmutató</a> <a href="/hu/eula/">Worker EULA</a> <a href="/hu/terms/">Feltételek</a> <a href="/hu/privacy/">Adatvédelem</a> <a href="/hu/contact/">Kapcsolat</a> <a href="https://community.autarcho.com">Autarkeia</a> <a href="https://github.com/autarcho/autarcho" rel="noopener">GitHub</a> <a href="https://x.com/autarcho_" rel="noopener">X</a> <a href="https://discord.gg/4qx4rsCSE" rel="noopener">Discord</a> <a href="https://t.me/autarcho" rel="noopener">Telegram</a> <a href="https://www.reddit.com/r/autarcho/" rel="noopener">Reddit</a></nav></div> <div class="footer-bottom"><span>© 2026 Autarcho</span> <span>Kifizetés USDC-ben a Solana mainneten</span></div> <p class="footer-note">A dokumentáció, a worker útmutató és a jogi oldalak angolul vannak.</p></div></footer> 
+  </body>
+</html>
