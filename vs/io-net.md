@@ -4,7 +4,7 @@
 
 Pick io.net if you need distributed training, a multi-GPU cluster, or a machine that stays yours for the duration of a job. Pick Autarcho if the job is a chat request: no cluster, no orchestration, and nothing billed between requests.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs-io-net) [What a request costs](https://autarcho.com/pricing/)
 
 ## io.net, in one paragraph
 

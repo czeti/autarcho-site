@@ -4,7 +4,7 @@
 
 Pick Bittensor if you want to compete for token emissions, and you are willing to hold and stake a volatile asset. Pick Autarcho if you want to be paid in USDC by the customer whose request you served, with no token to buy or stake.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs-bittensor) [What a request costs](https://autarcho.com/pricing/)
 
 ## Bittensor, in one paragraph
 

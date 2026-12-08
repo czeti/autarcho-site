@@ -36,4 +36,4 @@ Competitor facts on this table come from each service's own pricing page, read o
 For a service-by-service account of what each does and where it is the better choice,
 see [the comparison pages](https://autarcho.com/vs/).
 
-[Open the chat](https://chat.autarcho.com) [Models and rates](https://autarcho.com/models/)
+[Open the chat](https://autarcho.com/paused/?src=alternatives) [Models and rates](https://autarcho.com/models/)

@@ -5,7 +5,7 @@
 A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
 at the two rates set for this model.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=model-phi-4-mini-instruct) [Send a request](https://autarcho.com/use/)
 
 ## Model details
 

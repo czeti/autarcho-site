@@ -3,7 +3,7 @@
 Independent operators serve open GGUF models on their own hardware. You are billed for the tokens you send and the tokens it generates, at that model's price. There is no subscription, no account and no card:
 the key is made on your device, and the same key works against the OpenAI-compatible API.
 
-[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+[Open the chat](https://autarcho.com/paused/?src=home-hero) [Run a worker](https://autarcho.com/earn/)
 
 ```
 curl https://api.autarcho.com/v1/chat/completions \
@@ -23,7 +23,7 @@ renews.
 - Metered per token, priced per model
 - Top up with USDC on Solana. No card and no sign-up
 
-[Open the chat](https://chat.autarcho.com)
+[Open the chat](https://autarcho.com/paused/?src=home-mid)
 [What using it costs](https://autarcho.com/use/)
 
 ## Run a worker.
@@ -137,4 +137,4 @@ x86_64 Linux with Docker Engine and Compose v2, or Windows 11 with WSL2 and Dock
 
 ## Open the chat or install a worker.
 
-[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+[Open the chat](https://autarcho.com/paused/?src=home-bottom) [Run a worker](https://autarcho.com/earn/)

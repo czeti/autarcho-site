@@ -2,7 +2,7 @@
 
 Every model here is a GGUF file, checked before it is listed. Each model sets its own price, and the table shows the unit it is billed in.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=models-hero) [Send a request](https://autarcho.com/use/)
 
 ## Models and prices
 

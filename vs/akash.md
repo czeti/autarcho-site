@@ -4,7 +4,7 @@
 
 Pick Akash if you want a GPU you control, a container you deploy, or a reserved cluster with an uptime promise. Pick Autarcho if you want the answer and none of the deployment: no container, no bid, no machine running between requests.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs-akash) [What a request costs](https://autarcho.com/pricing/)
 
 ## Akash, in one paragraph
 

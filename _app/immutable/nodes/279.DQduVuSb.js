@@ -1,0 +1,1 @@
+import"../chunks/Cp_aG79o.js";import"../chunks/BlATFAum.js";import{p as a,a as p}from"../chunks/DugL1yuC.js";import{i as n}from"../chunks/CxKaFF3c.js";import{C as r,c}from"../chunks/b6pawRZ3.js";function h(t,o){a(o,!1),n(),r(t,{get copy(){return c["zh-Hant"]},path:"/zh-Hant/contact/"}),p()}export{h as component};

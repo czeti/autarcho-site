@@ -4,7 +4,7 @@
 
 The OpenAI chat model in `langchain-openai` accepts a base URL, so every chain, tool and callback built on it works against this endpoint.
 
-[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+[Open the chat](https://autarcho.com/paused/?src=works-with-langchain) [Make a key first](https://autarcho.com/start/)
 
 ## The change
 

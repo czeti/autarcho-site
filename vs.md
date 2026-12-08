@@ -3,7 +3,7 @@
 Five services, each read on its own site, each with the situations where it is the better
 choice. If one of them is yours, the page says so before it says anything about Autarcho.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs) [What a request costs](https://autarcho.com/pricing/)
 
 ## What the comparison is about
 

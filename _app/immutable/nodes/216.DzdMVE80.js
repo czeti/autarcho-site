@@ -1,0 +1,1 @@
+import"../chunks/Cp_aG79o.js";import"../chunks/BlATFAum.js";import{p as r,a}from"../chunks/DugL1yuC.js";import{i as p}from"../chunks/CxKaFF3c.js";import{D as t,d as i}from"../chunks/D-42b5OM.js";function f(e,o){r(o,!1),p(),t(e,{get copy(){return i.ro},path:"/ro/decentralized-inference/",lang:"ro"}),a()}export{f as component};

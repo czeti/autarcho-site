@@ -3,7 +3,7 @@
 You pay for the tokens you send and the tokens the model writes. There is no subscription
 and no monthly minimum.
 
-[Open the chat](https://chat.autarcho.com)
+[Open the chat](https://autarcho.com/paused/?src=use-hero)
 
 Topping up requires USDC on Solana. There is no card and no identity check. You send USDC from
 a wallet you control, and the balance is attached to the key you already made.
@@ -161,4 +161,4 @@ less than a flat plan. For heavy use, a flat plan can cost less.
 
 ## Open the chat.
 
-[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+[Open the chat](https://autarcho.com/paused/?src=use-bottom) [Run a worker](https://autarcho.com/earn/)

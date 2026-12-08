@@ -106,4 +106,4 @@ Questions go to the Discord server or the Telegram channel. There is no support 
 
 ## Prefer a chat window?
 
-[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+[Open the chat](https://autarcho.com/paused/?src=start-bottom) [Run a worker](https://autarcho.com/earn/)

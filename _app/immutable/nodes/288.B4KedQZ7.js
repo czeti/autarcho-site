@@ -1,0 +1,1 @@
+import"../chunks/Cp_aG79o.js";import"../chunks/BlATFAum.js";import{p as o,a as t}from"../chunks/DugL1yuC.js";import{i as n}from"../chunks/CxKaFF3c.js";import{G as r,g as i}from"../chunks/19dtMPrK.js";function u(a,p){o(p,!1),n(),r(a,{get copy(){return i["zh-Hant"]},path:"/zh-Hant/gguf-inference-api/",lang:"zh-Hant"}),t()}export{u as component};

@@ -4,7 +4,7 @@
 
 Pick Runpod if you need a whole machine: a model too large to publish here, fine-tuning, or a workload that is not a chat request. Pick Autarcho if you want an answer, not a server: no container, no driver, no idle GPU between requests.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs-runpod) [What a request costs](https://autarcho.com/pricing/)
 
 ## Runpod, in one paragraph
 

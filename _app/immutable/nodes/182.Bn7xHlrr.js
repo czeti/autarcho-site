@@ -1,0 +1,1 @@
+import"../chunks/Cp_aG79o.js";import"../chunks/BlATFAum.js";import{p as i,a as r}from"../chunks/DugL1yuC.js";import{i as t}from"../chunks/CxKaFF3c.js";import{B as a}from"../chunks/j7b1jiIU.js";import{b as l}from"../chunks/DdK3br8F.js";function c(p,o){i(o,!1),t(),a(p,{get copy(){return l.pl},path:"/pl/docs/billing/",lang:"pl"}),r()}export{c as component};

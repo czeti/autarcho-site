@@ -4,7 +4,7 @@
 
 For clients that speak the Model Context Protocol, the published server wraps this API: no HTTP code, one environment variable.
 
-[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+[Open the chat](https://autarcho.com/paused/?src=works-with-mcp) [Make a key first](https://autarcho.com/start/)
 
 ## The change
 

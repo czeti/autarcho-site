@@ -4,7 +4,7 @@
 
 LiteLLM routes to any endpoint that speaks the OpenAI shape. Adding this one is a base URL and a model id, in the config or in the call.
 
-[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+[Open the chat](https://autarcho.com/paused/?src=works-with-litellm) [Make a key first](https://autarcho.com/start/)
 
 ## The change
 

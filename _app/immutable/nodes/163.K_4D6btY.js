@@ -1,0 +1,1 @@
+import"../chunks/Cp_aG79o.js";import"../chunks/BlATFAum.js";import{p,a as t}from"../chunks/DugL1yuC.js";import{i as r}from"../chunks/CxKaFF3c.js";import{E as e,e as i}from"../chunks/D5OHcOzf.js";function l(a,o){p(o,!1),r(),e(a,{get copy(){return i.ja},path:"/ja/eula/",lang:"ja"}),t()}export{l as component};

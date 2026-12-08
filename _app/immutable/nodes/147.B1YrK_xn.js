@@ -1,0 +1,1 @@
+import"../chunks/Cp_aG79o.js";import"../chunks/BlATFAum.js";import{p as o,a as p}from"../chunks/DugL1yuC.js";import{i as t}from"../chunks/CxKaFF3c.js";import{M as r,m}from"../chunks/AxiGfrRQ.js";function c(a,i){o(i,!1),t(),r(a,{get copy(){return m.id},path:"/id/migrate/",lang:"id"}),p()}export{c as component};

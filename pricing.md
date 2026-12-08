@@ -3,7 +3,7 @@
 Two rates per model: one for the tokens you send, one for the tokens it writes. No
 subscription, no minimum, and no charge for a request that never produced an answer.
 
-[Open the chat](https://chat.autarcho.com) [Models and rates](https://autarcho.com/models/)
+[Open the chat](https://autarcho.com/paused/?src=pricing) [Models and rates](https://autarcho.com/models/)
 
 ## How a request is priced
 

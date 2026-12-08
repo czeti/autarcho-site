@@ -1,0 +1,1 @@
+import"../chunks/Cp_aG79o.js";import"../chunks/BlATFAum.js";import{p as o,a as t}from"../chunks/DugL1yuC.js";import{i as r}from"../chunks/CxKaFF3c.js";import{L as i,p as n}from"../chunks/CpNYXY4g.js";function g(a,p){o(p,!1),r(),i(a,{get copy(){return n["zh-Hant"]},path:"/zh-Hant/privacy/",lang:"zh-Hant"}),t()}export{g as component};

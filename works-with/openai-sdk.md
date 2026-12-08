@@ -4,7 +4,7 @@
 
 The official SDKs take a base URL. Give it this endpoint and the rest of your code does not move.
 
-[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+[Open the chat](https://autarcho.com/paused/?src=works-with-openai-sdk) [Make a key first](https://autarcho.com/start/)
 
 ## The change
 

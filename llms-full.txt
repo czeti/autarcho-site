@@ -12,7 +12,7 @@ Source: https://autarcho.com/
 Independent operators serve open GGUF models on their own hardware. You are billed for the tokens you send and the tokens it generates, at that model's price. There is no subscription, no account and no card:
 the key is made on your device, and the same key works against the OpenAI-compatible API.
 
-[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+[Open the chat](https://autarcho.com/paused/?src=home-hero) [Run a worker](https://autarcho.com/earn/)
 
 ```
 curl https://api.autarcho.com/v1/chat/completions \
@@ -32,7 +32,7 @@ renews.
 - Metered per token, priced per model
 - Top up with USDC on Solana. No card and no sign-up
 
-[Open the chat](https://chat.autarcho.com)
+[Open the chat](https://autarcho.com/paused/?src=home-mid)
 [What using it costs](https://autarcho.com/use/)
 
 ## Run a worker.
@@ -146,7 +146,7 @@ x86_64 Linux with Docker Engine and Compose v2, or Windows 11 with WSL2 and Dock
 
 ## Open the chat or install a worker.
 
-[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+[Open the chat](https://autarcho.com/paused/?src=home-bottom) [Run a worker](https://autarcho.com/earn/)
 
 ---
 
@@ -260,7 +260,7 @@ Questions go to the Discord server or the Telegram channel. There is no support 
 
 ## Prefer a chat window?
 
-[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+[Open the chat](https://autarcho.com/paused/?src=start-bottom) [Run a worker](https://autarcho.com/earn/)
 
 ---
 
@@ -336,7 +336,7 @@ Source: https://autarcho.com/use/
 You pay for the tokens you send and the tokens the model writes. There is no subscription
 and no monthly minimum.
 
-[Open the chat](https://chat.autarcho.com)
+[Open the chat](https://autarcho.com/paused/?src=use-hero)
 
 Topping up requires USDC on Solana. There is no card and no identity check. You send USDC from
 a wallet you control, and the balance is attached to the key you already made.
@@ -494,7 +494,7 @@ less than a flat plan. For heavy use, a flat plan can cost less.
 
 ## Open the chat.
 
-[Open the chat](https://chat.autarcho.com) [Run a worker](https://autarcho.com/earn/)
+[Open the chat](https://autarcho.com/paused/?src=use-bottom) [Run a worker](https://autarcho.com/earn/)
 
 ---
 
@@ -504,7 +504,7 @@ Source: https://autarcho.com/models/
 
 Every model here is a GGUF file, checked before it is listed. Each model sets its own price, and the table shows the unit it is billed in.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=models-hero) [Send a request](https://autarcho.com/use/)
 
 ## Models and prices
 
@@ -553,7 +553,7 @@ Source: https://autarcho.com/pricing/
 Two rates per model: one for the tokens you send, one for the tokens it writes. No
 subscription, no minimum, and no charge for a request that never produced an answer.
 
-[Open the chat](https://chat.autarcho.com) [Models and rates](https://autarcho.com/models/)
+[Open the chat](https://autarcho.com/paused/?src=pricing) [Models and rates](https://autarcho.com/models/)
 
 ## How a request is priced
 
@@ -2236,7 +2236,7 @@ Source: https://autarcho.com/models/glm-4-9b/
 A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
 at the two rates set for this model.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=model-glm-4-9b) [Send a request](https://autarcho.com/use/)
 
 ## Model details
 
@@ -2335,7 +2335,7 @@ Source: https://autarcho.com/models/lfm2-1.2b-rag/
 A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
 at the two rates set for this model.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=model-lfm2-1.2b-rag) [Send a request](https://autarcho.com/use/)
 
 ## Model details
 
@@ -2439,7 +2439,7 @@ Source: https://autarcho.com/models/lfm2-1.2b-tool/
 A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
 at the two rates set for this model.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=model-lfm2-1.2b-tool) [Send a request](https://autarcho.com/use/)
 
 ## Model details
 
@@ -2543,7 +2543,7 @@ Source: https://autarcho.com/models/lfm2.5-350m/
 A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
 at the two rates set for this model.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=model-lfm2.5-350m) [Send a request](https://autarcho.com/use/)
 
 ## Model details
 
@@ -2642,7 +2642,7 @@ Source: https://autarcho.com/models/phi-4-mini-instruct/
 A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
 at the two rates set for this model.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=model-phi-4-mini-instruct) [Send a request](https://autarcho.com/use/)
 
 ## Model details
 
@@ -2737,7 +2737,7 @@ Source: https://autarcho.com/models/qwen2.5-coder-3b/
 A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
 at the two rates set for this model.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=model-qwen2.5-coder-3b) [Send a request](https://autarcho.com/use/)
 
 ## Model details
 
@@ -2921,7 +2921,7 @@ Source: https://autarcho.com/models/qwen3-vl-2b/
 A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
 at the two rates set for this model.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=model-qwen3-vl-2b) [Send a request](https://autarcho.com/use/)
 
 ## Model details
 
@@ -3020,7 +3020,7 @@ Source: https://autarcho.com/models/ultravox-1b/
 A GGUF chat model on Autarcho. You pay for the tokens you send and the tokens it generates,
 at the two rates set for this model.
 
-[Open the chat](https://chat.autarcho.com) [Send a request](https://autarcho.com/use/)
+[Open the chat](https://autarcho.com/paused/?src=model-ultravox-1b) [Send a request](https://autarcho.com/use/)
 
 ## Model details
 
@@ -3117,7 +3117,7 @@ Source: https://autarcho.com/vs/
 Five services, each read on its own site, each with the situations where it is the better
 choice. If one of them is yours, the page says so before it says anything about Autarcho.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs) [What a request costs](https://autarcho.com/pricing/)
 
 ## What the comparison is about
 
@@ -3201,7 +3201,7 @@ Competitor facts on this table come from each service's own pricing page, read o
 For a service-by-service account of what each does and where it is the better choice,
 see [the comparison pages](https://autarcho.com/vs/).
 
-[Open the chat](https://chat.autarcho.com) [Models and rates](https://autarcho.com/models/)
+[Open the chat](https://autarcho.com/paused/?src=alternatives) [Models and rates](https://autarcho.com/models/)
 
 ---
 
@@ -3310,7 +3310,7 @@ Source: https://autarcho.com/works-with/openai-sdk/
 
 The official SDKs take a base URL. Give it this endpoint and the rest of your code does not move.
 
-[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+[Open the chat](https://autarcho.com/paused/?src=works-with-openai-sdk) [Make a key first](https://autarcho.com/start/)
 
 ## The change
 
@@ -3362,7 +3362,7 @@ Source: https://autarcho.com/works-with/langchain/
 
 The OpenAI chat model in `langchain-openai` accepts a base URL, so every chain, tool and callback built on it works against this endpoint.
 
-[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+[Open the chat](https://autarcho.com/paused/?src=works-with-langchain) [Make a key first](https://autarcho.com/start/)
 
 ## The change
 
@@ -3411,7 +3411,7 @@ Source: https://autarcho.com/works-with/litellm/
 
 LiteLLM routes to any endpoint that speaks the OpenAI shape. Adding this one is a base URL and a model id, in the config or in the call.
 
-[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+[Open the chat](https://autarcho.com/paused/?src=works-with-litellm) [Make a key first](https://autarcho.com/start/)
 
 ## The change
 
@@ -3461,7 +3461,7 @@ Source: https://autarcho.com/works-with/mcp/
 
 For clients that speak the Model Context Protocol, the published server wraps this API: no HTTP code, one environment variable.
 
-[Open the chat](https://chat.autarcho.com) [Make a key first](https://autarcho.com/start/)
+[Open the chat](https://autarcho.com/paused/?src=works-with-mcp) [Make a key first](https://autarcho.com/start/)
 
 ## The change
 
@@ -3509,7 +3509,7 @@ Source: https://autarcho.com/vs/openrouter/
 
 Pick OpenRouter if you need hundreds of models, a card payment, or a provider-backed SLA. Pick Autarcho if you want open models only, a key instead of an account, and USDC instead of a card.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs-openrouter) [What a request costs](https://autarcho.com/pricing/)
 
 ## OpenRouter, in one paragraph
 
@@ -3589,7 +3589,7 @@ Source: https://autarcho.com/vs/runpod/
 
 Pick Runpod if you need a whole machine: a model too large to publish here, fine-tuning, or a workload that is not a chat request. Pick Autarcho if you want an answer, not a server: no container, no driver, no idle GPU between requests.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs-runpod) [What a request costs](https://autarcho.com/pricing/)
 
 ## Runpod, in one paragraph
 
@@ -3669,7 +3669,7 @@ Source: https://autarcho.com/vs/akash/
 
 Pick Akash if you want a GPU you control, a container you deploy, or a reserved cluster with an uptime promise. Pick Autarcho if you want the answer and none of the deployment: no container, no bid, no machine running between requests.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs-akash) [What a request costs](https://autarcho.com/pricing/)
 
 ## Akash, in one paragraph
 
@@ -3749,7 +3749,7 @@ Source: https://autarcho.com/vs/io-net/
 
 Pick io.net if you need distributed training, a multi-GPU cluster, or a machine that stays yours for the duration of a job. Pick Autarcho if the job is a chat request: no cluster, no orchestration, and nothing billed between requests.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs-io-net) [What a request costs](https://autarcho.com/pricing/)
 
 ## io.net, in one paragraph
 
@@ -3828,7 +3828,7 @@ Source: https://autarcho.com/vs/bittensor/
 
 Pick Bittensor if you want to compete for token emissions, and you are willing to hold and stake a volatile asset. Pick Autarcho if you want to be paid in USDC by the customer whose request you served, with no token to buy or stake.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs-bittensor) [What a request costs](https://autarcho.com/pricing/)
 
 ## Bittensor, in one paragraph
 

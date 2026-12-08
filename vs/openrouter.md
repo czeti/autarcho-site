@@ -4,7 +4,7 @@
 
 Pick OpenRouter if you need hundreds of models, a card payment, or a provider-backed SLA. Pick Autarcho if you want open models only, a key instead of an account, and USDC instead of a card.
 
-[Open the chat](https://chat.autarcho.com) [What a request costs](https://autarcho.com/pricing/)
+[Open the chat](https://autarcho.com/paused/?src=vs-openrouter) [What a request costs](https://autarcho.com/pricing/)
 
 ## OpenRouter, in one paragraph
 
